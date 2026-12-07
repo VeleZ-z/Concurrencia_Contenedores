@@ -1,0 +1,27 @@
+# Secretos locales
+.env
+.env.*
+!.env.example
+
+# Notas de trabajo que no forman parte de la entrega
+/prompts/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editores y sistema operativo
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+
+# Temporales y volcados
+*.tmp
+*.temp
+core
+core.*
