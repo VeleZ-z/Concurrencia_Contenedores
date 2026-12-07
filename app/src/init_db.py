@@ -34,7 +34,7 @@ def main() -> int:
     try:
         # with conn confirma o revierte, pero no cierra la conexión;
         # de cerrarla se encarga db.conexion.
-        with db.conexion(config) as conn:
+        with db.conexion(config, "lab_init") as conn:
             with conn:
                 with conn.cursor() as cur:
                     cur.execute(schema_sql)
