@@ -1,0 +1,11 @@
+                                      Table "public.input"
+   Column    |         Type          | Collation | Nullable |              Default              
+-------------+-----------------------+-----------+----------+-----------------------------------
+ id          | integer               |           | not null | nextval('input_id_seq'::regclass)
+ description | text                  |           | not null | 
+ status      | character varying(20) |           |          | 'pending'::character varying
+Indexes:
+    "input_pkey" PRIMARY KEY, btree (id)
+Referenced by:
+    TABLE "result" CONSTRAINT "result_input_id_fkey" FOREIGN KEY (input_id) REFERENCES input(id)
+
