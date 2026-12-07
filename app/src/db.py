@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 MAX_INTENTOS = 30
 
 
-def conectar(config: Configuracion):
+def conectar(config: Configuracion, application_name: str):
     ultimo_error: Exception | None = None
     for intento in range(1, MAX_INTENTOS + 1):
         try:
@@ -25,6 +25,7 @@ def conectar(config: Configuracion):
                 user=config.usuario,
                 password=config.contrasena,
                 connect_timeout=5,
+                application_name=application_name,
             )
             # La transacción se controla explícitamente para confirmar o revertir.
             conn.autocommit = False
@@ -71,9 +72,50 @@ def conectar(config: Configuracion):
 
 
 @contextmanager
-def conexion(config: Configuracion) -> Iterator:
-    conn = conectar(config)
+def conexion(config: Configuracion, application_name: str) -> Iterator:
+    conn = conectar(config, application_name)
     try:
         yield conn
     finally:
         conn.close()
+
+
+def reclamar_lote(conn, batch_size: int) -> list[tuple[int, str]]:
+    """Tx1: reserva hasta batch_size pendientes y los pasa a in_process en un UPDATE."""
+    with conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "SELECT id, description FROM input "
+                "WHERE status = 'pending' "
+                "ORDER BY id LIMIT %s "
+                "FOR UPDATE SKIP LOCKED",
+                (batch_size,),
+            )
+            filas = cur.fetchall()
+            if not filas:
+                return []
+            ids = [fila[0] for fila in filas]
+            cur.execute(
+                "UPDATE input SET status = 'in_process' WHERE id = ANY(%s)",
+                (ids,),
+            )
+    return filas
+
+
+def guardar_resultado(
+    conn, input_id: int, worker_identifier: str, resultado: str
+) -> int:
+    """Tx2 por fila: inserta el resultado y marca processed en el mismo commit."""
+    with conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "INSERT INTO result (input_id, worker_identifier, result) "
+                "VALUES (%s, %s, %s) RETURNING id",
+                (input_id, worker_identifier, resultado),
+            )
+            result_id = cur.fetchone()[0]
+            cur.execute(
+                "UPDATE input SET status = 'processed' WHERE id = %s",
+                (input_id,),
+            )
+    return result_id

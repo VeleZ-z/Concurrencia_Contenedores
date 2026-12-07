@@ -1,0 +1,193 @@
+== smoke de concurrencia: 3 workers sobre concurrencia-h5-tmpdb (60 filas) ==
+
+== init ==
+2026-12-07T22:47:12.544Z | INFO | src.db | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-07T22:47:12.550Z | INFO | __main__ | init completado: input antes=0, después=60, SEED_ROWS=60
+
+== worker-a ==
+2026-12-07T22:47:16.707Z | worker-a/t1 | worker_start | thread=t1 | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-07T22:47:16.717Z | worker-a/t1 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-07T22:47:16.721Z | worker-a/t1 | batch_claimed | count=3 | ids=1,2,3
+2026-12-07T22:47:17.064Z | worker-a/t1 | row_saved | input_id=1 | result_id=3
+2026-12-07T22:47:17.558Z | worker-a/t1 | row_saved | input_id=2 | result_id=6
+2026-12-07T22:47:17.866Z | worker-a/t1 | row_saved | input_id=3 | result_id=8
+2026-12-07T22:47:17.867Z | worker-a/t1 | batch_claimed | count=3 | ids=13,14,15
+2026-12-07T22:47:18.283Z | worker-a/t1 | row_saved | input_id=13 | result_id=11
+2026-12-07T22:47:18.609Z | worker-a/t1 | row_saved | input_id=14 | result_id=12
+2026-12-07T22:47:19.184Z | worker-a/t1 | row_saved | input_id=15 | result_id=17
+2026-12-07T22:47:19.185Z | worker-a/t1 | batch_claimed | count=3 | ids=22,23,24
+2026-12-07T22:47:19.737Z | worker-a/t1 | row_saved | input_id=22 | result_id=21
+2026-12-07T22:47:20.064Z | worker-a/t1 | row_saved | input_id=23 | result_id=23
+2026-12-07T22:47:20.594Z | worker-a/t1 | row_saved | input_id=24 | result_id=27
+2026-12-07T22:47:20.598Z | worker-a/t1 | batch_claimed | count=3 | ids=34,35,36
+2026-12-07T22:47:20.956Z | worker-a/t1 | row_saved | input_id=34 | result_id=30
+2026-12-07T22:47:21.439Z | worker-a/t1 | row_saved | input_id=35 | result_id=34
+2026-12-07T22:47:21.837Z | worker-a/t1 | row_saved | input_id=36 | result_id=37
+2026-12-07T22:47:21.838Z | worker-a/t1 | batch_claimed | count=3 | ids=43,44,45
+2026-12-07T22:47:22.177Z | worker-a/t1 | row_saved | input_id=43 | result_id=39
+2026-12-07T22:47:22.688Z | worker-a/t1 | row_saved | input_id=44 | result_id=43
+2026-12-07T22:47:23.136Z | worker-a/t1 | row_saved | input_id=45 | result_id=47
+2026-12-07T22:47:23.137Z | worker-a/t1 | batch_claimed | count=3 | ids=52,53,54
+2026-12-07T22:47:23.499Z | worker-a/t1 | row_saved | input_id=52 | result_id=50
+2026-12-07T22:47:23.822Z | worker-a/t1 | row_saved | input_id=53 | result_id=53
+2026-12-07T22:47:24.180Z | worker-a/t1 | row_saved | input_id=54 | result_id=55
+2026-12-07T22:47:24.181Z | worker-a/t1 | batch_empty | consecutive=1
+2026-12-07T22:47:24.482Z | worker-a/t1 | batch_empty | consecutive=2
+2026-12-07T22:47:24.482Z | worker-a/t1 | worker_done | count=18 | ids=1,2,3,13,14,15,22,23,24,34,35,36,43,44,45,52,53,54
+
+== worker-b ==
+2026-12-07T22:47:16.739Z | worker-b/t1 | worker_start | thread=t1 | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-07T22:47:16.747Z | worker-b/t1 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-07T22:47:16.749Z | worker-b/t1 | batch_claimed | count=3 | ids=4,5,6
+2026-12-07T22:47:16.967Z | worker-b/t1 | row_saved | input_id=4 | result_id=1
+2026-12-07T22:47:17.346Z | worker-b/t1 | row_saved | input_id=5 | result_id=4
+2026-12-07T22:47:17.617Z | worker-b/t1 | row_saved | input_id=6 | result_id=7
+2026-12-07T22:47:17.617Z | worker-b/t1 | batch_claimed | count=3 | ids=10,11,12
+2026-12-07T22:47:18.176Z | worker-b/t1 | row_saved | input_id=10 | result_id=10
+2026-12-07T22:47:18.757Z | worker-b/t1 | row_saved | input_id=11 | result_id=14
+2026-12-07T22:47:19.153Z | worker-b/t1 | row_saved | input_id=12 | result_id=16
+2026-12-07T22:47:19.153Z | worker-b/t1 | batch_claimed | count=3 | ids=19,20,21
+2026-12-07T22:47:19.657Z | worker-b/t1 | row_saved | input_id=19 | result_id=20
+2026-12-07T22:47:20.000Z | worker-b/t1 | row_saved | input_id=20 | result_id=22
+2026-12-07T22:47:20.358Z | worker-b/t1 | row_saved | input_id=21 | result_id=25
+2026-12-07T22:47:20.358Z | worker-b/t1 | batch_claimed | count=3 | ids=28,29,30
+2026-12-07T22:47:20.793Z | worker-b/t1 | row_saved | input_id=28 | result_id=29
+2026-12-07T22:47:21.049Z | worker-b/t1 | row_saved | input_id=29 | result_id=31
+2026-12-07T22:47:21.336Z | worker-b/t1 | row_saved | input_id=30 | result_id=33
+2026-12-07T22:47:21.336Z | worker-b/t1 | batch_claimed | count=3 | ids=37,38,39
+2026-12-07T22:47:21.714Z | worker-b/t1 | row_saved | input_id=37 | result_id=35
+2026-12-07T22:47:22.225Z | worker-b/t1 | row_saved | input_id=38 | result_id=40
+2026-12-07T22:47:22.569Z | worker-b/t1 | row_saved | input_id=39 | result_id=42
+2026-12-07T22:47:22.570Z | worker-b/t1 | batch_claimed | count=3 | ids=46,47,48
+2026-12-07T22:47:23.047Z | worker-b/t1 | row_saved | input_id=46 | result_id=45
+2026-12-07T22:47:23.381Z | worker-b/t1 | row_saved | input_id=47 | result_id=49
+2026-12-07T22:47:23.618Z | worker-b/t1 | row_saved | input_id=48 | result_id=51
+2026-12-07T22:47:23.618Z | worker-b/t1 | batch_claimed | count=3 | ids=55,56,57
+2026-12-07T22:47:24.205Z | worker-b/t1 | row_saved | input_id=55 | result_id=56
+2026-12-07T22:47:24.406Z | worker-b/t1 | row_saved | input_id=56 | result_id=58
+2026-12-07T22:47:24.611Z | worker-b/t1 | row_saved | input_id=57 | result_id=59
+2026-12-07T22:47:24.611Z | worker-b/t1 | batch_empty | consecutive=1
+2026-12-07T22:47:24.912Z | worker-b/t1 | batch_empty | consecutive=2
+2026-12-07T22:47:24.913Z | worker-b/t1 | worker_done | count=21 | ids=4,5,6,10,11,12,19,20,21,28,29,30,37,38,39,46,47,48,55,56,57
+
+== worker-c ==
+2026-12-07T22:47:16.756Z | worker-c/t1 | worker_start | thread=t1 | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-07T22:47:16.763Z | worker-c/t1 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-07T22:47:16.765Z | worker-c/t1 | batch_claimed | count=3 | ids=7,8,9
+2026-12-07T22:47:17.045Z | worker-c/t1 | row_saved | input_id=7 | result_id=2
+2026-12-07T22:47:17.538Z | worker-c/t1 | row_saved | input_id=8 | result_id=5
+2026-12-07T22:47:18.057Z | worker-c/t1 | row_saved | input_id=9 | result_id=9
+2026-12-07T22:47:18.057Z | worker-c/t1 | batch_claimed | count=3 | ids=16,17,18
+2026-12-07T22:47:18.616Z | worker-c/t1 | row_saved | input_id=16 | result_id=13
+2026-12-07T22:47:18.826Z | worker-c/t1 | row_saved | input_id=17 | result_id=15
+2026-12-07T22:47:19.298Z | worker-c/t1 | row_saved | input_id=18 | result_id=18
+2026-12-07T22:47:19.298Z | worker-c/t1 | batch_claimed | count=3 | ids=25,26,27
+2026-12-07T22:47:19.599Z | worker-c/t1 | row_saved | input_id=25 | result_id=19
+2026-12-07T22:47:20.126Z | worker-c/t1 | row_saved | input_id=26 | result_id=24
+2026-12-07T22:47:20.391Z | worker-c/t1 | row_saved | input_id=27 | result_id=26
+2026-12-07T22:47:20.392Z | worker-c/t1 | batch_claimed | count=3 | ids=31,32,33
+2026-12-07T22:47:20.781Z | worker-c/t1 | row_saved | input_id=31 | result_id=28
+2026-12-07T22:47:21.223Z | worker-c/t1 | row_saved | input_id=32 | result_id=32
+2026-12-07T22:47:21.813Z | worker-c/t1 | row_saved | input_id=33 | result_id=36
+2026-12-07T22:47:21.813Z | worker-c/t1 | batch_claimed | count=3 | ids=40,41,42
+2026-12-07T22:47:22.032Z | worker-c/t1 | row_saved | input_id=40 | result_id=38
+2026-12-07T22:47:22.448Z | worker-c/t1 | row_saved | input_id=41 | result_id=41
+2026-12-07T22:47:22.789Z | worker-c/t1 | row_saved | input_id=42 | result_id=44
+2026-12-07T22:47:22.790Z | worker-c/t1 | batch_claimed | count=3 | ids=49,50,51
+2026-12-07T22:47:23.122Z | worker-c/t1 | row_saved | input_id=49 | result_id=46
+2026-12-07T22:47:23.363Z | worker-c/t1 | row_saved | input_id=50 | result_id=48
+2026-12-07T22:47:23.684Z | worker-c/t1 | row_saved | input_id=51 | result_id=52
+2026-12-07T22:47:23.684Z | worker-c/t1 | batch_claimed | count=3 | ids=58,59,60
+2026-12-07T22:47:24.085Z | worker-c/t1 | row_saved | input_id=58 | result_id=54
+2026-12-07T22:47:24.299Z | worker-c/t1 | row_saved | input_id=59 | result_id=57
+2026-12-07T22:47:24.672Z | worker-c/t1 | row_saved | input_id=60 | result_id=60
+2026-12-07T22:47:24.673Z | worker-c/t1 | batch_empty | consecutive=1
+2026-12-07T22:47:24.974Z | worker-c/t1 | batch_empty | consecutive=2
+2026-12-07T22:47:24.975Z | worker-c/t1 | worker_done | count=21 | ids=7,8,9,16,17,18,25,26,27,31,32,33,40,41,42,49,50,51,58,59,60
+
+== salidas ==
+worker-a_exit=0
+worker-b_exit=0
+worker-c_exit=0
+
+== 99_verify.sql ==
+DO
+NOTICE:  verificación OK
+  status   | filas 
+-----------+-------
+ processed |    60
+(1 row)
+
+ worker_identifier | filas 
+-------------------+-------
+ worker-a/t1       |    18
+ worker-b/t1       |    21
+ worker-c/t1       |    21
+(3 rows)
+
+ id | input_id | worker_identifier |            date            
+----+----------+-------------------+----------------------------
+  1 |        4 | worker-b/t1       | 2026-12-07 22:47:16.965978
+  2 |        7 | worker-c/t1       | 2026-12-07 22:47:17.04441
+  3 |        1 | worker-a/t1       | 2026-12-07 22:47:17.06333
+  4 |        5 | worker-b/t1       | 2026-12-07 22:47:17.345621
+  5 |        8 | worker-c/t1       | 2026-12-07 22:47:17.536906
+  6 |        2 | worker-a/t1       | 2026-12-07 22:47:17.557371
+  7 |        6 | worker-b/t1       | 2026-12-07 22:47:17.615922
+  8 |        3 | worker-a/t1       | 2026-12-07 22:47:17.865951
+  9 |        9 | worker-c/t1       | 2026-12-07 22:47:18.05619
+ 10 |       10 | worker-b/t1       | 2026-12-07 22:47:18.175462
+ 11 |       13 | worker-a/t1       | 2026-12-07 22:47:18.28299
+ 12 |       14 | worker-a/t1       | 2026-12-07 22:47:18.606108
+ 13 |       16 | worker-c/t1       | 2026-12-07 22:47:18.615717
+ 14 |       11 | worker-b/t1       | 2026-12-07 22:47:18.756399
+ 15 |       17 | worker-c/t1       | 2026-12-07 22:47:18.82579
+ 16 |       12 | worker-b/t1       | 2026-12-07 22:47:19.152534
+ 17 |       15 | worker-a/t1       | 2026-12-07 22:47:19.183268
+ 18 |       18 | worker-c/t1       | 2026-12-07 22:47:19.297382
+ 19 |       25 | worker-c/t1       | 2026-12-07 22:47:19.597985
+ 20 |       19 | worker-b/t1       | 2026-12-07 22:47:19.656909
+ 21 |       22 | worker-a/t1       | 2026-12-07 22:47:19.735752
+ 22 |       20 | worker-b/t1       | 2026-12-07 22:47:19.999843
+ 23 |       23 | worker-a/t1       | 2026-12-07 22:47:20.063691
+ 24 |       26 | worker-c/t1       | 2026-12-07 22:47:20.12591
+ 25 |       21 | worker-b/t1       | 2026-12-07 22:47:20.358159
+ 26 |       27 | worker-c/t1       | 2026-12-07 22:47:20.390686
+ 27 |       24 | worker-a/t1       | 2026-12-07 22:47:20.592182
+ 28 |       31 | worker-c/t1       | 2026-12-07 22:47:20.78105
+ 29 |       28 | worker-b/t1       | 2026-12-07 22:47:20.793555
+ 30 |       34 | worker-a/t1       | 2026-12-07 22:47:20.95612
+ 31 |       29 | worker-b/t1       | 2026-12-07 22:47:21.047889
+ 32 |       32 | worker-c/t1       | 2026-12-07 22:47:21.22283
+ 33 |       30 | worker-b/t1       | 2026-12-07 22:47:21.335457
+ 34 |       35 | worker-a/t1       | 2026-12-07 22:47:21.438575
+ 35 |       37 | worker-b/t1       | 2026-12-07 22:47:21.71338
+ 36 |       33 | worker-c/t1       | 2026-12-07 22:47:21.812757
+ 37 |       36 | worker-a/t1       | 2026-12-07 22:47:21.835592
+ 38 |       40 | worker-c/t1       | 2026-12-07 22:47:22.031351
+ 39 |       43 | worker-a/t1       | 2026-12-07 22:47:22.176889
+ 40 |       38 | worker-b/t1       | 2026-12-07 22:47:22.224436
+(40 rows)
+
+ resultados | entradas_distintas 
+------------+--------------------
+         60 |                 60
+(1 row)
+
+ min_id | max_id | filas | huecos 
+--------+--------+-------+--------
+      1 |     60 |    60 |      0
+(1 row)
+
+ worker_identifier |      primer_resultado      |      ultimo_resultado      
+-------------------+----------------------------+----------------------------
+ worker-a/t1       | 2026-12-07 22:47:17.06333  | 2026-12-07 22:47:24.179143
+ worker-b/t1       | 2026-12-07 22:47:16.965978 | 2026-12-07 22:47:24.609778
+ worker-c/t1       | 2026-12-07 22:47:17.04441  | 2026-12-07 22:47:24.671812
+(3 rows)
+
+ workers 
+---------
+       3
+(1 row)
+
