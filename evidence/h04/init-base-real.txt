@@ -1,0 +1,17 @@
+== init sobre la base real de H3 (concurrencia-lab-db, 10.89.0.2) ==
+2026-12-07T22:35:13.825Z | INFO | src.db | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-07T22:35:13.826Z | INFO | __main__ | seed omitido: input ya tenía 200 filas
+2026-12-07T22:35:13.826Z | INFO | __main__ | init completado: input antes=200, después=200, SEED_ROWS=200
+exit=0
+
+== conteos ==
+ count 
+-------
+   200
+(1 row)
+
+ count 
+-------
+     0
+(1 row)
+

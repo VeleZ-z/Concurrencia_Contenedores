@@ -1,0 +1,23 @@
+== init #1 (sin esperar a la base: se ven los reintentos) ==
+2026-12-07T22:34:00.209Z | WARNING | src.db | No se pudo conectar a PostgreSQL en concurrencia-h4-tmpdb:5432/concurrencia (intento 1/30): connection to server at "concurrencia-h4-tmpdb" (10.89.0.15), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+. Reintento en 1s
+2026-12-07T22:34:01.218Z | INFO | src.db | Conexión a PostgreSQL establecida (intento 2/30)
+2026-12-07T22:34:01.224Z | INFO | __main__ | init completado: input antes=0, después=37, SEED_ROWS=37
+exit=0
+
+== init #2 (la base ya tiene datos) ==
+2026-12-07T22:34:01.888Z | INFO | src.db | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-07T22:34:01.890Z | INFO | __main__ | seed omitido: input ya tenía 37 filas
+2026-12-07T22:34:01.890Z | INFO | __main__ | init completado: input antes=37, después=37, SEED_ROWS=37
+exit=0
+ input 
+-------
+    37
+(1 row)
+
+ result 
+--------
+      0
+(1 row)
+
