@@ -1,0 +1,33 @@
+== init con POSTGRES_PASSWORD incorrecta ==
+2026-12-07T22:35:17.477Z | ERROR | src.db | PostgreSQL rechazó la autenticación; no se reintenta: connection to server at "db" (10.89.0.2), port 5432 failed: FATAL: password authentication failed for user "lab_user"
+2026-12-07T22:35:17.478Z | ERROR | __main__ | Falló la inicialización
+Traceback (most recent call last):
+  File "/app/src/db.py", line 21, in conectar
+    conn = psycopg2.connect(
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.OperationalError: connection to server at "db" (10.89.0.2), port 5432 failed: FATAL:  password authentication failed for user "lab_user"
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/src/init_db.py", line 37, in main
+    with db.conexion(config) as conn:
+         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/app/src/db.py", line 75, in conexion
+    conn = conectar(config)
+           ^^^^^^^^^^^^^^^^
+  File "/app/src/db.py", line 45, in conectar
+    raise RuntimeError(
+RuntimeError: PostgreSQL rechazó la autenticación
+
+real	0m0,724s
+user	0m0,077s
+sys	0m0,074s
+exit=1
