@@ -1,0 +1,33 @@
+# Matriz de cumplimiento
+
+Estados posibles: `PENDIENTE`, `CUMPLE`, `NO CUMPLE`, `NO VERIFICABLE`. Cada fila se marca únicamente después de revisar la evidencia indicada.
+
+| Requisito | Implementación | Evidencia | Comando de verificación | Estado |
+|---|---|---|---|---|
+| Al menos 5 contenedores concurrentes | Seis workers en `docker-compose.yml` | `evidence/safe/h08/` y captura 01 | `podman ps --filter label=com.docker.compose.project=concurrencia` | PENDIENTE |
+| Entradas distintas por contenedor | Reclamo por lotes en `app/src/db.py` | Resultados sin `input_id` repetidos y distribución por worker | `SELECT input_id FROM result GROUP BY input_id HAVING COUNT(*) > 1;` | PENDIENTE |
+| Tabla `input` y tres estados | `sql/01_schema.sql` | `\d input` y conteos por estado | `podman compose exec -T db psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c '\d input'` | PENDIENTE |
+| Tabla `result` con sus cuatro datos | `sql/01_schema.sql` | `\d result` y muestra de filas | `podman compose exec -T db psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c '\d result'` | PENDIENTE |
+| Escrituras concurrentes en la BD | Tx2 por fila en `app/src/db.py` | Primeras 40 inserciones intercaladas | `SELECT id, input_id, worker_identifier, date FROM result ORDER BY id LIMIT 40;` | PENDIENTE |
+| Evidencia de concurrencia | `scripts/collect_evidence.sh` | Capturas periódicas, logs, stats e intervalos | Revisar al menos 20 instantáneas y capturas 01–04 | PENDIENTE |
+| Contenedor de inicialización | Servicio `init` | Logs y doble ejecución sin duplicados | `podman compose -p concurrencia run --rm init` | PENDIENTE |
+| PostgreSQL y Compose | `docker-compose.yml` | Configuración y corrida completa | `podman compose -p concurrencia config --quiet && ./scripts/up.sh` | PENDIENTE |
+| No leer el mismo `pending` | `FOR UPDATE SKIP LOCKED` | Duplicados seguros = 0; comparación ingenua | `./scripts/verify.sh` y `CONFIRM_NAIVE_RESET=yes ./scripts/demo_naive.sh` | PENDIENTE |
+| No calcular IDs manualmente | `SERIAL` e inserciones sin `id` | Revisión estática y `\d result` | `! grep -RniE 'MAX[[:space:]]*\([[:space:]]*id|last_insert_id' app/src sql` | PENDIENTE |
+| Autoincremental a cargo de la BD | `SERIAL` en `result` | Secuencia y explicación de huecos | `\d result` y consulta de `min(id)`, `max(id)`, `count(*)` | PENDIENTE |
+| Locks explícitos | `app/src/db.py` y `app/src/shared_log.py` | Código y archivo sin líneas corruptas | `grep -RniE 'SKIP LOCKED|threading.Lock|flock|os.write|os.fsync' app/src` | PENDIENTE |
+| Escrituras atómicas cortas | Un `os.write` en `shared_log.py` | Archivo con todas las líneas válidas | Validación regex y comparación de líneas con `COUNT(*) FROM result` | PENDIENTE |
+| Código en GitHub | Rama `main`, commit `a09367a`, tag `v1.1.0` | Repositorio remoto e historial publicado por el usuario | `git log --graph --all && git ls-remote origin` | CUMPLE |
+| Scripts de tablas y datos | `sql/01_schema.sql` y `sql/02_seed.sql` | Esquema y seed idempotente | Aplicar el seed/init dos veces y comparar conteos | PENDIENTE |
+| Informe técnico de siete secciones | `docs/informe/informe.md` e `informe.docx` | Documento con las secciones del enunciado | Apertura del DOCX y `grep '^## ' docs/informe/informe.md` | PENDIENTE |
+| Sustentación | `docs/sustentacion.md` | Preguntas, guion y ensayo final | Revisar `evidence/safe/h12/ensayo-final.txt` | PENDIENTE |
+
+## Cobertura prevista de la rúbrica
+
+| Criterio | Cobertura |
+|---|---|
+| Despliegue de contenedores | Compose, corrida completa y ensayo final. |
+| Lectura concurrente | Reclamos seguros y distribución de resultados. |
+| Escrituras concurrentes | Inserciones intercaladas y actividad de la BD. |
+| Análisis de concurrencia | Comparación seguro/ingenuo y explicación del informe. |
+| Uso explícito de locks | Locks de fila, mutex de hilos y `flock`. |
