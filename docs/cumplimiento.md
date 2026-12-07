@@ -17,7 +17,7 @@ Estados posibles: `PENDIENTE`, `CUMPLE`, `NO CUMPLE`, `NO VERIFICABLE`. Cada fil
 | Autoincremental a cargo de la BD | `SERIAL` en `result` | Secuencia y explicación de huecos | `\d result` y consulta de `min(id)`, `max(id)`, `count(*)` | PENDIENTE |
 | Locks explícitos | `app/src/db.py` y `app/src/shared_log.py` | Código y archivo sin líneas corruptas | `grep -RniE 'SKIP LOCKED|threading.Lock|flock|os.write|os.fsync' app/src` | PENDIENTE |
 | Escrituras atómicas cortas | Un `os.write` en `shared_log.py` | Archivo con todas las líneas válidas | Validación regex y comparación de líneas con `COUNT(*) FROM result` | PENDIENTE |
-| Código en GitHub | Rama `main`, commit `a09367a`, tag `v1.1.0` | Repositorio remoto e historial publicado por el usuario | `git log --graph --all && git ls-remote origin` | CUMPLE |
+| Código en GitHub | Rama `main`, commits y tag final | Se verificará al cierre (H12) | `git log --graph --all && git ls-remote origin` | PENDIENTE |
 | Scripts de tablas y datos | `sql/01_schema.sql` y `sql/02_seed.sql` | `evidence/h03/seed_counts.txt` (dos ejecuciones dejan 200 filas) | Aplicar el seed dos veces y comparar conteos | CUMPLE |
 | Informe técnico de siete secciones | `docs/informe/informe.md` e `informe.docx` | Documento con las secciones del enunciado | Apertura del DOCX y `grep '^## ' docs/informe/informe.md` | PENDIENTE |
 | Sustentación | `docs/sustentacion.md` | Preguntas, guion y ensayo final | Revisar `evidence/safe/h12/ensayo-final.txt` | PENDIENTE |
