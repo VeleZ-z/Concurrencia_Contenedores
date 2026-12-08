@@ -1,0 +1,61 @@
+2026-12-08T00:44:25.318141000-05:00 The files belonging to this database system will be owned by user "postgres".
+2026-12-08T00:44:25.319868000-05:00 This user must also own the server process.
+2026-12-08T00:44:25.320078000-05:00 
+2026-12-08T00:44:25.320155000-05:00 The database cluster will be initialized with locale "en_US.utf8".
+2026-12-08T00:44:25.320191000-05:00 The default database encoding has accordingly been set to "UTF8".
+2026-12-08T00:44:25.320241000-05:00 The default text search configuration will be set to "english".
+2026-12-08T00:44:25.320311000-05:00 
+2026-12-08T00:44:25.320361000-05:00 Data page checksums are disabled.
+2026-12-08T00:44:25.320405000-05:00 
+2026-12-08T00:44:25.320447000-05:00 fixing permissions on existing directory /var/lib/postgresql/data ... ok
+2026-12-08T00:44:25.320476000-05:00 creating subdirectories ... ok
+2026-12-08T00:44:25.320518000-05:00 selecting dynamic shared memory implementation ... posix
+2026-12-08T00:44:25.334276000-05:00 selecting default max_connections ... 100
+2026-12-08T00:44:25.349306000-05:00 selecting default shared_buffers ... 128MB
+2026-12-08T00:44:25.374416000-05:00 selecting default time zone ... UTC
+2026-12-08T00:44:25.375402000-05:00 creating configuration files ... ok
+2026-12-08T00:44:25.453250000-05:00 running bootstrap script ... ok
+2026-12-08T00:44:25.569433000-05:00 sh: locale: not found
+2026-12-08T00:44:25.569764000-05:00 2026-12-08 05:44:25.569 UTC [46] WARNING:  no usable system locales were found
+2026-12-08T00:44:25.771007000-05:00 performing post-bootstrap initialization ... ok
+2026-12-08T00:44:26.475573000-05:00 syncing data to disk ... ok
+2026-12-08T00:44:26.475905000-05:00 
+2026-12-08T00:44:26.475954000-05:00 
+2026-12-08T00:44:26.475987000-05:00 Success. You can now start the database server using:
+2026-12-08T00:44:26.476021000-05:00 
+2026-12-08T00:44:26.476052000-05:00     pg_ctl -D /var/lib/postgresql/data -l logfile start
+2026-12-08T00:44:26.476092000-05:00 
+2026-12-08T00:44:26.476122000-05:00 initdb: warning: enabling "trust" authentication for local connections
+2026-12-08T00:44:26.476156000-05:00 initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-12-08T00:44:26.518081000-05:00 waiting for server to start....2026-12-08 05:44:26.517 UTC [52] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-08T00:44:26.525359000-05:00 2026-12-08 05:44:26.525 UTC [52] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+2026-12-08T00:44:26.558106000-05:00 2026-12-08 05:44:26.558 UTC [55] LOG:  database system was shut down at 2026-12-08 05:44:25 UTC
+2026-12-08T00:44:26.576295000-05:00 2026-12-08 05:44:26.575 UTC [52] LOG:  database system is ready to accept connections
+2026-12-08T00:44:26.593712000-05:00  done
+2026-12-08T00:44:26.593877000-05:00 server started
+2026-12-08T00:44:26.615448000-05:00 2026-12-08 05:44:26.615 UTC [70] FATAL:  database "concurrencia" does not exist
+2026-12-08T00:44:26.684260000-05:00 CREATE DATABASE
+2026-12-08T00:44:26.684525000-05:00 
+2026-12-08T00:44:26.684619000-05:00 
+2026-12-08T00:44:26.684676000-05:00 /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+2026-12-08T00:44:26.684729000-05:00 
+2026-12-08T00:44:26.685428000-05:00 waiting for server to shut down....2026-12-08 05:44:26.685 UTC [52] LOG:  received fast shutdown request
+2026-12-08T00:44:26.692902000-05:00 2026-12-08 05:44:26.692 UTC [52] LOG:  aborting any active transactions
+2026-12-08T00:44:26.694308000-05:00 2026-12-08 05:44:26.694 UTC [52] LOG:  background worker "logical replication launcher" (PID 58) exited with exit code 1
+2026-12-08T00:44:26.694707000-05:00 2026-12-08 05:44:26.694 UTC [53] LOG:  shutting down
+2026-12-08T00:44:26.701435000-05:00 2026-12-08 05:44:26.701 UTC [53] LOG:  checkpoint starting: shutdown immediate
+2026-12-08T00:44:26.974108000-05:00 2026-12-08 05:44:26.974 UTC [53] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.022 s, sync=0.216 s, total=0.280 s; sync files=301, longest=0.018 s, average=0.001 s; distance=4355 kB, estimate=4355 kB; lsn=0/1949CE0, redo lsn=0/1949CE0
+2026-12-08T00:44:26.977212000-05:00 2026-12-08 05:44:26.977 UTC [52] LOG:  database system is shut down
+2026-12-08T00:44:26.986517000-05:00  done
+2026-12-08T00:44:26.986596000-05:00 server stopped
+2026-12-08T00:44:26.987162000-05:00 
+2026-12-08T00:44:26.987248000-05:00 PostgreSQL init process complete; ready for start up.
+2026-12-08T00:44:26.987287000-05:00 
+2026-12-08T00:44:27.010965000-05:00 2026-12-08 05:44:27.010 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-08T00:44:27.011076000-05:00 2026-12-08 05:44:27.010 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-08T00:44:27.011114000-05:00 2026-12-08 05:44:27.010 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-08T00:44:27.025019000-05:00 2026-12-08 05:44:27.024 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+2026-12-08T00:44:27.040709000-05:00 2026-12-08 05:44:27.040 UTC [75] LOG:  database system was shut down at 2026-12-08 05:44:26 UTC
+2026-12-08T00:44:27.050943000-05:00 2026-12-08 05:44:27.050 UTC [1] LOG:  database system is ready to accept connections
+2026-12-08T00:44:27.823339000-05:00 2026-12-08 05:44:27.823 UTC [92] ERROR:  relation "input" does not exist at character 30
+2026-12-08T00:44:27.825560000-05:00 2026-12-08 05:44:27.823 UTC [92] STATEMENT:  SELECT status, COUNT(*) FROM input GROUP BY status ORDER BY status
