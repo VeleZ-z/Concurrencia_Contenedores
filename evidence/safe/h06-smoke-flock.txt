@@ -1,0 +1,116 @@
+== smoke de flock: 2 contenedores x 2 hilos sobre el mismo volumen ==
+base: concurrencia-lab-db | volumen: concurrencia_h6_shared | archivo: resultados_flock.log
+SHARED_LOG_FILE=resultados_flock.log | PROCESS_DELAY_MS_MIN=0 | PROCESS_DELAY_MS_MAX=20 | SEED_ROWS=600
+
+== salidas ==
+worker-a_exit=0
+worker-b_exit=0
+workers_rc=0
+
+== worker_done ==
+/tmp/opencode/h6-smoke/worker-a.log:2026-12-08T00:14:18.264Z | worker-a/t2 | worker_done | count=153 | first=4 | last=591
+/tmp/opencode/h6-smoke/worker-a.log:2026-12-08T00:14:18.310Z | worker-a/t1 | worker_done | count=150 | first=10 | last=600
+/tmp/opencode/h6-smoke/worker-a.log:2026-12-08T00:14:18.310Z | worker-a/main | worker_done | count=303 | first=4 | last=600
+/tmp/opencode/h6-smoke/worker-b.log:2026-12-08T00:14:18.287Z | worker-b/t1 | worker_done | count=147 | first=1 | last=594
+/tmp/opencode/h6-smoke/worker-b.log:2026-12-08T00:14:18.299Z | worker-b/t2 | worker_done | count=150 | first=7 | last=597
+/tmp/opencode/h6-smoke/worker-b.log:2026-12-08T00:14:18.300Z | worker-b/main | worker_done | count=297 | first=1 | last=597
+
+== archivo compartido ==
+lineas_archivo=600
+validas=600
+mal_formadas=0
+input_repetidos_archivo=0
+sha256=5233fc1fc538096c7212b1db970a3e65d99bf08f92c5251d0f19e738f738e774
+    150 worker-a/t1
+    153 worker-a/t2
+    147 worker-b/t1
+    150 worker-b/t2
+
+== base de datos ==
+filas_result=600
+input_repetidos_bd=0
+
+== 99_verify.sql ==
+verify_exit=0
+NOTICE:  verificación OK
+DO
+  status   | filas 
+-----------+-------
+ processed |   600
+(1 row)
+
+ worker_identifier | filas 
+-------------------+-------
+ worker-a/t1       |   150
+ worker-a/t2       |   153
+ worker-b/t1       |   147
+ worker-b/t2       |   150
+(4 rows)
+
+ id | input_id | worker_identifier |            date            
+----+----------+-------------------+----------------------------
+  1 |       10 | worker-a/t1       | 2026-12-08 00:14:13.288591
+  2 |        7 | worker-b/t2       | 2026-12-08 00:14:13.288546
+  3 |        4 | worker-a/t2       | 2026-12-08 00:14:13.297999
+  4 |        1 | worker-b/t1       | 2026-12-08 00:14:13.298535
+  5 |       11 | worker-a/t1       | 2026-12-08 00:14:13.318815
+  6 |        5 | worker-a/t2       | 2026-12-08 00:14:13.321028
+  7 |        8 | worker-b/t2       | 2026-12-08 00:14:13.33001
+  8 |        2 | worker-b/t1       | 2026-12-08 00:14:13.337598
+  9 |        6 | worker-a/t2       | 2026-12-08 00:14:13.343452
+ 10 |       12 | worker-a/t1       | 2026-12-08 00:14:13.348022
+ 11 |        9 | worker-b/t2       | 2026-12-08 00:14:13.352288
+ 12 |        3 | worker-b/t1       | 2026-12-08 00:14:13.370372
+ 13 |       13 | worker-a/t2       | 2026-12-08 00:14:13.37861
+ 14 |       16 | worker-b/t2       | 2026-12-08 00:14:13.389839
+ 15 |       19 | worker-a/t1       | 2026-12-08 00:14:13.392112
+ 16 |       14 | worker-a/t2       | 2026-12-08 00:14:13.398911
+ 17 |       22 | worker-b/t1       | 2026-12-08 00:14:13.400438
+ 18 |       17 | worker-b/t2       | 2026-12-08 00:14:13.410595
+ 19 |       15 | worker-a/t2       | 2026-12-08 00:14:13.426738
+ 20 |       20 | worker-a/t1       | 2026-12-08 00:14:13.434289
+ 21 |       23 | worker-b/t1       | 2026-12-08 00:14:13.447601
+ 22 |       18 | worker-b/t2       | 2026-12-08 00:14:13.449451
+ 23 |       21 | worker-a/t1       | 2026-12-08 00:14:13.456087
+ 24 |       25 | worker-a/t2       | 2026-12-08 00:14:13.461414
+ 25 |       24 | worker-b/t1       | 2026-12-08 00:14:13.46611
+ 26 |       31 | worker-b/t2       | 2026-12-08 00:14:13.486578
+ 27 |       28 | worker-a/t1       | 2026-12-08 00:14:13.494416
+ 28 |       26 | worker-a/t2       | 2026-12-08 00:14:13.495478
+ 29 |       32 | worker-b/t2       | 2026-12-08 00:14:13.50794
+ 30 |       27 | worker-a/t2       | 2026-12-08 00:14:13.513926
+ 31 |       34 | worker-b/t1       | 2026-12-08 00:14:13.517267
+ 32 |       29 | worker-a/t1       | 2026-12-08 00:14:13.532211
+ 33 |       35 | worker-b/t1       | 2026-12-08 00:14:13.546348
+ 34 |       33 | worker-b/t2       | 2026-12-08 00:14:13.54835
+ 35 |       37 | worker-a/t2       | 2026-12-08 00:14:13.553367
+ 36 |       30 | worker-a/t1       | 2026-12-08 00:14:13.555831
+ 37 |       36 | worker-b/t1       | 2026-12-08 00:14:13.574457
+ 38 |       38 | worker-a/t2       | 2026-12-08 00:14:13.579077
+ 39 |       40 | worker-b/t2       | 2026-12-08 00:14:13.598443
+ 40 |       46 | worker-b/t1       | 2026-12-08 00:14:13.604822
+(40 rows)
+
+ resultados | entradas_distintas 
+------------+--------------------
+        600 |                600
+(1 row)
+
+ min_id | max_id | filas | huecos 
+--------+--------+-------+--------
+      1 |    600 |   600 |      0
+(1 row)
+
+ worker_identifier |      primer_resultado      |      ultimo_resultado      
+-------------------+----------------------------+----------------------------
+ worker-a/t1       | 2026-12-08 00:14:13.288591 | 2026-12-08 00:14:18.293501
+ worker-a/t2       | 2026-12-08 00:14:13.297999 | 2026-12-08 00:14:18.244665
+ worker-b/t1       | 2026-12-08 00:14:13.298535 | 2026-12-08 00:14:18.263535
+ worker-b/t2       | 2026-12-08 00:14:13.288546 | 2026-12-08 00:14:18.289902
+(4 rows)
+
+ workers 
+---------
+       2
+(1 row)
+
