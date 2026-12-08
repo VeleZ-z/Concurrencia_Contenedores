@@ -1,0 +1,378 @@
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0m Container concurrencia-worker-4-1 Stopping 
+ Container concurrencia-worker-5-1 Stopping 
+ Container concurrencia-worker-3-1 Stopping 
+ Container concurrencia-worker-1-1 Stopping 
+ Container concurrencia-worker-2-1 Stopping 
+ Container concurrencia-worker-6-1 Stopping 
+ Container concurrencia-worker-4-1 Stopped 
+ Container concurrencia-worker-4-1 Removing 
+ Container concurrencia-worker-3-1 Stopped 
+ Container concurrencia-worker-3-1 Removing 
+ Container concurrencia-worker-1-1 Stopped 
+ Container concurrencia-worker-1-1 Removing 
+ Container concurrencia-worker-4-1 Removed 
+ Container concurrencia-worker-6-1 Stopped 
+ Container concurrencia-worker-6-1 Removing 
+ Container concurrencia-worker-2-1 Stopped 
+ Container concurrencia-worker-2-1 Removing 
+ Container concurrencia-worker-5-1 Stopped 
+ Container concurrencia-worker-5-1 Removing 
+ Container concurrencia-worker-3-1 Removed 
+ Container concurrencia-worker-6-1 Removed 
+ Container concurrencia-worker-5-1 Removed 
+ Container concurrencia-worker-1-1 Removed 
+ Container concurrencia-worker-2-1 Removed 
+ Container concurrencia-init-1 Stopping 
+ Container concurrencia-init-1 Stopped 
+ Container concurrencia-init-1 Removing 
+ Container concurrencia-init-1 Removed 
+ Container concurrencia-db-1 Stopping 
+ Container concurrencia-db-1 Error Error while Stopping
+Error response from daemon: removing container fa3c709720f705f3531ff4f499cac70aa6d84985c1065cc8d67a9bae1f6862d3 network: 1 error occurred:
+	* rootless netns: kill network process: permission denied
+Error: executing /usr/libexec/docker/cli-plugins/docker-compose -p concurrencia down: exit status 1
+primer_down_exit=1; reintentando
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0m Container concurrencia-db-1 Stopping 
+ Container concurrencia-db-1 Stopped 
+ Container concurrencia-db-1 Removing 
+ Container concurrencia-db-1 Removed 
+ Network concurrencia_default Removing 
+ Network concurrencia_default Removed 
+down_exit=0
+concurrencia_pgdata
+concurrencia_shared_data
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0m Image localhost/concurrencia-app:0.1.0 Building 
+ Image localhost/concurrencia-app:0.1.0 Building 
+Sending build context to Docker daemon  35.25kB
+STEP 1/11: FROM docker.io/library/python:3.12-slim
+STEP 2/11: ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1
+--> Using cache 24bb4bf71bdd1462044c86a513bdcd262067f5f86094efa759c9c51f9d7188af
+--> 24bb4bf71bdd
+STEP 3/11: WORKDIR /app
+--> Using cache e9d831ea8d194f94f92649bcaf343249ac7a0bfacbe3f8cc40d279c624ece00b
+--> e9d831ea8d19
+STEP 4/11: COPY app/requirements.txt ./requirements.txt
+--> Using cache 561bf52837190eb52f0d44118739c75b00ac1c1f292fcbc42faf975e3cd59d64
+--> 561bf5283719
+STEP 5/11: RUN python -m pip install --no-cache-dir -r requirements.txt
+--> Using cache 4012ebca0dfbd3461a622a0e969d0ff5ecd03c85e33d445442fb4a6e1415e9fa
+--> 4012ebca0dfb
+STEP 6/11: COPY app/src/ ./src/
+--> Using cache 057dd3e8ab6a318498c4204fee5712441411970f06fe1c1518694f40c878cdd7
+--> 057dd3e8ab6a
+STEP 7/11: COPY sql/ ./sql/
+--> Using cache ac3765412eb22bd478aaae90ead30171dab43fabda6c1444f9783f2e8b70c6c5
+--> ac3765412eb2
+STEP 8/11: RUN mkdir -p /shared && chown -R 1000:1000 /app /shared
+--> Using cache 688f6bcefc3950df6a534223b983a3c13c658cff3a3bd0215acf4a6cb3700a45
+--> 688f6bcefc39
+STEP 9/11: USER 1000:1000
+--> Using cache 5ce11da8c6e7296f0ad4375e01f41e7d7c858d73d00f35a8d1bae6b6b63d5c25
+--> 5ce11da8c6e7
+STEP 10/11: CMD ["python", "-m", "src.init_db"]
+--> Using cache 71c5a0129235081a7432fdeacbee96f2a4a38750d98e76d1614b3d0f12929a05
+--> 71c5a0129235
+STEP 11/11: LABEL "com.docker.compose.image.builder"="classic"
+--> Using cache fc03d10546ee5cc9e61a603c3a17ba8f3669fa2b31215a563ddec04035945674
+COMMIT localhost/concurrencia-app:0.1.0
+--> fc03d10546ee
+Successfully tagged localhost/concurrencia-app:0.1.0
+fc03d10546ee5cc9e61a603c3a17ba8f3669fa2b31215a563ddec04035945674
+Successfully built fc03d10546ee
+Successfully tagged localhost/concurrencia-app:0.1.0
+ Image localhost/concurrencia-app:0.1.0 Built 
+ Image localhost/concurrencia-app:0.1.0 Built 
+ Image localhost/concurrencia-app:0.1.0 Building 
+ Image localhost/concurrencia-app:0.1.0 Building 
+ Image localhost/concurrencia-app:0.1.0 Building 
+ Image localhost/concurrencia-app:0.1.0 Building 
+ Image localhost/concurrencia-app:0.1.0 Building 
+ Image localhost/concurrencia-app:0.1.0 Building 
+ Image localhost/concurrencia-app:0.1.0 Building 
+ Image localhost/concurrencia-app:0.1.0 Building 
+ Image localhost/concurrencia-app:0.1.0 Building 
+ Image localhost/concurrencia-app:0.1.0 Building 
+ Image localhost/concurrencia-app:0.1.0 Building 
+ Image localhost/concurrencia-app:0.1.0 Building 
+Sending build context to Docker daemon  35.25kB
+Sending build context to Docker daemon  35.25kB
+Sending build context to Docker daemon  35.25kB
+Sending build context to Docker daemon  35.25kB
+Sending build context to Docker daemon  35.25kB
+Sending build context to Docker daemon  35.25kB
+STEP 1/11: FROM docker.io/library/python:3.12-slim
+STEP 1/11: FROM docker.io/library/python:3.12-slim
+STEP 1/11: FROM docker.io/library/python:3.12-slim
+STEP 1/11: FROM docker.io/library/python:3.12-slim
+STEP 1/11: FROM docker.io/library/python:3.12-slim
+STEP 1/11: FROM docker.io/library/python:3.12-slim
+STEP 2/11: ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1
+--> Using cache 24bb4bf71bdd1462044c86a513bdcd262067f5f86094efa759c9c51f9d7188af
+--> 24bb4bf71bdd
+STEP 2/11: ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1
+STEP 2/11: ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1
+STEP 2/11: ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1
+STEP 2/11: ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1
+STEP 2/11: ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1
+--> Using cache 24bb4bf71bdd1462044c86a513bdcd262067f5f86094efa759c9c51f9d7188af
+--> 24bb4bf71bdd
+--> Using cache 24bb4bf71bdd1462044c86a513bdcd262067f5f86094efa759c9c51f9d7188af
+--> 24bb4bf71bdd
+--> Using cache 24bb4bf71bdd1462044c86a513bdcd262067f5f86094efa759c9c51f9d7188af
+--> 24bb4bf71bdd
+--> Using cache 24bb4bf71bdd1462044c86a513bdcd262067f5f86094efa759c9c51f9d7188af
+--> 24bb4bf71bdd
+--> Using cache 24bb4bf71bdd1462044c86a513bdcd262067f5f86094efa759c9c51f9d7188af
+--> 24bb4bf71bdd
+STEP 3/11: WORKDIR /app
+STEP 3/11: WORKDIR /app
+STEP 3/11: WORKDIR /app
+STEP 3/11: WORKDIR /app
+STEP 3/11: WORKDIR /app
+STEP 3/11: WORKDIR /app
+--> Using cache e9d831ea8d194f94f92649bcaf343249ac7a0bfacbe3f8cc40d279c624ece00b
+--> e9d831ea8d19
+--> Using cache e9d831ea8d194f94f92649bcaf343249ac7a0bfacbe3f8cc40d279c624ece00b
+--> e9d831ea8d19
+--> Using cache e9d831ea8d194f94f92649bcaf343249ac7a0bfacbe3f8cc40d279c624ece00b
+--> e9d831ea8d19
+STEP 4/11: COPY app/requirements.txt ./requirements.txt
+--> Using cache e9d831ea8d194f94f92649bcaf343249ac7a0bfacbe3f8cc40d279c624ece00b
+--> e9d831ea8d19
+--> Using cache e9d831ea8d194f94f92649bcaf343249ac7a0bfacbe3f8cc40d279c624ece00b
+--> e9d831ea8d19
+--> Using cache e9d831ea8d194f94f92649bcaf343249ac7a0bfacbe3f8cc40d279c624ece00b
+--> e9d831ea8d19
+STEP 4/11: COPY app/requirements.txt ./requirements.txt
+STEP 4/11: COPY app/requirements.txt ./requirements.txt
+STEP 4/11: COPY app/requirements.txt ./requirements.txt
+STEP 4/11: COPY app/requirements.txt ./requirements.txt
+STEP 4/11: COPY app/requirements.txt ./requirements.txt
+--> Using cache 561bf52837190eb52f0d44118739c75b00ac1c1f292fcbc42faf975e3cd59d64
+--> 561bf5283719
+--> Using cache 561bf52837190eb52f0d44118739c75b00ac1c1f292fcbc42faf975e3cd59d64
+--> 561bf5283719
+--> Using cache 561bf52837190eb52f0d44118739c75b00ac1c1f292fcbc42faf975e3cd59d64
+--> 561bf5283719
+--> Using cache 561bf52837190eb52f0d44118739c75b00ac1c1f292fcbc42faf975e3cd59d64
+--> 561bf5283719
+--> Using cache 561bf52837190eb52f0d44118739c75b00ac1c1f292fcbc42faf975e3cd59d64
+--> 561bf5283719
+--> Using cache 561bf52837190eb52f0d44118739c75b00ac1c1f292fcbc42faf975e3cd59d64
+--> 561bf5283719
+STEP 5/11: RUN python -m pip install --no-cache-dir -r requirements.txt
+--> Using cache 4012ebca0dfbd3461a622a0e969d0ff5ecd03c85e33d445442fb4a6e1415e9fa
+--> 4012ebca0dfb
+STEP 5/11: RUN python -m pip install --no-cache-dir -r requirements.txt
+--> Using cache 4012ebca0dfbd3461a622a0e969d0ff5ecd03c85e33d445442fb4a6e1415e9fa
+--> 4012ebca0dfb
+STEP 5/11: RUN python -m pip install --no-cache-dir -r requirements.txt
+STEP 5/11: RUN python -m pip install --no-cache-dir -r requirements.txt
+--> Using cache 4012ebca0dfbd3461a622a0e969d0ff5ecd03c85e33d445442fb4a6e1415e9fa
+--> 4012ebca0dfb
+--> Using cache 4012ebca0dfbd3461a622a0e969d0ff5ecd03c85e33d445442fb4a6e1415e9fa
+--> 4012ebca0dfb
+STEP 5/11: RUN python -m pip install --no-cache-dir -r requirements.txt
+STEP 5/11: RUN python -m pip install --no-cache-dir -r requirements.txt
+--> Using cache 4012ebca0dfbd3461a622a0e969d0ff5ecd03c85e33d445442fb4a6e1415e9fa
+--> 4012ebca0dfb
+--> Using cache 4012ebca0dfbd3461a622a0e969d0ff5ecd03c85e33d445442fb4a6e1415e9fa
+--> 4012ebca0dfb
+STEP 6/11: COPY app/src/ ./src/
+STEP 6/11: COPY app/src/ ./src/
+STEP 6/11: COPY app/src/ ./src/
+STEP 6/11: COPY app/src/ ./src/
+STEP 6/11: COPY app/src/ ./src/
+STEP 6/11: COPY app/src/ ./src/
+--> Using cache 057dd3e8ab6a318498c4204fee5712441411970f06fe1c1518694f40c878cdd7
+--> 057dd3e8ab6a
+--> Using cache 057dd3e8ab6a318498c4204fee5712441411970f06fe1c1518694f40c878cdd7
+--> 057dd3e8ab6a
+--> Using cache 057dd3e8ab6a318498c4204fee5712441411970f06fe1c1518694f40c878cdd7
+--> 057dd3e8ab6a
+--> Using cache 057dd3e8ab6a318498c4204fee5712441411970f06fe1c1518694f40c878cdd7
+--> 057dd3e8ab6a
+STEP 7/11: COPY sql/ ./sql/
+--> Using cache 057dd3e8ab6a318498c4204fee5712441411970f06fe1c1518694f40c878cdd7
+--> 057dd3e8ab6a
+--> Using cache 057dd3e8ab6a318498c4204fee5712441411970f06fe1c1518694f40c878cdd7
+--> 057dd3e8ab6a
+STEP 7/11: COPY sql/ ./sql/
+STEP 7/11: COPY sql/ ./sql/
+STEP 7/11: COPY sql/ ./sql/
+STEP 7/11: COPY sql/ ./sql/
+STEP 7/11: COPY sql/ ./sql/
+--> Using cache ac3765412eb22bd478aaae90ead30171dab43fabda6c1444f9783f2e8b70c6c5
+--> ac3765412eb2
+--> Using cache ac3765412eb22bd478aaae90ead30171dab43fabda6c1444f9783f2e8b70c6c5
+--> ac3765412eb2
+--> Using cache ac3765412eb22bd478aaae90ead30171dab43fabda6c1444f9783f2e8b70c6c5
+--> ac3765412eb2
+--> Using cache ac3765412eb22bd478aaae90ead30171dab43fabda6c1444f9783f2e8b70c6c5
+--> ac3765412eb2
+--> Using cache ac3765412eb22bd478aaae90ead30171dab43fabda6c1444f9783f2e8b70c6c5
+--> ac3765412eb2
+STEP 8/11: RUN mkdir -p /shared && chown -R 1000:1000 /app /shared
+--> Using cache ac3765412eb22bd478aaae90ead30171dab43fabda6c1444f9783f2e8b70c6c5
+--> ac3765412eb2
+STEP 8/11: RUN mkdir -p /shared && chown -R 1000:1000 /app /shared
+--> Using cache 688f6bcefc3950df6a534223b983a3c13c658cff3a3bd0215acf4a6cb3700a45
+--> 688f6bcefc39
+STEP 8/11: RUN mkdir -p /shared && chown -R 1000:1000 /app /shared
+STEP 8/11: RUN mkdir -p /shared && chown -R 1000:1000 /app /shared
+--> Using cache 688f6bcefc3950df6a534223b983a3c13c658cff3a3bd0215acf4a6cb3700a45
+--> 688f6bcefc39
+--> Using cache 688f6bcefc3950df6a534223b983a3c13c658cff3a3bd0215acf4a6cb3700a45
+--> 688f6bcefc39
+--> Using cache 688f6bcefc3950df6a534223b983a3c13c658cff3a3bd0215acf4a6cb3700a45
+--> 688f6bcefc39
+STEP 8/11: RUN mkdir -p /shared && chown -R 1000:1000 /app /shared
+STEP 8/11: RUN mkdir -p /shared && chown -R 1000:1000 /app /shared
+--> Using cache 688f6bcefc3950df6a534223b983a3c13c658cff3a3bd0215acf4a6cb3700a45
+--> 688f6bcefc39
+--> Using cache 688f6bcefc3950df6a534223b983a3c13c658cff3a3bd0215acf4a6cb3700a45
+--> 688f6bcefc39
+STEP 9/11: USER 1000:1000
+STEP 9/11: USER 1000:1000
+STEP 9/11: USER 1000:1000
+STEP 9/11: USER 1000:1000
+STEP 9/11: USER 1000:1000
+STEP 9/11: USER 1000:1000
+--> Using cache 5ce11da8c6e7296f0ad4375e01f41e7d7c858d73d00f35a8d1bae6b6b63d5c25
+--> 5ce11da8c6e7
+--> Using cache 5ce11da8c6e7296f0ad4375e01f41e7d7c858d73d00f35a8d1bae6b6b63d5c25
+--> 5ce11da8c6e7
+--> Using cache 5ce11da8c6e7296f0ad4375e01f41e7d7c858d73d00f35a8d1bae6b6b63d5c25
+--> 5ce11da8c6e7
+--> Using cache 5ce11da8c6e7296f0ad4375e01f41e7d7c858d73d00f35a8d1bae6b6b63d5c25
+--> 5ce11da8c6e7
+STEP 10/11: CMD ["python", "-m", "src.init_db"]
+--> Using cache 5ce11da8c6e7296f0ad4375e01f41e7d7c858d73d00f35a8d1bae6b6b63d5c25
+--> 5ce11da8c6e7
+STEP 10/11: CMD ["python", "-m", "src.init_db"]
+--> Using cache 5ce11da8c6e7296f0ad4375e01f41e7d7c858d73d00f35a8d1bae6b6b63d5c25
+--> 5ce11da8c6e7
+STEP 10/11: CMD ["python", "-m", "src.init_db"]
+STEP 10/11: CMD ["python", "-m", "src.init_db"]
+STEP 10/11: CMD ["python", "-m", "src.init_db"]
+STEP 10/11: CMD ["python", "-m", "src.init_db"]
+--> Using cache 71c5a0129235081a7432fdeacbee96f2a4a38750d98e76d1614b3d0f12929a05
+--> 71c5a0129235
+--> Using cache 71c5a0129235081a7432fdeacbee96f2a4a38750d98e76d1614b3d0f12929a05
+--> 71c5a0129235
+--> Using cache 71c5a0129235081a7432fdeacbee96f2a4a38750d98e76d1614b3d0f12929a05
+--> 71c5a0129235
+--> Using cache 71c5a0129235081a7432fdeacbee96f2a4a38750d98e76d1614b3d0f12929a05
+--> 71c5a0129235
+STEP 11/11: LABEL "com.docker.compose.image.builder"="classic"
+--> Using cache 71c5a0129235081a7432fdeacbee96f2a4a38750d98e76d1614b3d0f12929a05
+--> Using cache 71c5a0129235081a7432fdeacbee96f2a4a38750d98e76d1614b3d0f12929a05
+--> 71c5a0129235
+--> 71c5a0129235
+STEP 11/11: LABEL "com.docker.compose.image.builder"="classic"
+STEP 11/11: LABEL "com.docker.compose.image.builder"="classic"
+STEP 11/11: LABEL "com.docker.compose.image.builder"="classic"
+STEP 11/11: LABEL "com.docker.compose.image.builder"="classic"
+STEP 11/11: LABEL "com.docker.compose.image.builder"="classic"
+--> Using cache fc03d10546ee5cc9e61a603c3a17ba8f3669fa2b31215a563ddec04035945674
+COMMIT localhost/concurrencia-app:0.1.0
+--> Using cache fc03d10546ee5cc9e61a603c3a17ba8f3669fa2b31215a563ddec04035945674
+COMMIT localhost/concurrencia-app:0.1.0
+--> Using cache fc03d10546ee5cc9e61a603c3a17ba8f3669fa2b31215a563ddec04035945674
+COMMIT localhost/concurrencia-app:0.1.0
+--> Using cache fc03d10546ee5cc9e61a603c3a17ba8f3669fa2b31215a563ddec04035945674
+COMMIT localhost/concurrencia-app:0.1.0
+--> Using cache fc03d10546ee5cc9e61a603c3a17ba8f3669fa2b31215a563ddec04035945674
+COMMIT localhost/concurrencia-app:0.1.0
+--> Using cache fc03d10546ee5cc9e61a603c3a17ba8f3669fa2b31215a563ddec04035945674
+COMMIT localhost/concurrencia-app:0.1.0
+--> fc03d10546ee
+Successfully tagged localhost/concurrencia-app:0.1.0
+--> fc03d10546ee
+fc03d10546ee5cc9e61a603c3a17ba8f3669fa2b31215a563ddec04035945674
+Successfully built fc03d10546ee
+Successfully tagged localhost/concurrencia-app:0.1.0
+ Image localhost/concurrencia-app:0.1.0 Built 
+ Image localhost/concurrencia-app:0.1.0 Built 
+Successfully tagged localhost/concurrencia-app:0.1.0
+--> fc03d10546ee
+Successfully tagged localhost/concurrencia-app:0.1.0
+--> fc03d10546ee
+Successfully tagged localhost/concurrencia-app:0.1.0
+--> fc03d10546ee
+Successfully tagged localhost/concurrencia-app:0.1.0
+--> fc03d10546ee
+Successfully tagged localhost/concurrencia-app:0.1.0
+fc03d10546ee5cc9e61a603c3a17ba8f3669fa2b31215a563ddec04035945674
+Successfully built fc03d10546ee
+Successfully tagged localhost/concurrencia-app:0.1.0
+ Image localhost/concurrencia-app:0.1.0 Built 
+ Image localhost/concurrencia-app:0.1.0 Built 
+fc03d10546ee5cc9e61a603c3a17ba8f3669fa2b31215a563ddec04035945674
+Successfully built fc03d10546ee
+Successfully tagged localhost/concurrencia-app:0.1.0
+ Image localhost/concurrencia-app:0.1.0 Built 
+ Image localhost/concurrencia-app:0.1.0 Built 
+fc03d10546ee5cc9e61a603c3a17ba8f3669fa2b31215a563ddec04035945674
+Successfully built fc03d10546ee
+Successfully tagged localhost/concurrencia-app:0.1.0
+ Image localhost/concurrencia-app:0.1.0 Built 
+ Image localhost/concurrencia-app:0.1.0 Built 
+fc03d10546ee5cc9e61a603c3a17ba8f3669fa2b31215a563ddec04035945674
+Successfully built fc03d10546ee
+Successfully tagged localhost/concurrencia-app:0.1.0
+ Image localhost/concurrencia-app:0.1.0 Built 
+ Image localhost/concurrencia-app:0.1.0 Built 
+fc03d10546ee5cc9e61a603c3a17ba8f3669fa2b31215a563ddec04035945674
+Successfully built fc03d10546ee
+Successfully tagged localhost/concurrencia-app:0.1.0
+ Image localhost/concurrencia-app:0.1.0 Built 
+ Image localhost/concurrencia-app:0.1.0 Built 
+ Volume concurrencia_shared_data Creating 
+ Network concurrencia_default Creating 
+ Volume concurrencia_pgdata Creating 
+ Network concurrencia_default Created 
+ Volume concurrencia_shared_data Created 
+ Volume concurrencia_pgdata Created 
+ Container concurrencia-db-1 Creating 
+ Container concurrencia-db-1 Created 
+ Container concurrencia-init-1 Creating 
+ Container concurrencia-init-1 Created 
+ Container concurrencia-worker-2-1 Creating 
+ Container concurrencia-worker-1-1 Creating 
+ Container concurrencia-worker-6-1 Creating 
+ Container concurrencia-worker-4-1 Creating 
+ Container concurrencia-worker-3-1 Creating 
+ Container concurrencia-worker-5-1 Creating 
+ Container concurrencia-worker-3-1 Created 
+ Container concurrencia-worker-1-1 Created 
+ Container concurrencia-worker-2-1 Created 
+ Container concurrencia-worker-4-1 Created 
+ Container concurrencia-worker-5-1 Created 
+ Container concurrencia-worker-6-1 Created 
+ Container concurrencia-db-1 Starting 
+ Container concurrencia-db-1 Started 
+ Container concurrencia-db-1 Waiting 
+ Container concurrencia-db-1 Healthy 
+ Container concurrencia-init-1 Starting 
+ Container concurrencia-init-1 Started 
+ Container concurrencia-init-1 Waiting 
+ Container concurrencia-init-1 Exited 
+ Container concurrencia-worker-6-1 Starting 
+ Container concurrencia-worker-4-1 Starting 
+ Container concurrencia-worker-5-1 Starting 
+ Container concurrencia-worker-2-1 Starting 
+ Container concurrencia-worker-1-1 Starting 
+ Container concurrencia-worker-3-1 Starting 
+ Container concurrencia-worker-6-1 Started 
+ Container concurrencia-worker-4-1 Started 
+ Container concurrencia-worker-5-1 Started 
+ Container concurrencia-worker-2-1 Started 
+ Container concurrencia-worker-3-1 Started 
+ Container concurrencia-worker-1-1 Started 

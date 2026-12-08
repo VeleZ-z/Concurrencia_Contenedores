@@ -1,0 +1,56 @@
+== estado con workers pausados ==
+2026-12-08T21:20:00Z
+concurrencia-db-1 | Up 5 seconds
+concurrencia-init-1 | Exited (0) 2 seconds ago
+concurrencia-worker-1-1 | Up 1 second (Paused)
+concurrencia-worker-2-1 | Up 1 second (Paused)
+concurrencia-worker-3-1 | Up Less than a second (Paused)
+concurrencia-worker-4-1 | Up Less than a second (Paused)
+concurrencia-worker-5-1 | Up Less than a second (Paused)
+concurrencia-worker-6-1 | Up 1 second (Paused)
+   status   | count 
+------------+-------
+ in_process |    36
+ pending    |    84
+(2 rows)
+
+ id 
+----
+  1
+  2
+  3
+  4
+  5
+  6
+  7
+  8
+  9
+ 10
+ 11
+ 12
+ 13
+ 14
+ 15
+ 16
+ 17
+ 18
+ 19
+ 20
+ 21
+ 22
+ 23
+ 24
+ 25
+ 26
+ 27
+ 28
+ 29
+ 30
+ 31
+ 32
+ 33
+ 34
+ 35
+ 36
+(36 rows)
+

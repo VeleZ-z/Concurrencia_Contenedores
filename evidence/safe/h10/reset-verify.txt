@@ -1,0 +1,127 @@
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0mcontainer "e0b32594e1f732adaea98ffcaefdbf95147f643f09cc07f0296fb05327d13b74" exited with status code 0
+container "7c8958ed8f99fdb7759b42f7430d6fb0fead38cae62446515617da6e0bdc86fc" exited with status code 0
+container "d30640e351a01f826b47175e0d629c69d3df2130ebc6af610da88c75df990277" exited with status code 0
+container "71258aa3c9cbfce2c9da3d1b9a25bb2ada1c70c02fc19c589b783bd4caf226ab" exited with status code 0
+container "bd040854c6770c97d38c7b3b5a9b4937ae663e57916d243f30beeadd4bcbcc65" exited with status code 0
+container "0c775fca7e40e2893a4c7a289943bf3be13c403d1debcc6310207597ee1c0ada" exited with status code 0
+PASS | los seis workers terminaron
+PASS | init terminó con código 0
+PASS | worker-1 terminó con código 0
+PASS | worker-2 terminó con código 0
+PASS | worker-3 terminó con código 0
+PASS | worker-4 terminó con código 0
+PASS | worker-5 terminó con código 0
+PASS | worker-6 terminó con código 0
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0mNOTICE:  verificación OK
+DO
+  status   | filas 
+-----------+-------
+ processed |   200
+(1 row)
+
+ worker_identifier | filas 
+-------------------+-------
+ worker-1/t1       |    14
+ worker-1/t2       |    15
+ worker-2/t1       |    15
+ worker-2/t2       |    18
+ worker-3/t1       |    18
+ worker-3/t2       |    18
+ worker-4/t1       |    15
+ worker-4/t2       |    15
+ worker-5/t1       |    18
+ worker-5/t2       |    15
+ worker-6/t1       |    21
+ worker-6/t2       |    18
+(12 rows)
+
+ id | input_id | worker_identifier |            date            
+----+----------+-------------------+----------------------------
+  1 |        1 | worker-6/t1       | 2026-12-08 20:38:50.904759
+  2 |        4 | worker-6/t2       | 2026-12-08 20:38:50.932686
+  3 |       10 | worker-3/t2       | 2026-12-08 20:38:51.170074
+  4 |        2 | worker-6/t1       | 2026-12-08 20:38:51.181343
+  5 |        7 | worker-3/t1       | 2026-12-08 20:38:51.340339
+  6 |        5 | worker-6/t2       | 2026-12-08 20:38:51.3913
+  7 |       19 | worker-5/t1       | 2026-12-08 20:38:51.452477
+  8 |       13 | worker-2/t1       | 2026-12-08 20:38:51.460949
+  9 |       16 | worker-2/t2       | 2026-12-08 20:38:51.566679
+ 10 |        3 | worker-6/t1       | 2026-12-08 20:38:51.584314
+ 11 |        8 | worker-3/t1       | 2026-12-08 20:38:51.588322
+ 12 |       22 | worker-5/t2       | 2026-12-08 20:38:51.591367
+ 13 |       11 | worker-3/t2       | 2026-12-08 20:38:51.622133
+ 14 |        6 | worker-6/t2       | 2026-12-08 20:38:51.686653
+ 15 |       17 | worker-2/t2       | 2026-12-08 20:38:51.929698
+ 16 |       25 | worker-6/t1       | 2026-12-08 20:38:51.977097
+ 17 |       34 | worker-6/t2       | 2026-12-08 20:38:51.993353
+ 18 |       12 | worker-3/t2       | 2026-12-08 20:38:52.011612
+ 19 |       23 | worker-5/t2       | 2026-12-08 20:38:52.029724
+ 20 |       20 | worker-5/t1       | 2026-12-08 20:38:52.038812
+ 21 |       14 | worker-2/t1       | 2026-12-08 20:38:52.072072
+ 22 |       31 | worker-4/t2       | 2026-12-08 20:38:52.143901
+ 23 |        9 | worker-3/t1       | 2026-12-08 20:38:52.145648
+ 24 |       28 | worker-4/t1       | 2026-12-08 20:38:52.155613
+ 25 |       18 | worker-2/t2       | 2026-12-08 20:38:52.231119
+ 26 |       21 | worker-5/t1       | 2026-12-08 20:38:52.251807
+ 27 |       35 | worker-6/t2       | 2026-12-08 20:38:52.313037
+ 28 |       40 | worker-1/t1       | 2026-12-08 20:38:52.421241
+ 29 |       26 | worker-6/t1       | 2026-12-08 20:38:52.447739
+ 30 |       43 | worker-3/t2       | 2026-12-08 20:38:52.451308
+ 31 |       37 | worker-1/t2       | 2026-12-08 20:38:52.477723
+ 32 |       46 | worker-3/t1       | 2026-12-08 20:38:52.506498
+ 33 |       15 | worker-2/t1       | 2026-12-08 20:38:52.565019
+ 34 |       32 | worker-4/t2       | 2026-12-08 20:38:52.587456
+ 35 |       24 | worker-5/t2       | 2026-12-08 20:38:52.622408
+ 36 |       49 | worker-2/t2       | 2026-12-08 20:38:52.684384
+ 37 |       52 | worker-5/t1       | 2026-12-08 20:38:52.742889
+ 38 |       29 | worker-4/t1       | 2026-12-08 20:38:52.770138
+ 39 |       44 | worker-3/t2       | 2026-12-08 20:38:52.772336
+ 40 |       47 | worker-3/t1       | 2026-12-08 20:38:52.817485
+(40 rows)
+
+ resultados | entradas_distintas 
+------------+--------------------
+        200 |                200
+(1 row)
+
+ min_id | max_id | filas | huecos 
+--------+--------+-------+--------
+      1 |    200 |   200 |      0
+(1 row)
+
+ worker_identifier |      primer_resultado      |      ultimo_resultado      
+-------------------+----------------------------+----------------------------
+ worker-1/t1       | 2026-12-08 20:38:52.421241 | 2026-12-08 20:38:58.204001
+ worker-1/t2       | 2026-12-08 20:38:52.477723 | 2026-12-08 20:38:58.44263
+ worker-2/t1       | 2026-12-08 20:38:51.460949 | 2026-12-08 20:38:57.729516
+ worker-2/t2       | 2026-12-08 20:38:51.566679 | 2026-12-08 20:38:59.004553
+ worker-3/t1       | 2026-12-08 20:38:51.340339 | 2026-12-08 20:38:57.507716
+ worker-3/t2       | 2026-12-08 20:38:51.170074 | 2026-12-08 20:38:58.279056
+ worker-4/t1       | 2026-12-08 20:38:52.155613 | 2026-12-08 20:38:57.751818
+ worker-4/t2       | 2026-12-08 20:38:52.143901 | 2026-12-08 20:38:57.734427
+ worker-5/t1       | 2026-12-08 20:38:51.452477 | 2026-12-08 20:38:58.099111
+ worker-5/t2       | 2026-12-08 20:38:51.591367 | 2026-12-08 20:38:57.439668
+ worker-6/t1       | 2026-12-08 20:38:50.904759 | 2026-12-08 20:38:58.701556
+ worker-6/t2       | 2026-12-08 20:38:50.932686 | 2026-12-08 20:38:58.487653
+(12 rows)
+
+ workers 
+---------
+       6
+(1 row)
+PASS | sql/99_verify.sql confirmó la consistencia
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0mPASS | input = result = 200
+PASS | no hay input_id repetidos
+PASS | no hay filas pending ni in_process
+PASS | 6 contenedores distintos escribieron resultados
+PASS | líneas del archivo = filas de result (200)
+PASS | las 200 líneas cumplen el formato
+PASS | ningún servicio publica puertos
+RESULTADO GENERAL: PASS
+verify_exit=0
