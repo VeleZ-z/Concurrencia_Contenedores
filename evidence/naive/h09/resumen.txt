@@ -1,0 +1,9 @@
+input_filas=600
+result_filas=1803
+input_id_repetidos=540
+workers_con_resultados=6
+filas_incompletas=0
+lineas_archivo=1803
+lineas_validas=1497
+lineas_mal_formadas=306
+lineas_intercaladas=24

@@ -1,0 +1,5 @@
+  status   | count 
+-----------+-------
+ processed |   600
+(1 row)
+
