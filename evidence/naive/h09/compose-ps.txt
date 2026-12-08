@@ -1,0 +1,11 @@
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0mNAME                      IMAGE                                  COMMAND                  SERVICE    CREATED         STATUS                     PORTS
+concurrencia-db-1         docker.io/library/postgres:16-alpine   "postgres"               db         8 minutes ago   Up 8 minutes               
+concurrencia-init-1       localhost/concurrencia-app:0.1.0       "/bin/sh -ec chown 1…"   init       8 minutes ago   Exited (0) 8 minutes ago   
+concurrencia-worker-1-1   localhost/concurrencia-app:0.1.0       "python -m src.naive…"   worker-1   8 minutes ago   Exited (0) 6 minutes ago   
+concurrencia-worker-2-1   localhost/concurrencia-app:0.1.0       "python -m src.naive…"   worker-2   8 minutes ago   Exited (0) 6 minutes ago   
+concurrencia-worker-3-1   localhost/concurrencia-app:0.1.0       "python -m src.naive…"   worker-3   8 minutes ago   Exited (0) 6 minutes ago   
+concurrencia-worker-4-1   localhost/concurrencia-app:0.1.0       "python -m src.naive…"   worker-4   8 minutes ago   Exited (0) 6 minutes ago   
+concurrencia-worker-5-1   localhost/concurrencia-app:0.1.0       "python -m src.naive…"   worker-5   8 minutes ago   Exited (0) 6 minutes ago   
+concurrencia-worker-6-1   localhost/concurrencia-app:0.1.0       "python -m src.naive…"   worker-6   8 minutes ago   Exited (0) 6 minutes ago   
