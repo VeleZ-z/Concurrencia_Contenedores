@@ -1,9 +1,6 @@
 name: concurrencia
 
 x-app: &app
-  build:
-    context: .
-    dockerfile: app/Dockerfile
   image: localhost/concurrencia-app:0.1.0
 
 x-worker-environment: &worker-environment
@@ -20,6 +17,8 @@ x-worker-environment: &worker-environment
 
 x-worker: &worker
   <<: *app
+  # La imagen ya la construyó init; el worker solo la usa y nunca intenta bajarla.
+  pull_policy: never
   env_file: .env
   command: python -m src.worker
   volumes:
@@ -45,6 +44,11 @@ services:
 
   init:
     <<: *app
+    # Único servicio que construye la imagen que después reutilizan los workers.
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    pull_policy: never
     env_file: .env
     environment: *worker-environment
     user: "0:0"

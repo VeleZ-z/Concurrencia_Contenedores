@@ -1,0 +1,3 @@
+2026-12-08T18:56:59.740059000-05:00 2026-12-08T23:56:59.739Z | INFO | __main__ | init_identity | uid=1000 | gid=1000 | groups=[]
+2026-12-08T18:56:59.764888000-05:00 2026-12-08T23:56:59.764Z | INFO | src.db | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-08T18:56:59.775347000-05:00 2026-12-08T23:56:59.775Z | INFO | __main__ | init completado: input antes=0, después=200, SEED_ROWS=200
