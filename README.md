@@ -58,17 +58,72 @@ podman compose -p concurrencia down
 podman volume rm concurrencia_pgdata concurrencia_shared_data
 ```
 
-## Modo ingenuo
+## Demo ingenua: solo demostración, no es la corrida de entrega
 
-La comparación ingenua se habilita en H9 y nunca sustituye la corrida segura final. Se ejecutará mediante Compose, sin un script aparte:
+La demo elimina locks a propósito para observar duplicados y escrituras intercaladas. Es destructiva, requiere confirmación antes de borrar los volúmenes y nunca representa la solución. La ejecución segura usa únicamente `docker-compose.yml`; el override ingenuo no es la configuración predeterminada.
+
+Prepara las carpetas y, solo con confirmación explícita, reinicia los datos:
 
 ```bash
-export WORKER_MODE=naive
-podman compose -p concurrencia up -d --build
-./scripts/verify.sh
+mkdir -p evidence/naive/h09 evidence/screenshots
+podman compose -p concurrencia down
+podman volume rm concurrencia_pgdata concurrencia_shared_data
 ```
 
-Antes de esa prueba hay que partir de una base limpia mediante el reset confirmado. Después se vuelve a `WORKER_MODE=safe`.
+Construye la imagen mediante `init` y levanta la demo sin reconstruir en el segundo comando:
+
+```bash
+podman compose -p concurrencia \
+  -f docker-compose.yml -f docker-compose.naive.yml build init
+podman compose -p concurrencia \
+  -f docker-compose.yml -f docker-compose.naive.yml up -d --no-build
+```
+
+Espera a los seis workers y guarda los estados y logs:
+
+```bash
+for n in 1 2 3 4 5 6; do
+  podman wait "concurrencia-worker-${n}-1"
+done
+podman compose -p concurrencia ps -a \
+  > evidence/naive/h09/compose-ps.txt 2>&1
+for servicio in db init worker-1 worker-2 worker-3 worker-4 worker-5 worker-6; do
+  podman logs -t "concurrencia-${servicio}-1" \
+    > "evidence/naive/h09/logs-${servicio}.txt" 2>&1
+done
+```
+
+Para consultar la base sin instalar `psql` en el host:
+
+```bash
+set -a
+source .env
+set +a
+podman compose -p concurrencia exec -T db \
+  psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c \
+  "SELECT status, COUNT(*) FROM input GROUP BY status ORDER BY status;" \
+  > evidence/naive/h09/estados-input.txt
+podman compose -p concurrencia exec -T db \
+  psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c \
+  "SELECT input_id, COUNT(*) AS veces, array_agg(worker_identifier ORDER BY id) AS workers FROM result GROUP BY input_id HAVING COUNT(*) > 1 ORDER BY veces DESC, input_id LIMIT 40;" \
+  > evidence/naive/h09/input-id-repetidos.txt
+```
+
+Copia el archivo ingenuo con el volumen en solo lectura:
+
+```bash
+podman run --rm -v concurrencia_shared_data:/shared:ro \
+  --entrypoint cat docker.io/library/alpine:3.20 /shared/resultados.log \
+  > evidence/naive/h09/resultados.log
+wc -l evidence/naive/h09/resultados.log \
+  > evidence/naive/h09/resultados-wc.txt
+```
+
+Las consultas de resumen, la validación de líneas y la comparativa se documentan en `evidence/README.md`. Después de las capturas y el análisis, restaura los valores de `.env` indicados allí y baja los contenedores sin borrar los volúmenes:
+
+```bash
+podman compose -p concurrencia down
+```
 
 ## Evidencias
 

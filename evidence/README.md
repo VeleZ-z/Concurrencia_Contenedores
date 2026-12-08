@@ -76,6 +76,70 @@ Esta carpeta contiene capturas tomadas manualmente durante o después de la corr
 
 Las capturas posteriores de los modos ingenuo y robustez se numerarán desde 08 cuando se ejecuten esos hitos.
 
+## Demo ingenua H9: solo demostración, no es la corrida de entrega
+
+La demo ingenua elimina locks a propósito. No se usa en la corrida segura ni en la entrega. Sus parámetros fueron `SEED_ROWS=600`, `BATCH_SIZE=3`, dos hilos por worker y retardos de 200–600 ms; las pausas adicionales del código ingenuo solo ampliaron las carreras.
+
+Resultado real de H9: 600 entradas, 1803 resultados, 540 `input_id` repetidos, 1803 líneas en el archivo, 1497 líneas válidas, 306 mal formadas y 24 con varios workers intercalados. Los seis workers terminaron con código 0. La tabla calculada está en `naive/h09/comparativa.md`.
+
+La secuencia completa, con confirmación explícita antes del borrado, es:
+
+```bash
+mkdir -p evidence/naive/h09 evidence/screenshots
+podman compose -p concurrencia down
+podman volume rm concurrencia_pgdata concurrencia_shared_data
+podman compose -p concurrencia \
+  -f docker-compose.yml -f docker-compose.naive.yml build init
+podman compose -p concurrencia \
+  -f docker-compose.yml -f docker-compose.naive.yml up -d --no-build
+for n in 1 2 3 4 5 6; do
+  podman wait "concurrencia-worker-${n}-1"
+done
+podman compose -p concurrencia ps -a \
+  > evidence/naive/h09/compose-ps.txt 2>&1
+```
+
+Los logs por contenedor y las consultas SQL se guardan con los comandos del README principal. La copia del archivo se hace así:
+
+```bash
+podman run --rm -v concurrencia_shared_data:/shared:ro \
+  --entrypoint cat docker.io/library/alpine:3.20 /shared/resultados.log \
+  > evidence/naive/h09/resultados.log
+wc -l evidence/naive/h09/resultados.log \
+  > evidence/naive/h09/resultados-wc.txt
+```
+
+La clasificación de líneas usa el mismo formato de la corrida segura, sin modificar el archivo:
+
+```bash
+regex='^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}Z \| worker-[0-9]+/t[0-9]+ \| input=[0-9]+ \| [0-9a-f]{16}$'
+grep -cE "$regex" evidence/naive/h09/resultados.log || true
+grep -vE "$regex" evidence/naive/h09/resultados.log \
+  > evidence/naive/h09/lineas-mal-formadas.txt || true
+grep -E 'worker-[0-9]+/t[0-9]+.*worker-[0-9]+/t[0-9]+' \
+  evidence/naive/h09/resultados.log \
+  > evidence/naive/h09/lineas-intercaladas.txt || true
+```
+
+### Archivos de `naive/h09/`
+
+| Archivo | Contenido |
+|---|---|
+| `compose-ps.txt` | Estado final de los servicios de la demo. |
+| `logs-db.txt`, `logs-init.txt`, `logs-worker-N.txt` | Logs con timestamp por contenedor. |
+| `estados-input.txt` | Conteo final de `input` por estado. |
+| `input-id-repetidos.txt` | Ejemplos de `input_id` con más de un resultado y sus workers. |
+| `resultados.log` | Archivo compartido completo, copiado sin editarlo. |
+| `resultados-wc.txt` | Número total de líneas. |
+| `lineas-mal-formadas.txt` | Líneas que no cumplen la regex segura. |
+| `lineas-intercaladas.txt` | Ejemplos con más de un worker en la misma línea. |
+| `resumen.txt` | Conteos calculados mediante consultas y análisis del archivo. |
+| `comparativa.md` | Tabla segura H8 frente a ingenua H9, con números leídos de ambas evidencias. |
+
+Las capturas manuales presentes son `08_naive_duplicados.png` para los `input_id` repetidos y `09_naive_archivo_corrupto.png` para las líneas intercaladas o mal formadas; ambas fueron revisadas y no muestran secretos. Si una corrida futura no muestra ambos defectos, será inconclusa y deberá repetirse con una nueva confirmación; no se corrigen los datos a mano.
+
+Al cerrar la demo se restaura `.env` a `SEED_ROWS=200` y retardos 200–600 ms, y se ejecuta `podman compose -p concurrencia down` sin `-v`.
+
 ## Otras carpetas y corridas
 
 - `safe/h07-*`: corrida Compose de H7 con 200 filas, retardos de 200–600 ms y dos hilos por worker.

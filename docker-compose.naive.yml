@@ -1,0 +1,18 @@
+x-naive: &naive
+  command: python -m src.naive_worker
+  environment:
+    WORKER_MODE: naive
+
+services:
+  worker-1:
+    <<: *naive
+  worker-2:
+    <<: *naive
+  worker-3:
+    <<: *naive
+  worker-4:
+    <<: *naive
+  worker-5:
+    <<: *naive
+  worker-6:
+    <<: *naive
