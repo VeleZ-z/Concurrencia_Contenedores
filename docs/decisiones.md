@@ -20,7 +20,8 @@
 | D16 | Modo ingenuo aislado en archivos y ejecución separados. | Demuestra los defectos sin convertirlos en la configuración predeterminada. |
 | D17 | No publicar el puerto 5432. | Evita conflictos y exposición innecesaria en el host. |
 | D18 | Logs de aplicación en UTC con milisegundos. | Facilita ordenar y comparar eventos de varios contenedores. |
-| D19 | Versiones `v1.<hito>.<parche>`, ramas desde H2, merges a `main` con tag anotado y push manual del usuario a `main`. | Conserva historial comprensible sin force push ni publicaciones automáticas. |
+| D19 | Commits `v1.<hito>.<parche> - Descripción`, ramas desde H2, merge a `main` con la última versión del hito, tag anotado y push manual del usuario a `main`. | Conserva historial comprensible sin force push ni publicaciones automáticas. |
+| D20 | El arranque, la parada, el reset y el modo ingenuo se documentan como comandos de Compose; los scripts se limitan a verificación y recolección de evidencias. | Evita duplicar comandos y hace visible cada operación, especialmente el borrado confirmado de volúmenes. |
 
 ## Riesgos aceptados
 

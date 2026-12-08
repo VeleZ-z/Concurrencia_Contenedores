@@ -1,0 +1,10 @@
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0mdb
+init
+worker-5
+worker-6
+worker-1
+worker-2
+worker-3
+worker-4

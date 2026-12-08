@@ -1,0 +1,96 @@
+name: concurrencia
+
+x-app: &app
+  build:
+    context: .
+    dockerfile: app/Dockerfile
+  image: localhost/concurrencia-app:0.1.0
+
+x-worker-environment: &worker-environment
+  DB_HOST: db
+  DB_PORT: ${DB_PORT:-5432}
+  WORKER_MODE: ${WORKER_MODE:-safe}
+  THREADS_PER_WORKER: ${THREADS_PER_WORKER:-2}
+  BATCH_SIZE: ${BATCH_SIZE:-3}
+  PROCESS_DELAY_MS_MIN: ${PROCESS_DELAY_MS_MIN:-200}
+  PROCESS_DELAY_MS_MAX: ${PROCESS_DELAY_MS_MAX:-600}
+  SHARED_DIR: ${SHARED_DIR:-/shared}
+  SHARED_LOG_FILE: ${SHARED_LOG_FILE:-resultados.log}
+  EMPTY_POLLS_BEFORE_EXIT: ${EMPTY_POLLS_BEFORE_EXIT:-2}
+
+x-worker: &worker
+  <<: *app
+  env_file: .env
+  command: python -m src.worker
+  volumes:
+    - shared_data:/shared
+  depends_on:
+    init:
+      condition: service_completed_successfully
+  restart: "no"
+
+services:
+  db:
+    image: docker.io/library/postgres:16-alpine
+    env_file: .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    restart: unless-stopped
+
+  init:
+    <<: *app
+    env_file: .env
+    environment: *worker-environment
+    user: "0:0"
+    command: /bin/sh -ec "chown 1000:1000 /shared && exec python -m src.init_db"
+    volumes:
+      - shared_data:/shared
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker-1:
+    <<: *worker
+    environment:
+      <<: *worker-environment
+      WORKER_ID: worker-1
+
+  worker-2:
+    <<: *worker
+    environment:
+      <<: *worker-environment
+      WORKER_ID: worker-2
+
+  worker-3:
+    <<: *worker
+    environment:
+      <<: *worker-environment
+      WORKER_ID: worker-3
+
+  worker-4:
+    <<: *worker
+    environment:
+      <<: *worker-environment
+      WORKER_ID: worker-4
+
+  worker-5:
+    <<: *worker
+    environment:
+      <<: *worker-environment
+      WORKER_ID: worker-5
+
+  worker-6:
+    <<: *worker
+    environment:
+      <<: *worker-environment
+      WORKER_ID: worker-6
+
+volumes:
+  pgdata:
+  shared_data:
