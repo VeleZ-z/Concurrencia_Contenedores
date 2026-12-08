@@ -55,6 +55,8 @@ def _validar(config: Configuracion) -> None:
         raise ValueError("THREADS_PER_WORKER debe ser >= 1")
     if config.filas_seed < 1:
         raise ValueError("SEED_ROWS debe ser >= 1")
+    if config.consultas_vacias_para_salir < 1:
+        raise ValueError("EMPTY_POLLS_BEFORE_EXIT debe ser >= 1")
     if not (0 <= config.retardo_min_ms <= config.retardo_max_ms):
         raise ValueError(
             "Debe cumplirse 0 <= PROCESS_DELAY_MS_MIN <= PROCESS_DELAY_MS_MAX"

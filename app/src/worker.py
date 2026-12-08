@@ -2,21 +2,21 @@ from __future__ import annotations
 
 import logging
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 
-from . import db, processing
+from . import db, processing, shared_log
 from .config import Configuracion, cargar_config
 
 logger = logging.getLogger(__name__)
 
-HILO = "t1"
 
-
-def configurar_logging_worker(prefijo: str) -> None:
-    # El init registra nivel y módulo; el worker necesita worker/hilo en cada línea
-    # para poder separar procesos cuando haya varios contenedores.
+def configurar_logging_worker() -> None:
+    # %(threadName)s pone worker/hilo en cada línea; el nombre se asigna por hilo.
     formatter = logging.Formatter(
-        fmt=f"%(asctime)s.%(msecs)03dZ | {prefijo} | %(message)s",
+        fmt="%(asctime)s.%(msecs)03dZ | %(threadName)s | %(message)s",
         datefmt="%Y-%m-%dT%H:%M:%S",
     )
     formatter.converter = time.gmtime
@@ -32,10 +32,28 @@ def _ids_texto(ids: list[int]) -> str:
     return ",".join(str(i) for i in ids)
 
 
-def trabajar(config: Configuracion, identificador: str, sufijo_hilo: str) -> int:
+def _linea_resultado(identificador: str, input_id: int, digest: str) -> str:
+    marca = (
+        datetime.now(timezone.utc)
+        .isoformat(timespec="milliseconds")
+        .replace("+00:00", "Z")
+    )
+    return f"{marca} | {identificador} | input={input_id} | {digest[:16]}\n"
+
+
+def _resumen(procesados: list[int]) -> str:
+    # min/max y no primero/último de la lista: al combinar hilos el orden de
+    # concatenación no dice nada, y el resumen debe describir el rango real.
+    primero = min(procesados) if procesados else "-"
+    ultimo = max(procesados) if procesados else "-"
+    return f"count={len(procesados)} | first={primero} | last={ultimo}"
+
+
+def trabajar(config: Configuracion, fd: int, sufijo_hilo: str) -> list[int]:
+    identificador = f"{config.id_worker}/{sufijo_hilo}"
+    threading.current_thread().name = identificador
     logger.info(
-        "worker_start | thread=%s | batch_size=%s | delays_ms=%s-%s | empty_polls=%s",
-        sufijo_hilo,
+        "worker_start | batch_size=%s | delays_ms=%s-%s | empty_polls=%s",
         config.tamano_lote,
         config.retardo_min_ms,
         config.retardo_max_ms,
@@ -53,8 +71,6 @@ def trabajar(config: Configuracion, identificador: str, sufijo_hilo: str) -> int
                     logger.info("batch_empty | consecutive=%s", vacios)
                     if vacios >= config.consultas_vacias_para_salir:
                         break
-                    # Pausa corta para no sondear en vacío si otro worker aún trabaja.
-                    time.sleep(0.3)
                     continue
 
                 vacios = 0
@@ -64,12 +80,12 @@ def trabajar(config: Configuracion, identificador: str, sufijo_hilo: str) -> int
                 )
 
                 for input_id, description in lote:
-                    resultado = processing.procesar(
+                    digest = processing.procesar(
                         description, config.retardo_min_ms, config.retardo_max_ms
                     )
                     try:
                         result_id = db.guardar_resultado(
-                            conn, input_id, identificador, resultado
+                            conn, input_id, identificador, digest
                         )
                     except Exception as exc:
                         logger.error(
@@ -78,31 +94,74 @@ def trabajar(config: Configuracion, identificador: str, sufijo_hilo: str) -> int
                             " ".join(str(exc).split()),
                         )
                         raise
+                    # La escritura va después del commit de Tx2.
+                    shared_log.escribir(
+                        fd, _linea_resultado(identificador, input_id, digest)
+                    )
                     procesados.append(input_id)
                     logger.info(
                         "row_saved | input_id=%s | result_id=%s", input_id, result_id
                     )
     except Exception as exc:
         logger.error("worker_failed | error=%s", " ".join(str(exc).split()))
-        return 1
+        raise
 
-    logger.info(
-        "worker_done | count=%s | ids=%s", len(procesados), _ids_texto(procesados)
-    )
-    return 0
+    logger.info("worker_done | %s", _resumen(procesados))
+    return procesados
 
 
 def main() -> int:
+    # Se fija el nombre y el formato antes de validar: así incluso el error de
+    # configuración sale con el mismo formato y con worker/hilo identificable.
+    threading.current_thread().name = "worker/main"
+    configurar_logging_worker()
     try:
         config = cargar_config()
     except ValueError as exc:
-        logging.basicConfig(level=logging.ERROR)
         logger.error("config_invalid | error=%s", " ".join(str(exc).split()))
         return 1
 
-    identificador = f"{config.id_worker}/{HILO}"
-    configurar_logging_worker(identificador)
-    return trabajar(config, identificador, HILO)
+    threading.current_thread().name = f"{config.id_worker}/main"
+    logger.info(
+        "worker_start | threads=%s | batch_size=%s | delays_ms=%s-%s | empty_polls=%s",
+        config.hilos_por_worker,
+        config.tamano_lote,
+        config.retardo_min_ms,
+        config.retardo_max_ms,
+        config.consultas_vacias_para_salir,
+    )
+
+    fd = None
+    resultados: list[list[int]] = []
+    fallo = False
+    try:
+        fd = shared_log.abrir(config.directorio_compartido, config.archivo_log)
+        with ThreadPoolExecutor(max_workers=config.hilos_por_worker) as pool:
+            futuros = [
+                pool.submit(trabajar, config, fd, f"t{indice}")
+                for indice in range(1, config.hilos_por_worker + 1)
+            ]
+            for futuro in futuros:
+                try:
+                    resultados.append(futuro.result())
+                except Exception as exc:
+                    logger.error(
+                        "worker_abort | error=%s", " ".join(str(exc).split())
+                    )
+                    fallo = True
+    except Exception as exc:
+        logger.error("worker_failed | error=%s", " ".join(str(exc).split()))
+        return 1
+    finally:
+        if fd is not None:
+            shared_log.cerrar(fd)
+
+    if fallo:
+        return 1
+
+    todos = [input_id for lista in resultados for input_id in lista]
+    logger.info("worker_done | %s", _resumen(todos))
+    return 0
 
 
 if __name__ == "__main__":
