@@ -58,6 +58,8 @@ podman compose -p concurrencia down
 podman volume rm concurrencia_pgdata concurrencia_shared_data
 ```
 
+En algunos equipos el primer `down` falla al retirar la red rootless (`rootless netns: kill network process: permission denied`). Se repite el mismo comando: termina de retirar contenedores y red sin tocar los volúmenes.
+
 ## Demo ingenua: solo demostración, no es la corrida de entrega
 
 La demo elimina locks a propósito para observar duplicados y escrituras intercaladas. Es destructiva, requiere confirmación antes de borrar los volúmenes y nunca representa la solución. La ejecución segura usa únicamente `docker-compose.yml`; el override ingenuo no es la configuración predeterminada.
@@ -125,12 +127,35 @@ Las consultas de resumen, la validación de líneas y la comparativa se document
 podman compose -p concurrencia down
 ```
 
+## Prueba de fallo controlada: solo evidencia
+
+Para documentar qué ocurre cuando un worker muere a mitad de trabajo se puede matar uno mientras hay filas `in_process`. Con retardos largos, la pausa de los seis workers permite tomar la captura antes del kill sin que la corrida termine:
+
+```bash
+podman pause concurrencia-worker-1-1 concurrencia-worker-2-1 \
+  concurrencia-worker-3-1 concurrencia-worker-4-1 \
+  concurrencia-worker-5-1 concurrencia-worker-6-1
+podman unpause concurrencia-worker-1-1 concurrencia-worker-2-1 \
+  concurrencia-worker-3-1 concurrencia-worker-4-1 \
+  concurrencia-worker-5-1 concurrencia-worker-6-1
+podman kill concurrencia-worker-3-1
+```
+
+La pausa no modifica datos: solo congela el avance para que la captura sea válida. Después del kill, las filas que ese worker tenía `in_process` quedan huérfanas, `sql/99_verify.sql` falla y no se reasignan ni se corrigen a mano. Es una prueba de fallo, no la corrida de entrega; la corrida final vuelve a empezar con volúmenes limpios.
+
 ## Evidencias
 
 La recolección ampliada de logs, métricas y capturas corresponde a H8:
 
 ```bash
-./scripts/collect_evidence.sh
+mkdir -p evidence/safe/h08
+./scripts/collect_evidence.sh evidence/safe/h08
+```
+
+`verify.sh` copia el archivo compartido a `${TMPDIR:-/tmp}/concurrencia-resultados.log` por defecto, para no sobrescribir corridas anteriores. Cuando la copia forme parte de una evidencia, se indica un destino explícito:
+
+```bash
+RESULTADOS_COPY=evidence/safe/h10/resultados-final.log ./scripts/verify.sh
 ```
 
 Las carpetas de evidencias vacías se crean con `mkdir -p` cuando un comando vaya a escribir en ellas.

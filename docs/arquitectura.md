@@ -41,7 +41,7 @@ flowchart LR
     W6 --> SHARED
 ```
 
-El inicializador crea las tablas, carga las entradas y deja `/shared` con propietario `1000:1000`. Es el único servicio que arranca como root, para poder ejecutar el `chown`; los workers usan el usuario `1000:1000` de la imagen y esperan a que el inicializador termine correctamente.
+El inicializador crea las tablas, carga las entradas y deja `/shared` con propietario `1000:1000`. Es el único servicio que arranca como root; la única operación privilegiada es el `chown`, y la caída de privilegios ocurre antes de importar `src.init_db`. El mismo comando Python vacía los grupos suplementarios y cambia a GID/UID 1000 antes de importar el módulo; el log `init_identity` permite comprobarlo. Los workers usan el usuario `1000:1000` de la imagen y esperan a que el inicializador termine correctamente.
 
 ## Trabajo por lotes
 

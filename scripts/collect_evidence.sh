@@ -105,8 +105,7 @@ echo "INFO | workers terminados; guardando evidencias finales (${capturas} captu
 consulta "SELECT split_part(worker_identifier, '/', 1) AS worker, COUNT(*) AS filas, MIN(date) AS primer_resultado, MAX(date) AS ultimo_resultado FROM result GROUP BY 1 ORDER BY 1;" \
   > "$DESTINO/distribucion-contenedores.txt"
 
-mkdir -p /tmp/opencode
-combinado_tmp=$(mktemp /tmp/opencode/h08-logs.XXXXXX)
+combinado_tmp=$(mktemp "${TMPDIR:-/tmp}/h08-logs.XXXXXX")
 trap 'rm -f "$combinado_tmp"' EXIT
 for servicio in db init "${WORKERS[@]}"; do
   id=$(id_servicio "$servicio" exited)

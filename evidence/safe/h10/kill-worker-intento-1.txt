@@ -1,0 +1,42 @@
+== antes del kill ==
+2026-12-08T21:11:29Z
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0m  status   | count 
+-----------+-------
+ processed |   120
+(1 row)
+
+-- in_process por id --
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0m id | status 
+----+--------
+(0 rows)
+
+== kill worker-3 ==
+2026-12-08T21:11:29Z
+Error: can only kill running containers. b6dec0aea66ed4b64bdf5128420c4a995565b5fe53c290bed14aa679dc5383ff is in state exited: container state improper
+kill_exit=125
+== espera de los workers restantes ==
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0mcontainer "1219e5cb790cfc7936816ba7a5a68eb2d8c2b25a6d3c7700ed9245ed3d107a9e" exited with status code 0
+container "cb50084f4ca411fd8494af56bbfae1e8dd301155f9ac8c161407819abd724240" exited with status code 0
+container "08c43cc56b1f5fe4bcd1bc314646b0cfc0aeb523bdf97a5aa37abd443c46c026" exited with status code 0
+container "5f690b301bfb925e5c8342c993b0b05d05cb5d7286bc3fbc2e319b0358506a75" exited with status code 0
+container "e3d19042a500c533229bf711069d26359d6fed64341da5080f4aaa2c5e697db4" exited with status code 0
+wait_exit=0
+== estado final de contenedores ==
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0mconcurrencia-db-1 | Up 5 minutes | 0
+concurrencia-init-1 | Exited (0) 5 minutes ago | 0
+concurrencia-worker-1-1 | Exited (0) 4 minutes ago | 0
+concurrencia-worker-2-1 | Exited (0) 4 minutes ago | 0
+concurrencia-worker-3-1 | Exited (0) 4 minutes ago | 0
+concurrencia-worker-4-1 | Exited (0) 4 minutes ago | 0
+concurrencia-worker-5-1 | Exited (0) 4 minutes ago | 0
+concurrencia-worker-6-1 | Exited (0) 4 minutes ago | 0
+-- worker-3 inspect --
+status=exited exit=0 oom=false finished=2026-12-08 16:07:01.985873206 -0500 -05

@@ -74,7 +74,7 @@ Esta carpeta contiene capturas tomadas manualmente durante o después de la corr
 | `07_archivo_compartido.png` | Al finalizar: líneas completas del archivo seguro. |
 | `extra_vista_conjunta.png` | Captura manual adicional con una vista conjunta de la corrida. |
 
-Las capturas posteriores de los modos ingenuo y robustez se numerarán desde 08 cuando se ejecuten esos hitos.
+Las capturas 08 y 09 documentan la demo ingenua de H9; la 10 documenta la prueba de fallo de H10.
 
 ## Demo ingenua H9: solo demostración, no es la corrida de entrega
 
@@ -140,11 +140,47 @@ Las capturas manuales presentes son `08_naive_duplicados.png` para los `input_id
 
 Al cerrar la demo se restaura `.env` a `SEED_ROWS=200` y retardos 200–600 ms, y se ejecuta `podman compose -p concurrencia down` sin `-v`.
 
+## Robustez H10
+
+Las pruebas de H10 usan `WORKER_MODE=safe`, `BATCH_SIZE=3`, dos hilos por worker y 200 filas salvo donde se indique. El `.env` final queda con `SEED_ROWS=200` y retardos de 200–600 ms.
+
+Cada reinicio de volúmenes se hizo con confirmación explícita y borró únicamente `concurrencia_pgdata` y `concurrencia_shared_data`. El primer `down` de cada cierre puede fallar al retirar la red rootless de Podman; se repite el mismo comando y termina bien.
+
+| Archivo | Contenido |
+|---|---|
+| `up-inicial.txt` | Reinicio limpio y arranque con 200 filas. |
+| `reset-verify.txt`, `resultados.log` | `verify.sh` tras el reinicio limpio: 200/200, PASS. |
+| `init-primero.txt` | Log del `init` que corrió durante el arranque. |
+| `init-idempotencia.txt` | Dos ejecuciones adicionales de `run --rm init`, identidad `uid=1000 gid=1000 groups=[]` y conteos sin duplicar. |
+| `down-conserva.txt`, `volumenes-conservados.txt` | `down` sin `-v` y volúmenes que permanecen. |
+| `up-reinicio.txt`, `reinicio-verify.txt`, `resultados-reinicio.log` | Nuevo arranque sobre los volúmenes conservados y verificación 200/200. |
+| `up-seed37.txt`, `seed-37.txt`, `resultados-seed37.log` | Corrida con `SEED_ROWS=37`: 37/37, PASS. |
+| `lote-final-37.txt` | Lotes reclamados: 12 de 3 filas y el último de 1 (`ids=37`). |
+| `up-fallo.txt`, `estados-in-process.txt` | Intento 1 de la prueba de fallo. No sirvió: los workers terminaron antes del kill y la captura mostraba contenedores detenidos. |
+| `up-fallo-2.txt` | Intento 2. Tampoco sirvió: la captura se tomó durante el arranque y solo mostraba `podman ps`. |
+| `up-fallo-3.txt`, `estados-in-process-pausa.txt` | Intento 3: workers pausados con 36 filas `in_process` y 84 `pending`. |
+| `estados-in-process-pausa.txt` | Estado congelado usado para la captura válida. |
+| `kill-worker.txt` | Evidencia válida: `worker-3` terminó con código 137, quedaron 4 filas huérfanas `in_process` (32, 33, 35, 36), 116 resultados y `99_verify.sql` falló con `input=120 y result=116`. |
+| `kill-worker-intento-1.txt` | Salida real del intento 1, conservada para mostrar la falla de coordinación. |
+| `resultados-fallo.log` | Copia del archivo compartido después del kill: 116 líneas válidas. |
+| `up-final.txt` | Último arranque limpio con 200 filas. |
+| `final-verify.txt`, `resultados-final.log` | Corrida final: 200/200, sin duplicados ni pendientes, PASS. |
+| `up-revalidacion.txt`, `final-verify-revalidacion.txt`, `resultados-revalidacion.log` | Revalidación con el `verify.sh` corregido: umbral de al menos 5 contenedores con resultados y copia por defecto fuera de `evidence/`; 200/200 PASS. |
+| `down-final.txt` | Cierre sin `-v`, configuración final y recursos que permanecen. |
+| `SHA256SUMS` | Hashes de los archivos de esta carpeta, para comprobar su integridad. |
+
+La evidencia A–F se generó con la versión anterior de `verify.sh`, que usaba el mensaje “los seis workers terminaron” y exigía al menos 2 contenedores con resultados. La revalidación final se ejecutó con el script corregido: umbral de 5 contenedores y copia por defecto fuera de `evidence/`. `safe/h10/SHA256SUMS` y `naive/h09/SHA256SUMS` permiten comprobar la integridad de esas carpetas; H8 ya tenía el suyo.
+
+La prueba de fallo usó `SEED_ROWS=120` y retardos de 4000–6000 ms para ampliar la ventana. Para que la captura fuera válida se pausaron los seis workers cuando había filas `in_process`, se despausaron y se mató `worker-3` de inmediato. La pausa solo congela el avance; no modifica datos. Las filas huérfanas no se reasignaron ni se corrigieron a mano: el informe las documenta como limitación y deja como mejora futura un proceso que devuelva a `pending` las filas viejas.
+
+Las capturas de este hito son `10_worker_kill_in_process.png` (válida, con 36 filas `in_process`) y `10_worker_kill_post_kill_137.png` (complementaria, con `worker-3` en `Exited (137)`). Los intentos descartados se conservan como `10_worker_kill_in_process_intento_1.png`, `10_worker_kill_in_process_intento_2.png` y `10_worker_kill_estado_processed_120.png`. Ninguna muestra secretos.
+
 ## Otras carpetas y corridas
 
+- `safe/h10/`: pruebas de robustez de H10 (privilegios de `init`, idempotencia, persistencia, lote incompleto, fallo de un worker y corrida final).
 - `safe/h07-*`: corrida Compose de H7 con 200 filas, retardos de 200–600 ms y dos hilos por worker.
 - `safe/h05-*` y `safe/h06-*`: corridas anteriores del worker y de los locks.
-- `naive/`: resultados de la comparación ingenua; puede permanecer vacía hasta H9.
-- `screenshots/`: capturas manuales; puede permanecer vacía hasta que se copien las imágenes reales.
+- `naive/h09/`: demo ingenua y comparación con la corrida segura.
+- `screenshots/`: capturas manuales 01–10 y la vista conjunta de H8.
 
 No se recrean capturas con datos editados. Si se pierde la ventana de ejecución, se repite la corrida.

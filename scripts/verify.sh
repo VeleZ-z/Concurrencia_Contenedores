@@ -8,7 +8,8 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 COMPOSE=(podman compose -p concurrencia)
 WORKERS=(worker-1 worker-2 worker-3 worker-4 worker-5 worker-6)
 TIMEOUT="${VERIFY_TIMEOUT_SECONDS:-600}"
-RESULTADOS_COPY="${RESULTADOS_COPY:-evidence/safe/h07-resultados.log}"
+# Por defecto se copia fuera de evidence/ para no sobrescribir corridas previas.
+RESULTADOS_COPY="${RESULTADOS_COPY:-${TMPDIR:-/tmp}/concurrencia-resultados.log}"
 FALLOS=0
 
 set -a
@@ -34,7 +35,7 @@ contenedor_servicio() {
 
 esperar_workers() {
   if timeout "$TIMEOUT" "${COMPOSE[@]}" wait "${WORKERS[@]}"; then
-    pass "los seis workers terminaron"
+    pass "los seis workers salieron"
     return 0
   fi
 
@@ -134,10 +135,10 @@ if metricas=$(consulta "SELECT (SELECT COUNT(*) FROM input), (SELECT COUNT(*) FR
     fail "hay ${incompletas} filas sin estado processed"
   fi
 
-  if (( contenedores >= 2 )); then
+  if (( contenedores >= 5 )); then
     pass "${contenedores} contenedores distintos escribieron resultados"
   else
-    fail "solo ${contenedores} contenedores distintos escribieron resultados"
+    fail "solo ${contenedores} contenedores distintos escribieron resultados (se esperan al menos 5)"
   fi
 else
   fail "no se pudieron obtener las métricas de la base"
