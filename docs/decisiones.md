@@ -22,6 +22,7 @@
 | D18 | Logs de aplicación en UTC con milisegundos. | Facilita ordenar y comparar eventos de varios contenedores. |
 | D19 | Commits `v1.<hito>.<parche> - Descripción`, ramas desde H2, merge a `main` con la última versión del hito, tag anotado y push manual del usuario a `main`. | Conserva historial comprensible sin force push ni publicaciones automáticas. |
 | D20 | El arranque, la parada, el reset y el modo ingenuo se documentan como comandos de Compose; los scripts se limitan a verificación y recolección de evidencias. | Evita duplicar comandos y hace visible cada operación, especialmente el borrado confirmado de volúmenes. |
+| D21 | `init` usa root únicamente para `chown`; después Python ejecuta `setgroups([])`, `setgid(1000)` y `setuid(1000)` antes de importar el inicializador. | Reduce el proceso con privilegios a una sola operación y deja un log de identidad comprobable. |
 
 ## Riesgos aceptados
 

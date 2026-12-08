@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -21,6 +22,13 @@ def _contar_input(cur) -> int:
 
 def main() -> int:
     configurar_logging()
+    # Compose solo usa root para chown; este registro demuestra el UID efectivo.
+    logger.info(
+        "init_identity | uid=%s | gid=%s | groups=%s",
+        os.getuid(),
+        os.getgid(),
+        os.getgroups(),
+    )
     try:
         config = cargar_config()
     except ValueError as exc:

@@ -48,7 +48,10 @@ services:
     env_file: .env
     environment: *worker-environment
     user: "0:0"
-    command: /bin/sh -ec "chown 1000:1000 /shared && exec python -m src.init_db"
+    command:
+      - /bin/sh
+      - -ec
+      - chown 1000:1000 /shared && exec python -c 'import os, runpy; os.setgroups([]); os.setgid(1000); os.setuid(1000); runpy.run_module("src.init_db", run_name="__main__")'
     volumes:
       - shared_data:/shared
     depends_on:
