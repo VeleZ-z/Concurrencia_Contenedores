@@ -173,11 +173,13 @@ La evidencia A–F se generó con la versión anterior de `verify.sh`, que usaba
 
 La prueba de fallo usó `SEED_ROWS=120` y retardos de 4000–6000 ms para ampliar la ventana. Para que la captura fuera válida se pausaron los seis workers cuando había filas `in_process`, se despausaron y se mató `worker-3` de inmediato. La pausa solo congela el avance; no modifica datos. Las filas huérfanas no se reasignaron ni se corrigieron a mano: el informe las documenta como limitación y deja como mejora futura un proceso que devuelva a `pending` las filas viejas.
 
-Las capturas de este hito son `10_worker_kill_in_process.png` (válida, con 36 filas `in_process`) y `10_worker_kill_post_kill_137.png` (complementaria, con `worker-3` en `Exited (137)`). Los intentos descartados se conservan como `10_worker_kill_in_process_intento_1.png`, `10_worker_kill_in_process_intento_2.png` y `10_worker_kill_estado_processed_120.png`. Ninguna muestra secretos.
+Las capturas que se conservan de este hito son `10_worker_kill_in_process.png` (válida, con 36 filas `in_process`) y `10_worker_kill_post_kill_137.png` (complementaria, con `worker-3` en `Exited (137)`). Las tres capturas descartadas (`10_worker_kill_in_process_intento_1.png`, `10_worker_kill_in_process_intento_2.png` y `10_worker_kill_estado_processed_120.png`) se retiraron en el cierre y no forman parte de la entrega. Ninguna de las conservadas muestra secretos.
 
 ## Otras carpetas y corridas
 
 - `safe/h10/`: pruebas de robustez de H10 (privilegios de `init`, idempotencia, persistencia, lote incompleto, fallo de un worker y corrida final).
+- `safe/h11/`: revalidación 200/200 con build solo en `init` y `pull_policy: never` en los workers.
+- `safe/h12/`: comprobaciones de cierre, placeholders, marcadores de captura, ensayo cronometrado desde cero y ensayo continuo del guion de sustentación, ambos con verificación 200/200 PASS.
 - `safe/h07-*`: corrida Compose de H7 con 200 filas, retardos de 200–600 ms y dos hilos por worker.
 - `safe/h05-*` y `safe/h06-*`: corridas anteriores del worker y de los locks.
 - `naive/h09/`: demo ingenua y comparación con la corrida segura.

@@ -1,0 +1,598 @@
+commit=1890c39
+inicio_epoch=1796787875
+inicio_utc=2026-12-09T03:44:35Z
+tipo=ensayo continuo del guion de sustentacion, sin publico
+
+=== PREPARACION (fuera del tiempo) ===
+marca=03:44:35
++ cp .env.example .env
++ systemctl --user enable --now podman.socket
++ podman compose -p concurrencia ps -a
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0mNAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
++ podman compose -p concurrencia down
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0mtime="2026-12-08T22:44:35-05:00" level=warning msg="Warning: No resource found to remove for project \"concurrencia\"."
++ podman volume rm concurrencia_pgdata concurrencia_shared_data
+concurrencia_pgdata
+concurrencia_shared_data
+reset_autorizado_por_usuario=si
+
+=== BLOQUE 0:00-0:30 contexto y configuracion ===
+marca=03:44:36
+WORKER_MODE=safe
+PROCESS_DELAY_MS_MIN=200
+PROCESS_DELAY_MS_MAX=600
+SEED_ROWS=200
++ podman compose -p concurrencia config --services
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0mdb
+init
+worker-5
+worker-6
+worker-1
+worker-2
+worker-3
+worker-4
+explicacion=PostgreSQL 16 Alpine, init y seis workers; init es el unico que construye
+
+=== BLOQUE 0:30-1:00 arranque y primera observacion ===
+marca=03:44:36
++ time podman compose -p concurrencia build init
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0m Image localhost/concurrencia-app:0.1.0 Building 
+ Image localhost/concurrencia-app:0.1.0 Building 
+Sending build context to Docker daemon  36.09kB
+STEP 1/11: FROM docker.io/library/python:3.12-slim
+STEP 2/11: ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1
+--> Using cache 24bb4bf71bdd1462044c86a513bdcd262067f5f86094efa759c9c51f9d7188af
+--> 24bb4bf71bdd
+STEP 3/11: WORKDIR /app
+--> Using cache e9d831ea8d194f94f92649bcaf343249ac7a0bfacbe3f8cc40d279c624ece00b
+--> e9d831ea8d19
+STEP 4/11: COPY app/requirements.txt ./requirements.txt
+--> Using cache 561bf52837190eb52f0d44118739c75b00ac1c1f292fcbc42faf975e3cd59d64
+--> 561bf5283719
+STEP 5/11: RUN python -m pip install --no-cache-dir -r requirements.txt
+--> Using cache 4012ebca0dfbd3461a622a0e969d0ff5ecd03c85e33d445442fb4a6e1415e9fa
+--> 4012ebca0dfb
+STEP 6/11: COPY app/src/ ./src/
+--> Using cache 057dd3e8ab6a318498c4204fee5712441411970f06fe1c1518694f40c878cdd7
+--> 057dd3e8ab6a
+STEP 7/11: COPY sql/ ./sql/
+--> Using cache ac3765412eb22bd478aaae90ead30171dab43fabda6c1444f9783f2e8b70c6c5
+--> ac3765412eb2
+STEP 8/11: RUN mkdir -p /shared && chown -R 1000:1000 /app /shared
+--> Using cache 688f6bcefc3950df6a534223b983a3c13c658cff3a3bd0215acf4a6cb3700a45
+--> 688f6bcefc39
+STEP 9/11: USER 1000:1000
+--> Using cache 5ce11da8c6e7296f0ad4375e01f41e7d7c858d73d00f35a8d1bae6b6b63d5c25
+--> 5ce11da8c6e7
+STEP 10/11: CMD ["python", "-m", "src.init_db"]
+--> Using cache 71c5a0129235081a7432fdeacbee96f2a4a38750d98e76d1614b3d0f12929a05
+--> 71c5a0129235
+STEP 11/11: LABEL "com.docker.compose.image.builder"="classic"
+--> Using cache fc03d10546ee5cc9e61a603c3a17ba8f3669fa2b31215a563ddec04035945674
+COMMIT localhost/concurrencia-app:0.1.0
+--> fc03d10546ee
+Successfully tagged localhost/concurrencia-app:0.1.0
+fc03d10546ee5cc9e61a603c3a17ba8f3669fa2b31215a563ddec04035945674
+Successfully built fc03d10546ee
+Successfully tagged localhost/concurrencia-app:0.1.0
+ Image localhost/concurrencia-app:0.1.0 Built 
+ Image localhost/concurrencia-app:0.1.0 Built 
+real=0m0,718s user=0m0,069s sys=0m0,022s
++ time podman compose -p concurrencia up -d --no-build
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0m Volume concurrencia_pgdata Creating 
+ Volume concurrencia_shared_data Creating 
+ Network concurrencia_default Creating 
+ Network concurrencia_default Created 
+ Volume concurrencia_pgdata Created 
+ Container concurrencia-db-1 Creating 
+ Volume concurrencia_shared_data Created 
+ Container concurrencia-db-1 Created 
+ Container concurrencia-init-1 Creating 
+ Container concurrencia-init-1 Created 
+ Container concurrencia-worker-6-1 Creating 
+ Container concurrencia-worker-4-1 Creating 
+ Container concurrencia-worker-2-1 Creating 
+ Container concurrencia-worker-1-1 Creating 
+ Container concurrencia-worker-3-1 Creating 
+ Container concurrencia-worker-5-1 Creating 
+ Container concurrencia-worker-4-1 Created 
+ Container concurrencia-worker-2-1 Created 
+ Container concurrencia-worker-1-1 Created 
+ Container concurrencia-worker-5-1 Created 
+ Container concurrencia-worker-3-1 Created 
+ Container concurrencia-worker-6-1 Created 
+ Container concurrencia-db-1 Starting 
+ Container concurrencia-db-1 Started 
+ Container concurrencia-db-1 Waiting 
+ Container concurrencia-db-1 Healthy 
+ Container concurrencia-init-1 Starting 
+ Container concurrencia-init-1 Started 
+ Container concurrencia-init-1 Waiting 
+ Container concurrencia-init-1 Exited 
+ Container concurrencia-worker-6-1 Starting 
+ Container concurrencia-worker-3-1 Starting 
+ Container concurrencia-worker-5-1 Starting 
+ Container concurrencia-worker-1-1 Starting 
+ Container concurrencia-worker-2-1 Starting 
+ Container concurrencia-worker-4-1 Starting 
+ Container concurrencia-worker-6-1 Started 
+ Container concurrencia-worker-3-1 Started 
+ Container concurrencia-worker-1-1 Started 
+ Container concurrencia-worker-5-1 Started 
+ Container concurrencia-worker-4-1 Started 
+ Container concurrencia-worker-2-1 Started 
+real=0m5,679s user=0m0,079s sys=0m0,033s
++ podman compose -p concurrencia ps -a
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0mNAME                      IMAGE                                  COMMAND                  SERVICE    CREATED         STATUS                    PORTS
+concurrencia-db-1         docker.io/library/postgres:16-alpine   "postgres"               db         6 seconds ago   Up 5 seconds              
+concurrencia-init-1       localhost/concurrencia-app:0.1.0       "/bin/sh -ec chown 1…"   init       6 seconds ago   Exited (0) 1 second ago   
+concurrencia-worker-1-1   localhost/concurrencia-app:0.1.0       "python -m src.worker"   worker-1   6 seconds ago   Up Less than a second     
+concurrencia-worker-2-1   localhost/concurrencia-app:0.1.0       "python -m src.worker"   worker-2   6 seconds ago   Up Less than a second     
+concurrencia-worker-3-1   localhost/concurrencia-app:0.1.0       "python -m src.worker"   worker-3   6 seconds ago   Up Less than a second     
+concurrencia-worker-4-1   localhost/concurrencia-app:0.1.0       "python -m src.worker"   worker-4   6 seconds ago   Up Less than a second     
+concurrencia-worker-5-1   localhost/concurrencia-app:0.1.0       "python -m src.worker"   worker-5   5 seconds ago   Up Less than a second     
+concurrencia-worker-6-1   localhost/concurrencia-app:0.1.0       "python -m src.worker"   worker-6   6 seconds ago   Up Less than a second     
++ consulta de estados de input
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0m   status   | count 
+------------+-------
+ in_process |    25
+ pending    |   170
+ processed  |     5
+(3 rows)
+
+explicacion=la ventana de in_process es corta; si ya termino se usa la captura 03
+
+=== BLOQUE 1:00-2:15 logs y concurrencia ===
+marca=03:44:42
++ podman logs -t concurrencia-worker-1-1
+2026-12-08T22:44:42.247045000-05:00 2026-12-09T03:44:42.246Z | worker-1/main | worker_start | threads=2 | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T22:44:42.247444000-05:00 2026-12-09T03:44:42.247Z | worker-1/t1 | worker_start | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T22:44:42.247815000-05:00 2026-12-09T03:44:42.247Z | worker-1/t2 | worker_start | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T22:44:42.258087000-05:00 2026-12-09T03:44:42.257Z | worker-1/t1 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-08T22:44:42.258270000-05:00 2026-12-09T03:44:42.257Z | worker-1/t2 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-08T22:44:42.262877000-05:00 2026-12-09T03:44:42.262Z | worker-1/t2 | batch_claimed | count=3 | ids=13,14,15
+2026-12-08T22:44:42.263761000-05:00 2026-12-09T03:44:42.263Z | worker-1/t1 | batch_claimed | count=3 | ids=16,17,18
+2026-12-08T22:44:42.544583000-05:00 2026-12-09T03:44:42.543Z | worker-1/t1 | row_saved | input_id=16 | result_id=4
++ podman logs -t concurrencia-worker-2-1
+2026-12-08T22:44:42.682802000-05:00 2026-12-09T03:44:42.682Z | worker-2/main | worker_start | threads=2 | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T22:44:42.683257000-05:00 2026-12-09T03:44:42.682Z | worker-2/t1 | worker_start | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T22:44:42.683331000-05:00 2026-12-09T03:44:42.683Z | worker-2/t2 | worker_start | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T22:44:42.691971000-05:00 2026-12-09T03:44:42.691Z | worker-2/t2 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-08T22:44:42.692182000-05:00 2026-12-09T03:44:42.692Z | worker-2/t1 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-08T22:44:42.696741000-05:00 2026-12-09T03:44:42.696Z | worker-2/t2 | batch_claimed | count=3 | ids=31,32,33
+2026-12-08T22:44:42.699078000-05:00 2026-12-09T03:44:42.698Z | worker-2/t1 | batch_claimed | count=3 | ids=34,35,36
+explicacion=lotes intercalados y worker-N/t1 worker-N/t2
+
+=== BLOQUE 2:15-3:15 verificacion ===
+marca=03:44:42
++ time env RESULTADOS_COPY=evidence/safe/h12/resultados-sustentacion.log ./scripts/verify.sh
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0mcontainer "7c5bbeec4af3a829725c6d033314f5379075e698eae40718f510425ecc9d6c95" exited with status code 0
+container "50ef99e505c3c3dec75e64ecef8773ffc10c12e695f2d98cbd683c2467bbba59" exited with status code 0
+container "83a7b923665deaa84056b646f2a78f52313cc6d237278c3a83990345ccee771f" exited with status code 0
+container "421de58c509b1d01a005a0e71cf44db3555c7adb265e94fa7a4be8093b0f2271" exited with status code 0
+container "8b1edaa5ecbfe51af764232b2e089a529c586621022c7c7d223c9960f4163896" exited with status code 0
+container "e3c7a4e825bf5660313c6d08415d79bf22e31c3ab20589205efdd0fbe76679b9" exited with status code 0
+PASS | los seis workers salieron
+PASS | init terminó con código 0
+PASS | worker-1 terminó con código 0
+PASS | worker-2 terminó con código 0
+PASS | worker-3 terminó con código 0
+PASS | worker-4 terminó con código 0
+PASS | worker-5 terminó con código 0
+PASS | worker-6 terminó con código 0
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0mDO
+NOTICE:  verificación OK
+  status   | filas 
+-----------+-------
+ processed |   200
+(1 row)
+
+ worker_identifier | filas 
+-------------------+-------
+ worker-1/t1       |    18
+ worker-1/t2       |    15
+ worker-2/t1       |    15
+ worker-2/t2       |    15
+ worker-3/t1       |    15
+ worker-3/t2       |    18
+ worker-4/t1       |    18
+ worker-4/t2       |    15
+ worker-5/t1       |    18
+ worker-5/t2       |    18
+ worker-6/t1       |    18
+ worker-6/t2       |    17
+(12 rows)
+
+ id | input_id | worker_identifier |            date            
+----+----------+-------------------+----------------------------
+  1 |        1 | worker-6/t1       | 2026-12-09 03:44:42.396305
+  2 |        4 | worker-6/t2       | 2026-12-09 03:44:42.481898
+  3 |        7 | worker-3/t2       | 2026-12-09 03:44:42.516205
+  4 |       16 | worker-1/t1       | 2026-12-09 03:44:42.53242
+  5 |       10 | worker-3/t1       | 2026-12-09 03:44:42.594427
+  6 |       19 | worker-5/t2       | 2026-12-09 03:44:42.694354
+  7 |       22 | worker-5/t1       | 2026-12-09 03:44:42.743433
+  8 |       25 | worker-4/t1       | 2026-12-09 03:44:42.779692
+  9 |       13 | worker-1/t2       | 2026-12-09 03:44:42.835806
+ 10 |        2 | worker-6/t1       | 2026-12-09 03:44:42.838658
+ 11 |       17 | worker-1/t1       | 2026-12-09 03:44:42.862813
+ 12 |        5 | worker-6/t2       | 2026-12-09 03:44:42.88645
+ 13 |       28 | worker-4/t2       | 2026-12-09 03:44:42.89673
+ 14 |       31 | worker-2/t2       | 2026-12-09 03:44:42.924585
+ 15 |       23 | worker-5/t1       | 2026-12-09 03:44:43.030541
+ 16 |       26 | worker-4/t1       | 2026-12-09 03:44:43.047885
+ 17 |       11 | worker-3/t1       | 2026-12-09 03:44:43.067344
+ 18 |        8 | worker-3/t2       | 2026-12-09 03:44:43.084325
+ 19 |       20 | worker-5/t2       | 2026-12-09 03:44:43.116832
+ 20 |       18 | worker-1/t1       | 2026-12-09 03:44:43.119211
+ 21 |        3 | worker-6/t1       | 2026-12-09 03:44:43.139679
+ 22 |        6 | worker-6/t2       | 2026-12-09 03:44:43.172467
+ 23 |       14 | worker-1/t2       | 2026-12-09 03:44:43.176129
+ 24 |       34 | worker-2/t1       | 2026-12-09 03:44:43.222053
+ 25 |       27 | worker-4/t1       | 2026-12-09 03:44:43.3242
+ 26 |       37 | worker-1/t1       | 2026-12-09 03:44:43.345964
+ 27 |       12 | worker-3/t1       | 2026-12-09 03:44:43.355045
+ 28 |        9 | worker-3/t2       | 2026-12-09 03:44:43.456349
+ 29 |       29 | worker-4/t2       | 2026-12-09 03:44:43.489722
+ 30 |       35 | worker-2/t1       | 2026-12-09 03:44:43.495616
+ 31 |       32 | worker-2/t2       | 2026-12-09 03:44:43.498194
+ 32 |       43 | worker-6/t2       | 2026-12-09 03:44:43.503535
+ 33 |       15 | worker-1/t2       | 2026-12-09 03:44:43.512754
+ 34 |       21 | worker-5/t2       | 2026-12-09 03:44:43.515635
+ 35 |       24 | worker-5/t1       | 2026-12-09 03:44:43.5514
+ 36 |       40 | worker-6/t1       | 2026-12-09 03:44:43.633346
+ 37 |       49 | worker-3/t1       | 2026-12-09 03:44:43.654941
+ 38 |       38 | worker-1/t1       | 2026-12-09 03:44:43.740978
+ 39 |       33 | worker-2/t2       | 2026-12-09 03:44:43.748358
+ 40 |       30 | worker-4/t2       | 2026-12-09 03:44:43.785372
+(40 rows)
+
+ resultados | entradas_distintas 
+------------+--------------------
+        200 |                200
+(1 row)
+
+ min_id | max_id | filas | huecos 
+--------+--------+-------+--------
+      1 |    200 |   200 |      0
+(1 row)
+
+ worker_identifier |      primer_resultado      |      ultimo_resultado      
+-------------------+----------------------------+----------------------------
+ worker-1/t1       | 2026-12-09 03:44:42.53242  | 2026-12-09 03:44:49.222781
+ worker-1/t2       | 2026-12-09 03:44:42.835806 | 2026-12-09 03:44:49.066699
+ worker-2/t1       | 2026-12-09 03:44:43.222053 | 2026-12-09 03:44:48.287024
+ worker-2/t2       | 2026-12-09 03:44:42.924585 | 2026-12-09 03:44:48.854376
+ worker-3/t1       | 2026-12-09 03:44:42.594427 | 2026-12-09 03:44:48.221921
+ worker-3/t2       | 2026-12-09 03:44:42.516205 | 2026-12-09 03:44:48.885734
+ worker-4/t1       | 2026-12-09 03:44:42.779692 | 2026-12-09 03:44:49.088435
+ worker-4/t2       | 2026-12-09 03:44:42.89673  | 2026-12-09 03:44:48.617726
+ worker-5/t1       | 2026-12-09 03:44:42.743433 | 2026-12-09 03:44:49.418224
+ worker-5/t2       | 2026-12-09 03:44:42.694354 | 2026-12-09 03:44:49.128727
+ worker-6/t1       | 2026-12-09 03:44:42.396305 | 2026-12-09 03:44:48.960713
+ worker-6/t2       | 2026-12-09 03:44:42.481898 | 2026-12-09 03:44:49.048936
+(12 rows)
+
+ workers 
+---------
+       6
+(1 row)
+PASS | sql/99_verify.sql confirmó la consistencia
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0mPASS | input = result = 200
+PASS | no hay input_id repetidos
+PASS | no hay filas pending ni in_process
+PASS | 6 contenedores distintos escribieron resultados
+PASS | líneas del archivo = filas de result (200)
+PASS | las 200 líneas cumplen el formato
+PASS | ningún servicio publica puertos
+RESULTADO GENERAL: PASS
+real=0m7,897s user=0m0,407s sys=0m0,282s
+verify_exit=0
+
+=== BLOQUE 3:15-4:00 distribucion y archivo ===
+marca=03:44:50
++ podman compose -p concurrencia ps -a
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0mNAME                      IMAGE                                  COMMAND                  SERVICE    CREATED          STATUS                     PORTS
+concurrencia-db-1         docker.io/library/postgres:16-alpine   "postgres"               db         14 seconds ago   Up 13 seconds              
+concurrencia-init-1       localhost/concurrencia-app:0.1.0       "/bin/sh -ec chown 1…"   init       14 seconds ago   Exited (0) 9 seconds ago   
+concurrencia-worker-1-1   localhost/concurrencia-app:0.1.0       "python -m src.worker"   worker-1   14 seconds ago   Exited (0) 1 second ago    
+concurrencia-worker-2-1   localhost/concurrencia-app:0.1.0       "python -m src.worker"   worker-2   14 seconds ago   Exited (0) 1 second ago    
+concurrencia-worker-3-1   localhost/concurrencia-app:0.1.0       "python -m src.worker"   worker-3   14 seconds ago   Exited (0) 1 second ago    
+concurrencia-worker-4-1   localhost/concurrencia-app:0.1.0       "python -m src.worker"   worker-4   14 seconds ago   Exited (0) 1 second ago    
+concurrencia-worker-5-1   localhost/concurrencia-app:0.1.0       "python -m src.worker"   worker-5   13 seconds ago   Exited (0) 1 second ago    
+concurrencia-worker-6-1   localhost/concurrencia-app:0.1.0       "python -m src.worker"   worker-6   14 seconds ago   Exited (0) 1 second ago    
+explicacion=la distribucion no es uniforme porque el reparto es por competencia y SKIP LOCKED
++ podman run --rm -v concurrencia_shared_data:/shared:ro --entrypoint cat docker.io/library/alpine:3.20 /shared/resultados.log
+2026-12-09T03:44:42.398Z | worker-6/t1 | input=1 | 9888fdaedd99fbf1
+2026-12-09T03:44:42.484Z | worker-6/t2 | input=4 | d41528e5ec5cdd04
+2026-12-09T03:44:42.518Z | worker-3/t2 | input=7 | 353e9ab316256a3d
+2026-12-09T03:44:42.535Z | worker-1/t1 | input=16 | 084c120484389cbc
+2026-12-09T03:44:42.598Z | worker-3/t1 | input=10 | d1b1200c27a8b836
+2026-12-09T03:44:42.698Z | worker-5/t2 | input=19 | 99e3282f80d7840d
+2026-12-09T03:44:42.746Z | worker-5/t1 | input=22 | 37f2ae6b353b8e68
+2026-12-09T03:44:42.783Z | worker-4/t1 | input=25 | d36af740f3c8f975
+2026-12-09T03:44:42.839Z | worker-1/t2 | input=13 | 24dc356df0523663
+2026-12-09T03:44:42.841Z | worker-6/t1 | input=2 | 27ef6de4feb70949
+2026-12-09T03:44:42.865Z | worker-1/t1 | input=17 | 43ac32465504b217
+2026-12-09T03:44:42.889Z | worker-6/t2 | input=5 | 7a9419b4d51b9391
+2026-12-09T03:44:42.899Z | worker-4/t2 | input=28 | ed8038593e217a9a
+2026-12-09T03:44:42.928Z | worker-2/t2 | input=31 | ead5c3ca39dd3141
+2026-12-09T03:44:43.034Z | worker-5/t1 | input=23 | 24c0af8a5b0b4fd9
+2026-12-09T03:44:43.051Z | worker-4/t1 | input=26 | 54b3e96451ec740e
+2026-12-09T03:44:43.070Z | worker-3/t1 | input=11 | 40ab70aa8923f5ec
+2026-12-09T03:44:43.087Z | worker-3/t2 | input=8 | fa3146798802bee6
+2026-12-09T03:44:43.120Z | worker-5/t2 | input=20 | c8a701dc2fd472ec
+2026-12-09T03:44:43.123Z | worker-1/t1 | input=18 | 2f8a2dc85b33e67b
+2026-12-09T03:44:43.143Z | worker-6/t1 | input=3 | f62604f8964b608b
+2026-12-09T03:44:43.175Z | worker-6/t2 | input=6 | 8503281c67bb1555
+2026-12-09T03:44:43.178Z | worker-1/t2 | input=14 | f6e4998914b37a41
+2026-12-09T03:44:43.225Z | worker-2/t1 | input=34 | 94270df40f1db13d
+2026-12-09T03:44:43.327Z | worker-4/t1 | input=27 | bc4102e7c64d83d5
+2026-12-09T03:44:43.349Z | worker-1/t1 | input=37 | d4b36fdf5748c004
+2026-12-09T03:44:43.357Z | worker-3/t1 | input=12 | a493fe62de42eaa6
+2026-12-09T03:44:43.459Z | worker-3/t2 | input=9 | 76b0ecd286ade1ff
+2026-12-09T03:44:43.492Z | worker-4/t2 | input=29 | 45f255245da868d0
+2026-12-09T03:44:43.501Z | worker-2/t1 | input=35 | 951983245e1abd55
+2026-12-09T03:44:43.504Z | worker-2/t2 | input=32 | 5aef8d3ce8fef7dc
+2026-12-09T03:44:43.510Z | worker-6/t2 | input=43 | 32d9f754753718c0
+2026-12-09T03:44:43.516Z | worker-1/t2 | input=15 | d52c8f37fed017ca
+2026-12-09T03:44:43.518Z | worker-5/t2 | input=21 | 04235ea7eb0f9bf2
+2026-12-09T03:44:43.554Z | worker-5/t1 | input=24 | 766e8ff2eca7dc0e
+2026-12-09T03:44:43.636Z | worker-6/t1 | input=40 | a7ea7a11c3b02470
+2026-12-09T03:44:43.658Z | worker-3/t1 | input=49 | 068d0f08bf4530a7
+2026-12-09T03:44:43.744Z | worker-1/t1 | input=38 | 8c3fa6c2ed1ddd65
+2026-12-09T03:44:43.753Z | worker-2/t2 | input=33 | 15ed7a4c53b49671
+2026-12-09T03:44:43.788Z | worker-4/t2 | input=30 | 1385b2a97365ae53
+2026-12-09T03:44:43.799Z | worker-5/t1 | input=61 | a6359db56d65b3ea
+2026-12-09T03:44:43.816Z | worker-3/t2 | input=52 | 8266ded3aac7663a
+2026-12-09T03:44:43.837Z | worker-4/t1 | input=46 | 63c56b355e0e6acd
+2026-12-09T03:44:43.862Z | worker-1/t2 | input=55 | 0245be91c4c7eea7
+2026-12-09T03:44:44.034Z | worker-6/t2 | input=44 | c341863b5e72bdbd
+2026-12-09T03:44:44.036Z | worker-2/t1 | input=36 | d3b51a45e3edc71a
+2026-12-09T03:44:44.082Z | worker-6/t1 | input=41 | 5600a39ce8b56ada
+2026-12-09T03:44:44.106Z | worker-1/t1 | input=39 | 7bf2409ad6642b97
+2026-12-09T03:44:44.127Z | worker-3/t2 | input=53 | 953e0b1098e30cf4
+2026-12-09T03:44:44.136Z | worker-3/t1 | input=50 | cf083d0b55e65498
+2026-12-09T03:44:44.145Z | worker-5/t2 | input=58 | 5a2da97e8ab60898
+2026-12-09T03:44:44.206Z | worker-5/t1 | input=62 | 1435fa03f5a7563a
+2026-12-09T03:44:44.256Z | worker-6/t2 | input=45 | a0a092401d12afd5
+2026-12-09T03:44:44.275Z | worker-2/t1 | input=70 | dd0d176fdf3ecdfd
+2026-12-09T03:44:44.284Z | worker-2/t2 | input=64 | 7fb286ce187a3a94
+2026-12-09T03:44:44.297Z | worker-4/t2 | input=67 | 0ffc4ce016c5a1a4
+2026-12-09T03:44:44.383Z | worker-5/t2 | input=59 | 4b19093d534526a0
+2026-12-09T03:44:44.390Z | worker-4/t1 | input=47 | 474b35c418d20a0c
+2026-12-09T03:44:44.392Z | worker-3/t2 | input=54 | 319faccf4c640274
+2026-12-09T03:44:44.431Z | worker-3/t1 | input=51 | de414c8e88794b72
+2026-12-09T03:44:44.464Z | worker-1/t2 | input=56 | a2f8e140a87307cb
+2026-12-09T03:44:44.530Z | worker-1/t1 | input=73 | 9afb4dc49f325e9c
+2026-12-09T03:44:44.580Z | worker-4/t2 | input=68 | a3c5460c35bbefea
+2026-12-09T03:44:44.583Z | worker-5/t1 | input=63 | 1f2e3e9d7c32d4df
+2026-12-09T03:44:44.617Z | worker-2/t2 | input=65 | 4cffe8e12145eb0d
+2026-12-09T03:44:44.654Z | worker-6/t2 | input=76 | 2ce5c4cf47706a07
+2026-12-09T03:44:44.657Z | worker-6/t1 | input=42 | ad1c719fd6cf5d5e
+2026-12-09T03:44:44.701Z | worker-2/t1 | input=71 | 328b9d8486f7fe1f
+2026-12-09T03:44:44.716Z | worker-3/t2 | input=79 | 20580a3966f83b04
+2026-12-09T03:44:44.749Z | worker-1/t1 | input=74 | 59f1e40d31910357
+2026-12-09T03:44:44.798Z | worker-5/t2 | input=60 | f859ab5d5bca5cdb
+2026-12-09T03:44:44.800Z | worker-4/t1 | input=48 | ce74f39f9f6d95f0
+2026-12-09T03:44:44.879Z | worker-5/t1 | input=85 | 6170cf12be09ca9a
+2026-12-09T03:44:44.909Z | worker-3/t1 | input=82 | a26e8b8b17f31a24
+2026-12-09T03:44:44.936Z | worker-3/t2 | input=80 | abb7197ff0e355ac
+2026-12-09T03:44:44.949Z | worker-2/t1 | input=72 | 58a71e127e1cdd26
+2026-12-09T03:44:45.001Z | worker-2/t2 | input=66 | 88c814dc800ca7bd
+2026-12-09T03:44:45.010Z | worker-6/t2 | input=77 | 1c55ece57a19b508
+2026-12-09T03:44:45.020Z | worker-6/t1 | input=88 | ee4835b1b969b499
+2026-12-09T03:44:45.023Z | worker-1/t2 | input=57 | 8bf4ebe7cfa7f83c
+2026-12-09T03:44:45.023Z | worker-4/t2 | input=69 | 031e945c899cc480
+2026-12-09T03:44:45.079Z | worker-5/t2 | input=91 | f35095c6ba750747
+2026-12-09T03:44:45.126Z | worker-4/t1 | input=94 | 216fe0b519a04889
+2026-12-09T03:44:45.183Z | worker-5/t1 | input=86 | de3c18395162f8fb
+2026-12-09T03:44:45.237Z | worker-6/t1 | input=89 | fe40555ecd41a3ac
+2026-12-09T03:44:45.245Z | worker-3/t1 | input=83 | 299cef78236abc7d
+2026-12-09T03:44:45.266Z | worker-1/t2 | input=103 | 752c22fdbf080d87
+2026-12-09T03:44:45.273Z | worker-1/t1 | input=75 | 040d3c1a64458a28
+2026-12-09T03:44:45.328Z | worker-5/t2 | input=92 | f25f8eb5dc8f3964
+2026-12-09T03:44:45.379Z | worker-4/t2 | input=106 | bd6e365e43ccb275
+2026-12-09T03:44:45.388Z | worker-2/t1 | input=97 | 0eda8016d223a4fe
+2026-12-09T03:44:45.401Z | worker-3/t2 | input=81 | 755c067cc7e87117
+2026-12-09T03:44:45.469Z | worker-3/t1 | input=84 | 53243fd86297d055
+2026-12-09T03:44:45.518Z | worker-6/t2 | input=78 | e90d4cf89ac84250
+2026-12-09T03:44:45.533Z | worker-2/t2 | input=100 | 363d4e3c1dfda11f
+2026-12-09T03:44:45.551Z | worker-4/t1 | input=95 | 16bebbf6d6458986
+2026-12-09T03:44:45.632Z | worker-3/t2 | input=112 | d7acabd9b39da08a
+2026-12-09T03:44:45.635Z | worker-2/t1 | input=98 | 928e35689b10ce9e
+2026-12-09T03:44:45.642Z | worker-1/t2 | input=104 | 624fd216423e75b4
+2026-12-09T03:44:45.648Z | worker-6/t1 | input=90 | 1a72f3ce7848d688
+2026-12-09T03:44:45.683Z | worker-5/t1 | input=87 | dcc63be7c42916c7
+2026-12-09T03:44:45.761Z | worker-6/t2 | input=118 | d24ba878096a65bf
+2026-12-09T03:44:45.779Z | worker-3/t1 | input=115 | 29213840c4d2d3a5
+2026-12-09T03:44:45.823Z | worker-4/t2 | input=107 | f53d9af3394e0eaf
+2026-12-09T03:44:45.842Z | worker-5/t2 | input=93 | a0b71675257c90d8
+2026-12-09T03:44:45.849Z | worker-1/t1 | input=109 | e85651f3e89705c2
+2026-12-09T03:44:45.869Z | worker-4/t1 | input=96 | dd164d18c5cfeb11
+2026-12-09T03:44:45.898Z | worker-5/t1 | input=124 | 6a60b46f2b4aecfa
+2026-12-09T03:44:45.921Z | worker-6/t1 | input=121 | fdaa165a1bd9752e
+2026-12-09T03:44:45.956Z | worker-2/t2 | input=101 | 978157d41ac80335
+2026-12-09T03:44:45.990Z | worker-3/t2 | input=113 | ff2247d5e9b75a4d
+2026-12-09T03:44:46.059Z | worker-4/t2 | input=108 | 4b6576c692efee28
+2026-12-09T03:44:46.081Z | worker-5/t2 | input=127 | 96b79a5a1352bea9
+2026-12-09T03:44:46.101Z | worker-4/t1 | input=130 | f20931b43a9192e2
+2026-12-09T03:44:46.162Z | worker-2/t1 | input=99 | 7f3d56df82233116
+2026-12-09T03:44:46.172Z | worker-6/t2 | input=119 | f839da8987f99f23
+2026-12-09T03:44:46.205Z | worker-6/t1 | input=122 | dc0127b7be748902
+2026-12-09T03:44:46.208Z | worker-3/t1 | input=116 | 8fe62238293a8d2c
+2026-12-09T03:44:46.214Z | worker-1/t2 | input=105 | 85b7ce433fb02a38
+2026-12-09T03:44:46.230Z | worker-1/t1 | input=110 | 62c6602b840d28c8
+2026-12-09T03:44:46.352Z | worker-5/t1 | input=125 | 5e71279fb96261f6
+2026-12-09T03:44:46.399Z | worker-4/t1 | input=131 | 07e262de69d9a6e6
+2026-12-09T03:44:46.435Z | worker-6/t1 | input=123 | 47bfa96e9ecc21b4
+2026-12-09T03:44:46.445Z | worker-1/t2 | input=139 | e054b7b336849909
+2026-12-09T03:44:46.499Z | worker-2/t2 | input=102 | dbace901ac1c1ef9
+2026-12-09T03:44:46.509Z | worker-3/t2 | input=114 | 7a7a8c3ea4fc2ebc
+2026-12-09T03:44:46.529Z | worker-5/t2 | input=128 | c80fd8fe55b8149c
+2026-12-09T03:44:46.614Z | worker-1/t1 | input=111 | bbbad5bf42305e7c
+2026-12-09T03:44:46.658Z | worker-4/t2 | input=133 | 683486de186f8337
+2026-12-09T03:44:46.673Z | worker-4/t1 | input=132 | d36a8472f2b79df9
+2026-12-09T03:44:46.688Z | worker-3/t1 | input=117 | 001e98625efb500e
+2026-12-09T03:44:46.703Z | worker-6/t1 | input=142 | ff25542343a46857
+2026-12-09T03:44:46.735Z | worker-6/t2 | input=120 | fb7ea6bfc3e6efa2
+2026-12-09T03:44:46.751Z | worker-5/t2 | input=129 | 3ce5b2387bf9ed1d
+2026-12-09T03:44:46.764Z | worker-2/t1 | input=136 | 3874f9a38d7a33d6
+2026-12-09T03:44:46.802Z | worker-5/t1 | input=126 | 8cffdb18a69b03c3
+2026-12-09T03:44:46.930Z | worker-1/t2 | input=140 | 43c5ec3a73fd9e6b
+2026-12-09T03:44:46.967Z | worker-3/t2 | input=148 | 5dfb1204839150bd
+2026-12-09T03:44:46.984Z | worker-5/t2 | input=163 | ef53c791f06e28e6
+2026-12-09T03:44:47.014Z | worker-4/t1 | input=154 | 4ddd843838c09520
+2026-12-09T03:44:47.071Z | worker-4/t2 | input=134 | e591414d9b81a2b9
+2026-12-09T03:44:47.115Z | worker-2/t2 | input=145 | 664e2694b66a5b37
+2026-12-09T03:44:47.125Z | worker-2/t1 | input=137 | 810faed79b136c97
+2026-12-09T03:44:47.167Z | worker-3/t1 | input=157 | 1ceaecb86d1174a0
+2026-12-09T03:44:47.174Z | worker-1/t1 | input=151 | bb0cdbbd03cc24ed
+2026-12-09T03:44:47.206Z | worker-3/t2 | input=149 | 1333ac28f0222cd1
+2026-12-09T03:44:47.209Z | worker-6/t1 | input=143 | b4950cebb794caaa
+2026-12-09T03:44:47.241Z | worker-5/t1 | input=166 | 9d935f0ea825e804
+2026-12-09T03:44:47.283Z | worker-6/t2 | input=160 | f968965aaf3b517d
+2026-12-09T03:44:47.307Z | worker-4/t1 | input=155 | 685684e6415b4b4d
+2026-12-09T03:44:47.409Z | worker-5/t2 | input=164 | 4da31ac44174c458
+2026-12-09T03:44:47.417Z | worker-1/t2 | input=141 | d1ac106f28398ffb
+2026-12-09T03:44:47.431Z | worker-4/t2 | input=135 | 2fd3a34e4af48e38
+2026-12-09T03:44:47.470Z | worker-2/t2 | input=146 | f125ed5578a54af9
+2026-12-09T03:44:47.478Z | worker-2/t1 | input=138 | adcc0222b50024be
+2026-12-09T03:44:47.491Z | worker-1/t1 | input=152 | 5416a6a7df7fba54
+2026-12-09T03:44:47.540Z | worker-3/t2 | input=150 | f114ad957624c575
+2026-12-09T03:44:47.587Z | worker-5/t1 | input=167 | 1e991d27455f6c2c
+2026-12-09T03:44:47.628Z | worker-3/t1 | input=158 | 24188b4fa7fa26c0
+2026-12-09T03:44:47.637Z | worker-4/t1 | input=156 | 04c4fc56aee1afea
+2026-12-09T03:44:47.665Z | worker-6/t2 | input=161 | c5244756c5ad75a1
+2026-12-09T03:44:47.693Z | worker-6/t1 | input=144 | b38dd8b91127c249
+2026-12-09T03:44:47.695Z | worker-2/t2 | input=147 | 5062acdf58965d14
+2026-12-09T03:44:47.710Z | worker-2/t1 | input=175 | 94ecfc51422b03f5
+2026-12-09T03:44:47.786Z | worker-4/t2 | input=172 | f27c45e8f457c0cd
+2026-12-09T03:44:47.834Z | worker-5/t2 | input=165 | f0d6f0051637be88
+2026-12-09T03:44:47.935Z | worker-3/t2 | input=178 | d9e3bce7c5a9bda5
+2026-12-09T03:44:47.943Z | worker-6/t1 | input=184 | 25f9a0001fec2406
+2026-12-09T03:44:47.998Z | worker-1/t1 | input=153 | e2387dcb8ca2a1b7
+2026-12-09T03:44:48.007Z | worker-1/t2 | input=169 | 450b85a45131db23
+2026-12-09T03:44:48.018Z | worker-2/t1 | input=176 | 23954589d404dadb
+2026-12-09T03:44:48.062Z | worker-5/t2 | input=190 | 36b3e4992f3d0d31
+2026-12-09T03:44:48.072Z | worker-5/t1 | input=168 | dcb24c7ad6465155
+2026-12-09T03:44:48.142Z | worker-6/t2 | input=162 | 9f9b6e497accee5b
+2026-12-09T03:44:48.145Z | worker-2/t2 | input=187 | 010f16dec6ffe27e
+2026-12-09T03:44:48.204Z | worker-4/t2 | input=173 | 26413d1c383208cb
+2026-12-09T03:44:48.225Z | worker-3/t1 | input=159 | cda2039c86b6ed62
+2026-12-09T03:44:48.237Z | worker-4/t1 | input=181 | 8d5338f2b017d676
+2026-12-09T03:44:48.290Z | worker-2/t1 | input=177 | 35b1f6ec75e985e1
+2026-12-09T03:44:48.443Z | worker-6/t1 | input=185 | 1d225a4d1afe2a4e
+2026-12-09T03:44:48.492Z | worker-2/t2 | input=188 | 1051a1ea1e67e7a6
+2026-12-09T03:44:48.500Z | worker-1/t1 | input=193 | afadd9a290460e52
+2026-12-09T03:44:48.515Z | worker-3/t2 | input=179 | 39b3acb4a810dfc3
+2026-12-09T03:44:48.500Z | worker-1/t2 | input=170 | 7c94c7b83b0a1bc6
+2026-12-09T03:44:48.524Z | worker-6/t2 | input=199 | f397f3e8fa8effad
+2026-12-09T03:44:48.549Z | worker-4/t1 | input=182 | 29c8b8d89f53876e
+2026-12-09T03:44:48.577Z | worker-5/t1 | input=196 | 4379660760add6d4
+2026-12-09T03:44:48.588Z | worker-5/t2 | input=191 | 9297d32150b249b7
+2026-12-09T03:44:48.620Z | worker-4/t2 | input=174 | f2429ae92df2fb0b
+2026-12-09T03:44:48.831Z | worker-1/t1 | input=194 | 9e3e381751a54e60
+2026-12-09T03:44:48.857Z | worker-2/t2 | input=189 | 97762ff45e06282c
+2026-12-09T03:44:48.888Z | worker-3/t2 | input=180 | 812088e9edf577fa
+2026-12-09T03:44:48.964Z | worker-6/t1 | input=186 | 6e1e45a69937ec9f
+2026-12-09T03:44:49.054Z | worker-6/t2 | input=200 | ad551d4fba0738e5
+2026-12-09T03:44:49.069Z | worker-1/t2 | input=171 | fe9afad93eeb9d3f
+2026-12-09T03:44:49.080Z | worker-5/t1 | input=197 | 1e5305d98d784558
+2026-12-09T03:44:49.091Z | worker-4/t1 | input=183 | cd44fd588c2e646e
+2026-12-09T03:44:49.132Z | worker-5/t2 | input=192 | 1f50eefd27accbb9
+2026-12-09T03:44:49.229Z | worker-1/t1 | input=195 | fcc3607f7ca58361
+2026-12-09T03:44:49.421Z | worker-5/t1 | input=198 | 4d937beae96be4d8
+
+=== BLOQUE 4:00-4:45 explicacion del mecanismo ===
+marca=03:44:51
+explicacion=Tx1 SELECT FOR UPDATE SKIP LOCKED y UPDATE ANY a in_process; Tx2 por fila INSERT RETURNING id y UPDATE processed; tres locks: fila, threading.Lock y flock
+explicacion=flock no separa hilos porque comparten descriptor y open file description; os.write completo mas fsync, sin flush
+
+=== BLOQUE 4:45-5:00 limites y cierre ===
+marca=03:44:51
+explicacion=corrida segura cumple; demo ingenua muestra duplicados y corrupcion; kill deja in_process; maquina limpia NO VERIFICABLE
+
+=== CIERRE ===
+marca=03:44:51
++ time podman compose -p concurrencia down
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0m Container concurrencia-worker-6-1 Stopping 
+ Container concurrencia-worker-4-1 Stopping 
+ Container concurrencia-worker-5-1 Stopping 
+ Container concurrencia-worker-2-1 Stopping 
+ Container concurrencia-worker-1-1 Stopping 
+ Container concurrencia-worker-3-1 Stopping 
+ Container concurrencia-worker-4-1 Stopped 
+ Container concurrencia-worker-4-1 Removing 
+ Container concurrencia-worker-2-1 Stopped 
+ Container concurrencia-worker-2-1 Removing 
+ Container concurrencia-worker-6-1 Stopped 
+ Container concurrencia-worker-6-1 Removing 
+ Container concurrencia-worker-5-1 Stopped 
+ Container concurrencia-worker-5-1 Removing 
+ Container concurrencia-worker-3-1 Stopped 
+ Container concurrencia-worker-3-1 Removing 
+ Container concurrencia-worker-1-1 Stopped 
+ Container concurrencia-worker-1-1 Removing 
+ Container concurrencia-worker-6-1 Removed 
+ Container concurrencia-worker-3-1 Removed 
+ Container concurrencia-worker-4-1 Removed 
+ Container concurrencia-worker-5-1 Removed 
+ Container concurrencia-worker-1-1 Removed 
+ Container concurrencia-worker-2-1 Removed 
+ Container concurrencia-init-1 Stopping 
+ Container concurrencia-init-1 Stopped 
+ Container concurrencia-init-1 Removing 
+ Container concurrencia-init-1 Removed 
+ Container concurrencia-db-1 Stopping 
+ Container concurrencia-db-1 Error Error while Stopping
+Error response from daemon: removing container 7a50db6d7aaad11f4c3fd10b1c03b08440664a2eeca416d3804220cac08317a8 network: 1 error occurred:
+	* rootless netns: kill network process: permission denied
+Error: executing /usr/libexec/docker/cli-plugins/docker-compose -p concurrencia down: exit status 1
+real=0m0,849s user=0m0,027s sys=0m0,023s
+down_exit=1
++ reintento documentado
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0m Container concurrencia-db-1 Stopping 
+ Container concurrencia-db-1 Stopped 
+ Container concurrencia-db-1 Removing 
+ Container concurrencia-db-1 Removed 
+ Network concurrencia_default Removing 
+ Network concurrencia_default Removed 
+real=0m0,091s user=0m0,020s sys=0m0,020s
+down_reintento_exit=0
++ podman compose -p concurrencia ps -a
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0mNAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
++ podman volume ls --format {{.Name}}
+concurrencia_pgdata
+concurrencia_shared_data
+fin_epoch=1796787892
+fin_utc=2026-12-09T03:44:52Z
+total_segundos=17
