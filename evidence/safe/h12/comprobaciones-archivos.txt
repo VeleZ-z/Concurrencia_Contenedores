@@ -1,13 +1,8 @@
-sin archivos prohibidos versionados
-docs/PLAN.md no existe
- M README.md
- M docs/cumplimiento.md
- M docs/informe/informe.docx
- M docs/informe/informe.md
- M docs/sustentacion.md
-?? evidence/safe/h12/
-!! .env
-!! .opencode/
-!! AGENTS.md
-!! app/src/__pycache__/
-!! prompts/
+commit=5aa1fd0
+== comprobaciones de contenido ==
+PASS | ningun archivo local de apoyo esta versionado
+PASS | docs/PLAN.md no existe
+PASS | no hay .env, bytecode, cache ni planes de trabajo versionados
+PASS | los archivos locales de apoyo siguen fuera de Git
+== alcance ==
+nota=comprobaciones ejecutadas en 5aa1fd0; la prueba de arbol limpio se repite en verificacion-final.txt sobre el commit de evidencia.

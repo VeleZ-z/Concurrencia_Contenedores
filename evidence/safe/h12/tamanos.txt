@@ -1,7 +1,8 @@
+commit=5aa1fd0
 4,3M	evidence
-6,7M	.git
-count: 672
-size: 5.29 MiB
+7,0M	.git
+count: 728
+size: 5.56 MiB
 in-pack: 0
 packs: 0
 size-pack: 0 bytes

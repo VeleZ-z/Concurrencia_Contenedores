@@ -1,1 +1,15 @@
-sin CRLF en app/, scripts/ ni sql/
+commit=5aa1fd0
+sin CR en codigo y documentacion (md, py, sh, sql, yml, Dockerfile, example)
+logs de Compose con retorno de carro de progreso (no son finales CRLF):
+1 evidence/naive/h09/build.txt
+7 evidence/safe/h07-up.txt
+7 evidence/safe/h10/up-fallo-2.txt
+7 evidence/safe/h10/up-fallo-3.txt
+7 evidence/safe/h10/up-fallo.txt
+7 evidence/safe/h10/up-final.txt
+7 evidence/safe/h10/up-inicial.txt
+7 evidence/safe/h10/up-seed37.txt
+1 evidence/safe/h11/up-corregido.txt
+1 evidence/safe/h12/ensayo-final.txt
+1 evidence/safe/h12/ensayo-sustentacion.txt
+nota=los .txt de evidencia se revisaron por separado; los CR corresponden a la barra de progreso de Compose
