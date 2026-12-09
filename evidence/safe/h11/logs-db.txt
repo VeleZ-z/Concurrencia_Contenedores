@@ -1,0 +1,9 @@
+2026-12-08T18:56:11.145994000-05:00 
+2026-12-08T18:56:11.147291000-05:00 PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-12-08T18:56:11.147366000-05:00 
+2026-12-08T18:56:11.224642000-05:00 2026-12-08 23:56:11.224 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-08T18:56:11.224756000-05:00 2026-12-08 23:56:11.224 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-08T18:56:11.224783000-05:00 2026-12-08 23:56:11.224 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-08T18:56:11.237058000-05:00 2026-12-08 23:56:11.236 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+2026-12-08T18:56:11.252084000-05:00 2026-12-08 23:56:11.251 UTC [34] LOG:  database system was shut down at 2026-12-08 21:40:49 UTC
+2026-12-08T18:56:11.265253000-05:00 2026-12-08 23:56:11.265 UTC [1] LOG:  database system is ready to accept connections

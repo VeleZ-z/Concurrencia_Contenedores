@@ -1,0 +1,52 @@
+2026-12-08T18:57:01.093499000-05:00 2026-12-08T23:57:01.093Z | worker-3/main | worker_start | threads=2 | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:01.094026000-05:00 2026-12-08T23:57:01.093Z | worker-3/t1 | worker_start | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:01.094684000-05:00 2026-12-08T23:57:01.094Z | worker-3/t2 | worker_start | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:01.102857000-05:00 2026-12-08T23:57:01.102Z | worker-3/t1 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-08T18:57:01.103928000-05:00 2026-12-08T23:57:01.103Z | worker-3/t2 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-08T18:57:01.108609000-05:00 2026-12-08T23:57:01.108Z | worker-3/t1 | batch_claimed | count=3 | ids=31,32,33
+2026-12-08T18:57:01.110810000-05:00 2026-12-08T23:57:01.110Z | worker-3/t2 | batch_claimed | count=3 | ids=34,35,36
+2026-12-08T18:57:01.459491000-05:00 2026-12-08T23:57:01.459Z | worker-3/t1 | row_saved | input_id=31 | result_id=18
+2026-12-08T18:57:01.466247000-05:00 2026-12-08T23:57:01.466Z | worker-3/t2 | row_saved | input_id=34 | result_id=19
+2026-12-08T18:57:01.706417000-05:00 2026-12-08T23:57:01.706Z | worker-3/t2 | row_saved | input_id=35 | result_id=25
+2026-12-08T18:57:01.877377000-05:00 2026-12-08T23:57:01.877Z | worker-3/t1 | row_saved | input_id=32 | result_id=29
+2026-12-08T18:57:02.087941000-05:00 2026-12-08T23:57:02.087Z | worker-3/t1 | row_saved | input_id=33 | result_id=37
+2026-12-08T18:57:02.090162000-05:00 2026-12-08T23:57:02.090Z | worker-3/t1 | batch_claimed | count=3 | ids=61,62,63
+2026-12-08T18:57:02.262040000-05:00 2026-12-08T23:57:02.261Z | worker-3/t2 | row_saved | input_id=36 | result_id=42
+2026-12-08T18:57:02.263548000-05:00 2026-12-08T23:57:02.263Z | worker-3/t2 | batch_claimed | count=3 | ids=67,68,69
+2026-12-08T18:57:02.312800000-05:00 2026-12-08T23:57:02.312Z | worker-3/t1 | row_saved | input_id=61 | result_id=44
+2026-12-08T18:57:02.701367000-05:00 2026-12-08T23:57:02.701Z | worker-3/t2 | row_saved | input_id=67 | result_id=51
+2026-12-08T18:57:02.824374000-05:00 2026-12-08T23:57:02.824Z | worker-3/t1 | row_saved | input_id=62 | result_id=58
+2026-12-08T18:57:03.267419000-05:00 2026-12-08T23:57:03.267Z | worker-3/t2 | row_saved | input_id=68 | result_id=68
+2026-12-08T18:57:03.348768000-05:00 2026-12-08T23:57:03.348Z | worker-3/t1 | row_saved | input_id=63 | result_id=71
+2026-12-08T18:57:03.352748000-05:00 2026-12-08T23:57:03.352Z | worker-3/t1 | batch_claimed | count=3 | ids=91,92,93
+2026-12-08T18:57:03.594545000-05:00 2026-12-08T23:57:03.594Z | worker-3/t1 | row_saved | input_id=91 | result_id=79
+2026-12-08T18:57:03.848271000-05:00 2026-12-08T23:57:03.848Z | worker-3/t2 | row_saved | input_id=69 | result_id=85
+2026-12-08T18:57:03.851156000-05:00 2026-12-08T23:57:03.851Z | worker-3/t2 | batch_claimed | count=3 | ids=112,113,114
+2026-12-08T18:57:03.943660000-05:00 2026-12-08T23:57:03.943Z | worker-3/t1 | row_saved | input_id=92 | result_id=87
+2026-12-08T18:57:04.213920000-05:00 2026-12-08T23:57:04.213Z | worker-3/t1 | row_saved | input_id=93 | result_id=96
+2026-12-08T18:57:04.216922000-05:00 2026-12-08T23:57:04.216Z | worker-3/t1 | batch_claimed | count=3 | ids=121,122,123
+2026-12-08T18:57:04.394795000-05:00 2026-12-08T23:57:04.394Z | worker-3/t2 | row_saved | input_id=112 | result_id=103
+2026-12-08T18:57:04.684270000-05:00 2026-12-08T23:57:04.684Z | worker-3/t1 | row_saved | input_id=121 | result_id=111
+2026-12-08T18:57:04.991819000-05:00 2026-12-08T23:57:04.991Z | worker-3/t2 | row_saved | input_id=113 | result_id=120
+2026-12-08T18:57:05.182205000-05:00 2026-12-08T23:57:05.181Z | worker-3/t1 | row_saved | input_id=122 | result_id=123
+2026-12-08T18:57:05.518012000-05:00 2026-12-08T23:57:05.517Z | worker-3/t2 | row_saved | input_id=114 | result_id=132
+2026-12-08T18:57:05.521909000-05:00 2026-12-08T23:57:05.521Z | worker-3/t2 | batch_claimed | count=3 | ids=151,152,153
+2026-12-08T18:57:05.527048000-05:00 2026-12-08T23:57:05.526Z | worker-3/t1 | row_saved | input_id=123 | result_id=133
+2026-12-08T18:57:05.531807000-05:00 2026-12-08T23:57:05.531Z | worker-3/t1 | batch_claimed | count=3 | ids=154,155,156
+2026-12-08T18:57:06.067336000-05:00 2026-12-08T23:57:06.067Z | worker-3/t1 | row_saved | input_id=154 | result_id=148
+2026-12-08T18:57:06.074866000-05:00 2026-12-08T23:57:06.074Z | worker-3/t2 | row_saved | input_id=151 | result_id=149
+2026-12-08T18:57:06.523248000-05:00 2026-12-08T23:57:06.523Z | worker-3/t2 | row_saved | input_id=152 | result_id=161
+2026-12-08T18:57:06.661682000-05:00 2026-12-08T23:57:06.661Z | worker-3/t1 | row_saved | input_id=155 | result_id=164
+2026-12-08T18:57:07.032691000-05:00 2026-12-08T23:57:07.032Z | worker-3/t2 | row_saved | input_id=153 | result_id=174
+2026-12-08T18:57:07.038332000-05:00 2026-12-08T23:57:07.038Z | worker-3/t2 | batch_claimed | count=3 | ids=196,197,198
+2026-12-08T18:57:07.162229000-05:00 2026-12-08T23:57:07.162Z | worker-3/t1 | row_saved | input_id=156 | result_id=177
+2026-12-08T18:57:07.162604000-05:00 2026-12-08T23:57:07.162Z | worker-3/t1 | batch_empty | consecutive=1
+2026-12-08T18:57:07.162874000-05:00 2026-12-08T23:57:07.162Z | worker-3/t1 | batch_empty | consecutive=2
+2026-12-08T18:57:07.162944000-05:00 2026-12-08T23:57:07.162Z | worker-3/t1 | worker_done | count=15 | first=31 | last=156
+2026-12-08T18:57:07.647257000-05:00 2026-12-08T23:57:07.647Z | worker-3/t2 | row_saved | input_id=196 | result_id=190
+2026-12-08T18:57:08.039974000-05:00 2026-12-08T23:57:08.039Z | worker-3/t2 | row_saved | input_id=197 | result_id=196
+2026-12-08T18:57:08.375293000-05:00 2026-12-08T23:57:08.375Z | worker-3/t2 | row_saved | input_id=198 | result_id=200
+2026-12-08T18:57:08.375885000-05:00 2026-12-08T23:57:08.375Z | worker-3/t2 | batch_empty | consecutive=1
+2026-12-08T18:57:08.376567000-05:00 2026-12-08T23:57:08.376Z | worker-3/t2 | batch_empty | consecutive=2
+2026-12-08T18:57:08.376636000-05:00 2026-12-08T23:57:08.376Z | worker-3/t2 | worker_done | count=15 | first=34 | last=198
+2026-12-08T18:57:08.376690000-05:00 2026-12-08T23:57:08.376Z | worker-3/main | worker_done | count=30 | first=31 | last=198

@@ -1,0 +1,342 @@
+2026-12-08T18:56:59.740059000-05:00 | init | 2026-12-08T23:56:59.739Z | INFO | __main__ | init_identity | uid=1000 | gid=1000 | groups=[]
+2026-12-08T18:56:59.764888000-05:00 | init | 2026-12-08T23:56:59.764Z | INFO | src.db | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-08T18:56:59.775347000-05:00 | init | 2026-12-08T23:56:59.775Z | INFO | __main__ | init completado: input antes=0, después=200, SEED_ROWS=200
+2026-12-08T18:57:00.339504000-05:00 | worker-6 | 2026-12-08T23:57:00.339Z | worker-6/main | worker_start | threads=2 | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:00.340544000-05:00 | worker-6 | 2026-12-08T23:57:00.339Z | worker-6/t1 | worker_start | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:00.340614000-05:00 | worker-6 | 2026-12-08T23:57:00.340Z | worker-6/t2 | worker_start | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:00.349393000-05:00 | worker-6 | 2026-12-08T23:57:00.349Z | worker-6/t1 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-08T18:57:00.349678000-05:00 | worker-6 | 2026-12-08T23:57:00.349Z | worker-6/t2 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-08T18:57:00.355998000-05:00 | worker-6 | 2026-12-08T23:57:00.355Z | worker-6/t2 | batch_claimed | count=3 | ids=1,2,3
+2026-12-08T18:57:00.358233000-05:00 | worker-6 | 2026-12-08T23:57:00.358Z | worker-6/t1 | batch_claimed | count=3 | ids=4,5,6
+2026-12-08T18:57:00.468194000-05:00 | worker-5 | 2026-12-08T23:57:00.467Z | worker-5/main | worker_start | threads=2 | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:00.468742000-05:00 | worker-5 | 2026-12-08T23:57:00.468Z | worker-5/t1 | worker_start | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:00.468887000-05:00 | worker-5 | 2026-12-08T23:57:00.468Z | worker-5/t2 | worker_start | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:00.480496000-05:00 | worker-5 | 2026-12-08T23:57:00.480Z | worker-5/t2 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-08T18:57:00.481026000-05:00 | worker-5 | 2026-12-08T23:57:00.480Z | worker-5/t1 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-08T18:57:00.485657000-05:00 | worker-5 | 2026-12-08T23:57:00.485Z | worker-5/t1 | batch_claimed | count=3 | ids=7,8,9
+2026-12-08T18:57:00.488118000-05:00 | worker-5 | 2026-12-08T23:57:00.487Z | worker-5/t2 | batch_claimed | count=3 | ids=10,11,12
+2026-12-08T18:57:00.629129000-05:00 | worker-2 | 2026-12-08T23:57:00.628Z | worker-2/main | worker_start | threads=2 | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:00.629545000-05:00 | worker-2 | 2026-12-08T23:57:00.629Z | worker-2/t1 | worker_start | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:00.630052000-05:00 | worker-2 | 2026-12-08T23:57:00.629Z | worker-2/t2 | worker_start | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:00.638101000-05:00 | worker-2 | 2026-12-08T23:57:00.637Z | worker-2/t1 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-08T18:57:00.638214000-05:00 | worker-2 | 2026-12-08T23:57:00.637Z | worker-2/t2 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-08T18:57:00.643744000-05:00 | worker-2 | 2026-12-08T23:57:00.643Z | worker-2/t2 | batch_claimed | count=3 | ids=13,14,15
+2026-12-08T18:57:00.646164000-05:00 | worker-2 | 2026-12-08T23:57:00.646Z | worker-2/t1 | batch_claimed | count=3 | ids=16,17,18
+2026-12-08T18:57:00.767034000-05:00 | worker-4 | 2026-12-08T23:57:00.766Z | worker-4/main | worker_start | threads=2 | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:00.767965000-05:00 | worker-4 | 2026-12-08T23:57:00.767Z | worker-4/t1 | worker_start | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:00.768039000-05:00 | worker-4 | 2026-12-08T23:57:00.767Z | worker-4/t2 | worker_start | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:00.774936000-05:00 | worker-6 | 2026-12-08T23:57:00.774Z | worker-6/t2 | row_saved | input_id=1 | result_id=1
+2026-12-08T18:57:00.776525000-05:00 | worker-4 | 2026-12-08T23:57:00.776Z | worker-4/t2 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-08T18:57:00.776675000-05:00 | worker-4 | 2026-12-08T23:57:00.776Z | worker-4/t1 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-08T18:57:00.782957000-05:00 | worker-5 | 2026-12-08T23:57:00.782Z | worker-5/t2 | row_saved | input_id=10 | result_id=2
+2026-12-08T18:57:00.784433000-05:00 | worker-4 | 2026-12-08T23:57:00.784Z | worker-4/t1 | batch_claimed | count=3 | ids=19,20,21
+2026-12-08T18:57:00.793308000-05:00 | worker-4 | 2026-12-08T23:57:00.792Z | worker-4/t2 | batch_claimed | count=3 | ids=22,23,24
+2026-12-08T18:57:00.838314000-05:00 | worker-6 | 2026-12-08T23:57:00.838Z | worker-6/t1 | row_saved | input_id=4 | result_id=3
+2026-12-08T18:57:00.919245000-05:00 | worker-1 | 2026-12-08T23:57:00.918Z | worker-1/main | worker_start | threads=2 | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:00.921149000-05:00 | worker-1 | 2026-12-08T23:57:00.919Z | worker-1/t1 | worker_start | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:00.921433000-05:00 | worker-1 | 2026-12-08T23:57:00.920Z | worker-1/t2 | worker_start | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:00.936313000-05:00 | worker-1 | 2026-12-08T23:57:00.936Z | worker-1/t1 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-08T18:57:00.937027000-05:00 | worker-1 | 2026-12-08T23:57:00.936Z | worker-1/t2 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-08T18:57:00.947240000-05:00 | worker-5 | 2026-12-08T23:57:00.946Z | worker-5/t1 | row_saved | input_id=7 | result_id=4
+2026-12-08T18:57:00.950184000-05:00 | worker-1 | 2026-12-08T23:57:00.949Z | worker-1/t2 | batch_claimed | count=3 | ids=28,29,30
+2026-12-08T18:57:00.951310000-05:00 | worker-1 | 2026-12-08T23:57:00.951Z | worker-1/t1 | batch_claimed | count=3 | ids=25,26,27
+2026-12-08T18:57:01.000817000-05:00 | worker-5 | 2026-12-08T23:57:01.000Z | worker-5/t2 | row_saved | input_id=11 | result_id=5
+2026-12-08T18:57:01.043088000-05:00 | worker-4 | 2026-12-08T23:57:01.042Z | worker-4/t1 | row_saved | input_id=19 | result_id=6
+2026-12-08T18:57:01.093499000-05:00 | worker-3 | 2026-12-08T23:57:01.093Z | worker-3/main | worker_start | threads=2 | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:01.094026000-05:00 | worker-3 | 2026-12-08T23:57:01.093Z | worker-3/t1 | worker_start | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:01.094684000-05:00 | worker-3 | 2026-12-08T23:57:01.094Z | worker-3/t2 | worker_start | batch_size=3 | delays_ms=200-600 | empty_polls=2
+2026-12-08T18:57:01.102857000-05:00 | worker-3 | 2026-12-08T23:57:01.102Z | worker-3/t1 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-08T18:57:01.103928000-05:00 | worker-3 | 2026-12-08T23:57:01.103Z | worker-3/t2 | Conexión a PostgreSQL establecida (intento 1/30)
+2026-12-08T18:57:01.108609000-05:00 | worker-3 | 2026-12-08T23:57:01.108Z | worker-3/t1 | batch_claimed | count=3 | ids=31,32,33
+2026-12-08T18:57:01.110810000-05:00 | worker-3 | 2026-12-08T23:57:01.110Z | worker-3/t2 | batch_claimed | count=3 | ids=34,35,36
+2026-12-08T18:57:01.133641000-05:00 | worker-6 | 2026-12-08T23:57:01.133Z | worker-6/t1 | row_saved | input_id=5 | result_id=7
+2026-12-08T18:57:01.178889000-05:00 | worker-4 | 2026-12-08T23:57:01.178Z | worker-4/t2 | row_saved | input_id=22 | result_id=8
+2026-12-08T18:57:01.195319000-05:00 | worker-2 | 2026-12-08T23:57:01.195Z | worker-2/t2 | row_saved | input_id=13 | result_id=9
+2026-12-08T18:57:01.224939000-05:00 | worker-2 | 2026-12-08T23:57:01.224Z | worker-2/t1 | row_saved | input_id=16 | result_id=10
+2026-12-08T18:57:01.249381000-05:00 | worker-5 | 2026-12-08T23:57:01.249Z | worker-5/t1 | row_saved | input_id=8 | result_id=11
+2026-12-08T18:57:01.280235000-05:00 | worker-5 | 2026-12-08T23:57:01.279Z | worker-5/t2 | row_saved | input_id=12 | result_id=12
+2026-12-08T18:57:01.283154000-05:00 | worker-5 | 2026-12-08T23:57:01.282Z | worker-5/t2 | batch_claimed | count=3 | ids=37,38,39
+2026-12-08T18:57:01.338708000-05:00 | worker-6 | 2026-12-08T23:57:01.338Z | worker-6/t2 | row_saved | input_id=2 | result_id=13
+2026-12-08T18:57:01.368749000-05:00 | worker-4 | 2026-12-08T23:57:01.368Z | worker-4/t1 | row_saved | input_id=20 | result_id=14
+2026-12-08T18:57:01.383644000-05:00 | worker-6 | 2026-12-08T23:57:01.383Z | worker-6/t1 | row_saved | input_id=6 | result_id=15
+2026-12-08T18:57:01.386326000-05:00 | worker-6 | 2026-12-08T23:57:01.386Z | worker-6/t1 | batch_claimed | count=3 | ids=40,41,42
+2026-12-08T18:57:01.442120000-05:00 | worker-1 | 2026-12-08T23:57:01.441Z | worker-1/t2 | row_saved | input_id=28 | result_id=16
+2026-12-08T18:57:01.451404000-05:00 | worker-2 | 2026-12-08T23:57:01.451Z | worker-2/t2 | row_saved | input_id=14 | result_id=17
+2026-12-08T18:57:01.459491000-05:00 | worker-3 | 2026-12-08T23:57:01.459Z | worker-3/t1 | row_saved | input_id=31 | result_id=18
+2026-12-08T18:57:01.466247000-05:00 | worker-3 | 2026-12-08T23:57:01.466Z | worker-3/t2 | row_saved | input_id=34 | result_id=19
+2026-12-08T18:57:01.486460000-05:00 | worker-1 | 2026-12-08T23:57:01.486Z | worker-1/t1 | row_saved | input_id=25 | result_id=20
+2026-12-08T18:57:01.499247000-05:00 | worker-5 | 2026-12-08T23:57:01.498Z | worker-5/t1 | row_saved | input_id=9 | result_id=21
+2026-12-08T18:57:01.502474000-05:00 | worker-5 | 2026-12-08T23:57:01.502Z | worker-5/t1 | batch_claimed | count=3 | ids=43,44,45
+2026-12-08T18:57:01.545000000-05:00 | worker-4 | 2026-12-08T23:57:01.544Z | worker-4/t2 | row_saved | input_id=23 | result_id=22
+2026-12-08T18:57:01.640225000-05:00 | worker-4 | 2026-12-08T23:57:01.639Z | worker-4/t1 | row_saved | input_id=21 | result_id=23
+2026-12-08T18:57:01.643631000-05:00 | worker-4 | 2026-12-08T23:57:01.643Z | worker-4/t1 | batch_claimed | count=3 | ids=46,47,48
+2026-12-08T18:57:01.699771000-05:00 | worker-5 | 2026-12-08T23:57:01.699Z | worker-5/t2 | row_saved | input_id=37 | result_id=24
+2026-12-08T18:57:01.706417000-05:00 | worker-3 | 2026-12-08T23:57:01.706Z | worker-3/t2 | row_saved | input_id=35 | result_id=25
+2026-12-08T18:57:01.766619000-05:00 | worker-2 | 2026-12-08T23:57:01.766Z | worker-2/t1 | row_saved | input_id=17 | result_id=26
+2026-12-08T18:57:01.809378000-05:00 | worker-2 | 2026-12-08T23:57:01.809Z | worker-2/t2 | row_saved | input_id=15 | result_id=27
+2026-12-08T18:57:01.813872000-05:00 | worker-2 | 2026-12-08T23:57:01.813Z | worker-2/t2 | batch_claimed | count=3 | ids=49,50,51
+2026-12-08T18:57:01.816803000-05:00 | worker-1 | 2026-12-08T23:57:01.816Z | worker-1/t1 | row_saved | input_id=26 | result_id=28
+2026-12-08T18:57:01.877377000-05:00 | worker-3 | 2026-12-08T23:57:01.877Z | worker-3/t1 | row_saved | input_id=32 | result_id=29
+2026-12-08T18:57:01.884670000-05:00 | worker-6 | 2026-12-08T23:57:01.884Z | worker-6/t2 | row_saved | input_id=3 | result_id=30
+2026-12-08T18:57:01.886212000-05:00 | worker-6 | 2026-12-08T23:57:01.886Z | worker-6/t2 | batch_claimed | count=3 | ids=52,53,54
+2026-12-08T18:57:01.927380000-05:00 | worker-5 | 2026-12-08T23:57:01.926Z | worker-5/t2 | row_saved | input_id=38 | result_id=31
+2026-12-08T18:57:01.949838000-05:00 | worker-6 | 2026-12-08T23:57:01.949Z | worker-6/t1 | row_saved | input_id=40 | result_id=32
+2026-12-08T18:57:01.958056000-05:00 | worker-4 | 2026-12-08T23:57:01.957Z | worker-4/t2 | row_saved | input_id=24 | result_id=33
+2026-12-08T18:57:01.959382000-05:00 | worker-4 | 2026-12-08T23:57:01.959Z | worker-4/t2 | batch_claimed | count=3 | ids=55,56,57
+2026-12-08T18:57:01.989656000-05:00 | worker-5 | 2026-12-08T23:57:01.989Z | worker-5/t1 | row_saved | input_id=43 | result_id=34
+2026-12-08T18:57:02.015699000-05:00 | worker-1 | 2026-12-08T23:57:02.015Z | worker-1/t2 | row_saved | input_id=29 | result_id=35
+2026-12-08T18:57:02.065277000-05:00 | worker-2 | 2026-12-08T23:57:02.064Z | worker-2/t1 | row_saved | input_id=18 | result_id=36
+2026-12-08T18:57:02.066668000-05:00 | worker-2 | 2026-12-08T23:57:02.066Z | worker-2/t1 | batch_claimed | count=3 | ids=58,59,60
+2026-12-08T18:57:02.087941000-05:00 | worker-3 | 2026-12-08T23:57:02.087Z | worker-3/t1 | row_saved | input_id=33 | result_id=37
+2026-12-08T18:57:02.090162000-05:00 | worker-3 | 2026-12-08T23:57:02.090Z | worker-3/t1 | batch_claimed | count=3 | ids=61,62,63
+2026-12-08T18:57:02.232351000-05:00 | worker-4 | 2026-12-08T23:57:02.232Z | worker-4/t1 | row_saved | input_id=46 | result_id=38
+2026-12-08T18:57:02.238692000-05:00 | worker-6 | 2026-12-08T23:57:02.238Z | worker-6/t1 | row_saved | input_id=41 | result_id=39
+2026-12-08T18:57:02.246847000-05:00 | worker-5 | 2026-12-08T23:57:02.246Z | worker-5/t1 | row_saved | input_id=44 | result_id=40
+2026-12-08T18:57:02.254243000-05:00 | worker-1 | 2026-12-08T23:57:02.254Z | worker-1/t2 | row_saved | input_id=30 | result_id=41
+2026-12-08T18:57:02.256985000-05:00 | worker-1 | 2026-12-08T23:57:02.256Z | worker-1/t2 | batch_claimed | count=3 | ids=64,65,66
+2026-12-08T18:57:02.262040000-05:00 | worker-3 | 2026-12-08T23:57:02.261Z | worker-3/t2 | row_saved | input_id=36 | result_id=42
+2026-12-08T18:57:02.263548000-05:00 | worker-3 | 2026-12-08T23:57:02.263Z | worker-3/t2 | batch_claimed | count=3 | ids=67,68,69
+2026-12-08T18:57:02.300236000-05:00 | worker-1 | 2026-12-08T23:57:02.300Z | worker-1/t1 | row_saved | input_id=27 | result_id=43
+2026-12-08T18:57:02.302452000-05:00 | worker-1 | 2026-12-08T23:57:02.302Z | worker-1/t1 | batch_claimed | count=3 | ids=70,71,72
+2026-12-08T18:57:02.312800000-05:00 | worker-3 | 2026-12-08T23:57:02.312Z | worker-3/t1 | row_saved | input_id=61 | result_id=44
+2026-12-08T18:57:02.379777000-05:00 | worker-4 | 2026-12-08T23:57:02.379Z | worker-4/t2 | row_saved | input_id=55 | result_id=45
+2026-12-08T18:57:02.409626000-05:00 | worker-2 | 2026-12-08T23:57:02.409Z | worker-2/t2 | row_saved | input_id=49 | result_id=46
+2026-12-08T18:57:02.461290000-05:00 | worker-6 | 2026-12-08T23:57:02.461Z | worker-6/t2 | row_saved | input_id=52 | result_id=47
+2026-12-08T18:57:02.495529000-05:00 | worker-5 | 2026-12-08T23:57:02.495Z | worker-5/t2 | row_saved | input_id=39 | result_id=48
+2026-12-08T18:57:02.497050000-05:00 | worker-5 | 2026-12-08T23:57:02.496Z | worker-5/t2 | batch_claimed | count=3 | ids=73,74,75
+2026-12-08T18:57:02.544358000-05:00 | worker-5 | 2026-12-08T23:57:02.544Z | worker-5/t1 | row_saved | input_id=45 | result_id=49
+2026-12-08T18:57:02.547943000-05:00 | worker-5 | 2026-12-08T23:57:02.547Z | worker-5/t1 | batch_claimed | count=3 | ids=76,77,78
+2026-12-08T18:57:02.609643000-05:00 | worker-2 | 2026-12-08T23:57:02.609Z | worker-2/t1 | row_saved | input_id=58 | result_id=50
+2026-12-08T18:57:02.701367000-05:00 | worker-3 | 2026-12-08T23:57:02.701Z | worker-3/t2 | row_saved | input_id=67 | result_id=51
+2026-12-08T18:57:02.753455000-05:00 | worker-4 | 2026-12-08T23:57:02.753Z | worker-4/t1 | row_saved | input_id=47 | result_id=52
+2026-12-08T18:57:02.765015000-05:00 | worker-1 | 2026-12-08T23:57:02.764Z | worker-1/t1 | row_saved | input_id=70 | result_id=53
+2026-12-08T18:57:02.783623000-05:00 | worker-6 | 2026-12-08T23:57:02.783Z | worker-6/t1 | row_saved | input_id=42 | result_id=54
+2026-12-08T18:57:02.787921000-05:00 | worker-6 | 2026-12-08T23:57:02.787Z | worker-6/t1 | batch_claimed | count=3 | ids=79,80,81
+2026-12-08T18:57:02.791294000-05:00 | worker-4 | 2026-12-08T23:57:02.791Z | worker-4/t2 | row_saved | input_id=56 | result_id=55
+2026-12-08T18:57:02.800367000-05:00 | worker-2 | 2026-12-08T23:57:02.800Z | worker-2/t2 | row_saved | input_id=50 | result_id=56
+2026-12-08T18:57:02.818124000-05:00 | worker-1 | 2026-12-08T23:57:02.817Z | worker-1/t2 | row_saved | input_id=64 | result_id=57
+2026-12-08T18:57:02.824374000-05:00 | worker-3 | 2026-12-08T23:57:02.824Z | worker-3/t1 | row_saved | input_id=62 | result_id=58
+2026-12-08T18:57:02.880499000-05:00 | worker-5 | 2026-12-08T23:57:02.880Z | worker-5/t2 | row_saved | input_id=73 | result_id=59
+2026-12-08T18:57:03.054239000-05:00 | worker-6 | 2026-12-08T23:57:03.054Z | worker-6/t2 | row_saved | input_id=53 | result_id=60
+2026-12-08T18:57:03.061042000-05:00 | worker-5 | 2026-12-08T23:57:03.060Z | worker-5/t1 | row_saved | input_id=76 | result_id=61
+2026-12-08T18:57:03.072140000-05:00 | worker-6 | 2026-12-08T23:57:03.071Z | worker-6/t1 | row_saved | input_id=79 | result_id=62
+2026-12-08T18:57:03.137209000-05:00 | worker-2 | 2026-12-08T23:57:03.137Z | worker-2/t2 | row_saved | input_id=51 | result_id=63
+2026-12-08T18:57:03.140333000-05:00 | worker-2 | 2026-12-08T23:57:03.140Z | worker-2/t2 | batch_claimed | count=3 | ids=82,83,84
+2026-12-08T18:57:03.167012000-05:00 | worker-1 | 2026-12-08T23:57:03.166Z | worker-1/t2 | row_saved | input_id=65 | result_id=64
+2026-12-08T18:57:03.192896000-05:00 | worker-4 | 2026-12-08T23:57:03.192Z | worker-4/t2 | row_saved | input_id=57 | result_id=65
+2026-12-08T18:57:03.196617000-05:00 | worker-4 | 2026-12-08T23:57:03.196Z | worker-4/t2 | batch_claimed | count=3 | ids=85,86,87
+2026-12-08T18:57:03.213384000-05:00 | worker-2 | 2026-12-08T23:57:03.213Z | worker-2/t1 | row_saved | input_id=59 | result_id=66
+2026-12-08T18:57:03.260042000-05:00 | worker-1 | 2026-12-08T23:57:03.259Z | worker-1/t1 | row_saved | input_id=71 | result_id=67
+2026-12-08T18:57:03.267419000-05:00 | worker-3 | 2026-12-08T23:57:03.267Z | worker-3/t2 | row_saved | input_id=68 | result_id=68
+2026-12-08T18:57:03.298102000-05:00 | worker-5 | 2026-12-08T23:57:03.297Z | worker-5/t2 | row_saved | input_id=74 | result_id=69
+2026-12-08T18:57:03.342106000-05:00 | worker-4 | 2026-12-08T23:57:03.341Z | worker-4/t1 | row_saved | input_id=48 | result_id=70
+2026-12-08T18:57:03.348768000-05:00 | worker-3 | 2026-12-08T23:57:03.348Z | worker-3/t1 | row_saved | input_id=63 | result_id=71
+2026-12-08T18:57:03.350456000-05:00 | worker-4 | 2026-12-08T23:57:03.350Z | worker-4/t1 | batch_claimed | count=3 | ids=88,89,90
+2026-12-08T18:57:03.352748000-05:00 | worker-3 | 2026-12-08T23:57:03.352Z | worker-3/t1 | batch_claimed | count=3 | ids=91,92,93
+2026-12-08T18:57:03.396712000-05:00 | worker-6 | 2026-12-08T23:57:03.396Z | worker-6/t1 | row_saved | input_id=80 | result_id=72
+2026-12-08T18:57:03.417350000-05:00 | worker-6 | 2026-12-08T23:57:03.417Z | worker-6/t2 | row_saved | input_id=54 | result_id=73
+2026-12-08T18:57:03.420562000-05:00 | worker-6 | 2026-12-08T23:57:03.420Z | worker-6/t2 | batch_claimed | count=3 | ids=94,95,96
+2026-12-08T18:57:03.430187000-05:00 | worker-1 | 2026-12-08T23:57:03.429Z | worker-1/t2 | row_saved | input_id=66 | result_id=74
+2026-12-08T18:57:03.433141000-05:00 | worker-1 | 2026-12-08T23:57:03.432Z | worker-1/t2 | batch_claimed | count=3 | ids=97,98,99
+2026-12-08T18:57:03.457023000-05:00 | worker-2 | 2026-12-08T23:57:03.456Z | worker-2/t2 | row_saved | input_id=82 | result_id=75
+2026-12-08T18:57:03.506336000-05:00 | worker-5 | 2026-12-08T23:57:03.506Z | worker-5/t1 | row_saved | input_id=77 | result_id=76
+2026-12-08T18:57:03.513595000-05:00 | worker-1 | 2026-12-08T23:57:03.513Z | worker-1/t1 | row_saved | input_id=72 | result_id=77
+2026-12-08T18:57:03.517006000-05:00 | worker-1 | 2026-12-08T23:57:03.516Z | worker-1/t1 | batch_claimed | count=3 | ids=100,101,102
+2026-12-08T18:57:03.581653000-05:00 | worker-5 | 2026-12-08T23:57:03.581Z | worker-5/t2 | row_saved | input_id=75 | result_id=78
+2026-12-08T18:57:03.585408000-05:00 | worker-5 | 2026-12-08T23:57:03.585Z | worker-5/t2 | batch_claimed | count=3 | ids=103,104,105
+2026-12-08T18:57:03.594545000-05:00 | worker-3 | 2026-12-08T23:57:03.594Z | worker-3/t1 | row_saved | input_id=91 | result_id=79
+2026-12-08T18:57:03.696079000-05:00 | worker-2 | 2026-12-08T23:57:03.695Z | worker-2/t1 | row_saved | input_id=60 | result_id=80
+2026-12-08T18:57:03.698496000-05:00 | worker-2 | 2026-12-08T23:57:03.698Z | worker-2/t1 | batch_claimed | count=3 | ids=106,107,108
+2026-12-08T18:57:03.710262000-05:00 | worker-2 | 2026-12-08T23:57:03.709Z | worker-2/t2 | row_saved | input_id=83 | result_id=81
+2026-12-08T18:57:03.758263000-05:00 | worker-6 | 2026-12-08T23:57:03.757Z | worker-6/t1 | row_saved | input_id=81 | result_id=82
+2026-12-08T18:57:03.761826000-05:00 | worker-6 | 2026-12-08T23:57:03.761Z | worker-6/t1 | batch_claimed | count=3 | ids=109,110,111
+2026-12-08T18:57:03.778646000-05:00 | worker-4 | 2026-12-08T23:57:03.778Z | worker-4/t2 | row_saved | input_id=85 | result_id=83
+2026-12-08T18:57:03.839339000-05:00 | worker-1 | 2026-12-08T23:57:03.839Z | worker-1/t2 | row_saved | input_id=97 | result_id=84
+2026-12-08T18:57:03.848271000-05:00 | worker-3 | 2026-12-08T23:57:03.848Z | worker-3/t2 | row_saved | input_id=69 | result_id=85
+2026-12-08T18:57:03.851156000-05:00 | worker-3 | 2026-12-08T23:57:03.851Z | worker-3/t2 | batch_claimed | count=3 | ids=112,113,114
+2026-12-08T18:57:03.885825000-05:00 | worker-4 | 2026-12-08T23:57:03.885Z | worker-4/t1 | row_saved | input_id=88 | result_id=86
+2026-12-08T18:57:03.943660000-05:00 | worker-3 | 2026-12-08T23:57:03.943Z | worker-3/t1 | row_saved | input_id=92 | result_id=87
+2026-12-08T18:57:03.957192000-05:00 | worker-1 | 2026-12-08T23:57:03.956Z | worker-1/t1 | row_saved | input_id=100 | result_id=88
+2026-12-08T18:57:03.967554000-05:00 | worker-5 | 2026-12-08T23:57:03.967Z | worker-5/t2 | row_saved | input_id=103 | result_id=89
+2026-12-08T18:57:03.978858000-05:00 | worker-6 | 2026-12-08T23:57:03.978Z | worker-6/t2 | row_saved | input_id=94 | result_id=90
+2026-12-08T18:57:04.040687000-05:00 | worker-2 | 2026-12-08T23:57:04.040Z | worker-2/t1 | row_saved | input_id=106 | result_id=91
+2026-12-08T18:57:04.096277000-05:00 | worker-5 | 2026-12-08T23:57:04.096Z | worker-5/t1 | row_saved | input_id=78 | result_id=92
+2026-12-08T18:57:04.099171000-05:00 | worker-5 | 2026-12-08T23:57:04.099Z | worker-5/t1 | batch_claimed | count=3 | ids=115,116,117
+2026-12-08T18:57:04.118245000-05:00 | worker-6 | 2026-12-08T23:57:04.118Z | worker-6/t1 | row_saved | input_id=109 | result_id=93
+2026-12-08T18:57:04.161379000-05:00 | worker-4 | 2026-12-08T23:57:04.161Z | worker-4/t2 | row_saved | input_id=86 | result_id=94
+2026-12-08T18:57:04.203005000-05:00 | worker-2 | 2026-12-08T23:57:04.202Z | worker-2/t2 | row_saved | input_id=84 | result_id=95
+2026-12-08T18:57:04.206043000-05:00 | worker-2 | 2026-12-08T23:57:04.205Z | worker-2/t2 | batch_claimed | count=3 | ids=118,119,120
+2026-12-08T18:57:04.213920000-05:00 | worker-3 | 2026-12-08T23:57:04.213Z | worker-3/t1 | row_saved | input_id=93 | result_id=96
+2026-12-08T18:57:04.216922000-05:00 | worker-3 | 2026-12-08T23:57:04.216Z | worker-3/t1 | batch_claimed | count=3 | ids=121,122,123
+2026-12-08T18:57:04.232789000-05:00 | worker-5 | 2026-12-08T23:57:04.232Z | worker-5/t2 | row_saved | input_id=104 | result_id=97
+2026-12-08T18:57:04.256145000-05:00 | worker-1 | 2026-12-08T23:57:04.255Z | worker-1/t1 | row_saved | input_id=101 | result_id=98
+2026-12-08T18:57:04.271574000-05:00 | worker-6 | 2026-12-08T23:57:04.271Z | worker-6/t2 | row_saved | input_id=95 | result_id=99
+2026-12-08T18:57:04.318215000-05:00 | worker-1 | 2026-12-08T23:57:04.317Z | worker-1/t2 | row_saved | input_id=98 | result_id=100
+2026-12-08T18:57:04.367218000-05:00 | worker-5 | 2026-12-08T23:57:04.367Z | worker-5/t1 | row_saved | input_id=115 | result_id=101
+2026-12-08T18:57:04.374161000-05:00 | worker-6 | 2026-12-08T23:57:04.374Z | worker-6/t1 | row_saved | input_id=110 | result_id=102
+2026-12-08T18:57:04.394795000-05:00 | worker-3 | 2026-12-08T23:57:04.394Z | worker-3/t2 | row_saved | input_id=112 | result_id=103
+2026-12-08T18:57:04.403290000-05:00 | worker-2 | 2026-12-08T23:57:04.403Z | worker-2/t1 | row_saved | input_id=107 | result_id=104
+2026-12-08T18:57:04.410243000-05:00 | worker-4 | 2026-12-08T23:57:04.410Z | worker-4/t1 | row_saved | input_id=89 | result_id=105
+2026-12-08T18:57:04.482848000-05:00 | worker-5 | 2026-12-08T23:57:04.482Z | worker-5/t2 | row_saved | input_id=105 | result_id=106
+2026-12-08T18:57:04.485815000-05:00 | worker-5 | 2026-12-08T23:57:04.485Z | worker-5/t2 | batch_claimed | count=3 | ids=124,125,126
+2026-12-08T18:57:04.547365000-05:00 | worker-6 | 2026-12-08T23:57:04.547Z | worker-6/t2 | row_saved | input_id=96 | result_id=107
+2026-12-08T18:57:04.550130000-05:00 | worker-6 | 2026-12-08T23:57:04.550Z | worker-6/t2 | batch_claimed | count=3 | ids=127,128,129
+2026-12-08T18:57:04.576319000-05:00 | worker-1 | 2026-12-08T23:57:04.576Z | worker-1/t2 | row_saved | input_id=99 | result_id=108
+2026-12-08T18:57:04.580374000-05:00 | worker-1 | 2026-12-08T23:57:04.580Z | worker-1/t2 | batch_claimed | count=3 | ids=130,131,132
+2026-12-08T18:57:04.653898000-05:00 | worker-4 | 2026-12-08T23:57:04.653Z | worker-4/t2 | row_saved | input_id=87 | result_id=109
+2026-12-08T18:57:04.661130000-05:00 | worker-2 | 2026-12-08T23:57:04.660Z | worker-2/t1 | row_saved | input_id=108 | result_id=110
+2026-12-08T18:57:04.662490000-05:00 | worker-4 | 2026-12-08T23:57:04.662Z | worker-4/t2 | batch_claimed | count=3 | ids=133,134,135
+2026-12-08T18:57:04.664924000-05:00 | worker-2 | 2026-12-08T23:57:04.664Z | worker-2/t1 | batch_claimed | count=3 | ids=136,137,138
+2026-12-08T18:57:04.684270000-05:00 | worker-3 | 2026-12-08T23:57:04.684Z | worker-3/t1 | row_saved | input_id=121 | result_id=111
+2026-12-08T18:57:04.708061000-05:00 | worker-5 | 2026-12-08T23:57:04.707Z | worker-5/t1 | row_saved | input_id=116 | result_id=112
+2026-12-08T18:57:04.763559000-05:00 | worker-1 | 2026-12-08T23:57:04.763Z | worker-1/t1 | row_saved | input_id=102 | result_id=113
+2026-12-08T18:57:04.766672000-05:00 | worker-1 | 2026-12-08T23:57:04.766Z | worker-1/t1 | batch_claimed | count=3 | ids=139,140,141
+2026-12-08T18:57:04.791266000-05:00 | worker-2 | 2026-12-08T23:57:04.790Z | worker-2/t2 | row_saved | input_id=118 | result_id=114
+2026-12-08T18:57:04.852700000-05:00 | worker-6 | 2026-12-08T23:57:04.851Z | worker-6/t2 | row_saved | input_id=127 | result_id=115
+2026-12-08T18:57:04.861805000-05:00 | worker-5 | 2026-12-08T23:57:04.861Z | worker-5/t2 | row_saved | input_id=124 | result_id=116
+2026-12-08T18:57:04.919311000-05:00 | worker-1 | 2026-12-08T23:57:04.919Z | worker-1/t2 | row_saved | input_id=130 | result_id=117
+2026-12-08T18:57:04.939289000-05:00 | worker-4 | 2026-12-08T23:57:04.939Z | worker-4/t1 | row_saved | input_id=90 | result_id=118
+2026-12-08T18:57:04.943418000-05:00 | worker-4 | 2026-12-08T23:57:04.943Z | worker-4/t1 | batch_claimed | count=3 | ids=142,143,144
+2026-12-08T18:57:04.946492000-05:00 | worker-6 | 2026-12-08T23:57:04.946Z | worker-6/t1 | row_saved | input_id=111 | result_id=119
+2026-12-08T18:57:04.951544000-05:00 | worker-6 | 2026-12-08T23:57:04.951Z | worker-6/t1 | batch_claimed | count=3 | ids=145,146,147
+2026-12-08T18:57:04.991819000-05:00 | worker-3 | 2026-12-08T23:57:04.991Z | worker-3/t2 | row_saved | input_id=113 | result_id=120
+2026-12-08T18:57:05.076492000-05:00 | worker-2 | 2026-12-08T23:57:05.076Z | worker-2/t2 | row_saved | input_id=119 | result_id=121
+2026-12-08T18:57:05.174460000-05:00 | worker-1 | 2026-12-08T23:57:05.174Z | worker-1/t1 | row_saved | input_id=139 | result_id=122
+2026-12-08T18:57:05.182205000-05:00 | worker-3 | 2026-12-08T23:57:05.181Z | worker-3/t1 | row_saved | input_id=122 | result_id=123
+2026-12-08T18:57:05.192441000-05:00 | worker-2 | 2026-12-08T23:57:05.192Z | worker-2/t1 | row_saved | input_id=136 | result_id=124
+2026-12-08T18:57:05.219093000-05:00 | worker-5 | 2026-12-08T23:57:05.218Z | worker-5/t2 | row_saved | input_id=125 | result_id=125
+2026-12-08T18:57:05.234623000-05:00 | worker-5 | 2026-12-08T23:57:05.234Z | worker-5/t1 | row_saved | input_id=117 | result_id=126
+2026-12-08T18:57:05.238506000-05:00 | worker-5 | 2026-12-08T23:57:05.238Z | worker-5/t1 | batch_claimed | count=3 | ids=148,149,150
+2026-12-08T18:57:05.241445000-05:00 | worker-4 | 2026-12-08T23:57:05.241Z | worker-4/t2 | row_saved | input_id=133 | result_id=127
+2026-12-08T18:57:05.324217000-05:00 | worker-1 | 2026-12-08T23:57:05.324Z | worker-1/t2 | row_saved | input_id=131 | result_id=128
+2026-12-08T18:57:05.426086000-05:00 | worker-6 | 2026-12-08T23:57:05.425Z | worker-6/t1 | row_saved | input_id=145 | result_id=129
+2026-12-08T18:57:05.445977000-05:00 | worker-6 | 2026-12-08T23:57:05.445Z | worker-6/t2 | row_saved | input_id=128 | result_id=130
+2026-12-08T18:57:05.487775000-05:00 | worker-4 | 2026-12-08T23:57:05.487Z | worker-4/t1 | row_saved | input_id=142 | result_id=131
+2026-12-08T18:57:05.518012000-05:00 | worker-3 | 2026-12-08T23:57:05.517Z | worker-3/t2 | row_saved | input_id=114 | result_id=132
+2026-12-08T18:57:05.521909000-05:00 | worker-3 | 2026-12-08T23:57:05.521Z | worker-3/t2 | batch_claimed | count=3 | ids=151,152,153
+2026-12-08T18:57:05.527048000-05:00 | worker-3 | 2026-12-08T23:57:05.526Z | worker-3/t1 | row_saved | input_id=123 | result_id=133
+2026-12-08T18:57:05.531807000-05:00 | worker-3 | 2026-12-08T23:57:05.531Z | worker-3/t1 | batch_claimed | count=3 | ids=154,155,156
+2026-12-08T18:57:05.548975000-05:00 | worker-1 | 2026-12-08T23:57:05.548Z | worker-1/t2 | row_saved | input_id=132 | result_id=134
+2026-12-08T18:57:05.553221000-05:00 | worker-1 | 2026-12-08T23:57:05.553Z | worker-1/t2 | batch_claimed | count=3 | ids=157,158,159
+2026-12-08T18:57:05.574303000-05:00 | worker-4 | 2026-12-08T23:57:05.573Z | worker-4/t2 | row_saved | input_id=134 | result_id=135
+2026-12-08T18:57:05.583339000-05:00 | worker-2 | 2026-12-08T23:57:05.583Z | worker-2/t2 | row_saved | input_id=120 | result_id=136
+2026-12-08T18:57:05.585856000-05:00 | worker-2 | 2026-12-08T23:57:05.585Z | worker-2/t2 | batch_claimed | count=3 | ids=160,161,162
+2026-12-08T18:57:05.632913000-05:00 | worker-5 | 2026-12-08T23:57:05.632Z | worker-5/t1 | row_saved | input_id=148 | result_id=137
+2026-12-08T18:57:05.710925000-05:00 | worker-6 | 2026-12-08T23:57:05.710Z | worker-6/t1 | row_saved | input_id=146 | result_id=138
+2026-12-08T18:57:05.717255000-05:00 | worker-2 | 2026-12-08T23:57:05.716Z | worker-2/t1 | row_saved | input_id=137 | result_id=139
+2026-12-08T18:57:05.731787000-05:00 | worker-5 | 2026-12-08T23:57:05.731Z | worker-5/t2 | row_saved | input_id=126 | result_id=140
+2026-12-08T18:57:05.735229000-05:00 | worker-5 | 2026-12-08T23:57:05.735Z | worker-5/t2 | batch_claimed | count=3 | ids=163,164,165
+2026-12-08T18:57:05.770590000-05:00 | worker-1 | 2026-12-08T23:57:05.770Z | worker-1/t1 | row_saved | input_id=140 | result_id=141
+2026-12-08T18:57:05.807331000-05:00 | worker-6 | 2026-12-08T23:57:05.807Z | worker-6/t2 | row_saved | input_id=129 | result_id=142
+2026-12-08T18:57:05.810358000-05:00 | worker-6 | 2026-12-08T23:57:05.810Z | worker-6/t2 | batch_claimed | count=3 | ids=166,167,168
+2026-12-08T18:57:05.814610000-05:00 | worker-4 | 2026-12-08T23:57:05.814Z | worker-4/t1 | row_saved | input_id=143 | result_id=143
+2026-12-08T18:57:05.843122000-05:00 | worker-1 | 2026-12-08T23:57:05.842Z | worker-1/t2 | row_saved | input_id=157 | result_id=144
+2026-12-08T18:57:05.916088000-05:00 | worker-2 | 2026-12-08T23:57:05.915Z | worker-2/t2 | row_saved | input_id=160 | result_id=145
+2026-12-08T18:57:05.995618000-05:00 | worker-5 | 2026-12-08T23:57:05.995Z | worker-5/t2 | row_saved | input_id=163 | result_id=146
+2026-12-08T18:57:06.025475000-05:00 | worker-4 | 2026-12-08T23:57:06.025Z | worker-4/t2 | row_saved | input_id=135 | result_id=147
+2026-12-08T18:57:06.028010000-05:00 | worker-4 | 2026-12-08T23:57:06.027Z | worker-4/t2 | batch_claimed | count=3 | ids=169,170,171
+2026-12-08T18:57:06.067336000-05:00 | worker-3 | 2026-12-08T23:57:06.067Z | worker-3/t1 | row_saved | input_id=154 | result_id=148
+2026-12-08T18:57:06.074866000-05:00 | worker-3 | 2026-12-08T23:57:06.074Z | worker-3/t2 | row_saved | input_id=151 | result_id=149
+2026-12-08T18:57:06.147438000-05:00 | worker-6 | 2026-12-08T23:57:06.146Z | worker-6/t1 | row_saved | input_id=147 | result_id=150
+2026-12-08T18:57:06.148894000-05:00 | worker-6 | 2026-12-08T23:57:06.148Z | worker-6/t1 | batch_claimed | count=3 | ids=172,173,174
+2026-12-08T18:57:06.171560000-05:00 | worker-5 | 2026-12-08T23:57:06.171Z | worker-5/t1 | row_saved | input_id=149 | result_id=151
+2026-12-08T18:57:06.197491000-05:00 | worker-1 | 2026-12-08T23:57:06.197Z | worker-1/t1 | row_saved | input_id=141 | result_id=152
+2026-12-08T18:57:06.199402000-05:00 | worker-1 | 2026-12-08T23:57:06.199Z | worker-1/t1 | batch_claimed | count=3 | ids=175,176,177
+2026-12-08T18:57:06.212532000-05:00 | worker-6 | 2026-12-08T23:57:06.212Z | worker-6/t2 | row_saved | input_id=166 | result_id=153
+2026-12-08T18:57:06.246930000-05:00 | worker-5 | 2026-12-08T23:57:06.246Z | worker-5/t2 | row_saved | input_id=164 | result_id=154
+2026-12-08T18:57:06.263385000-05:00 | worker-2 | 2026-12-08T23:57:06.263Z | worker-2/t1 | row_saved | input_id=138 | result_id=155
+2026-12-08T18:57:06.265734000-05:00 | worker-2 | 2026-12-08T23:57:06.265Z | worker-2/t1 | batch_claimed | count=3 | ids=178,179,180
+2026-12-08T18:57:06.323715000-05:00 | worker-1 | 2026-12-08T23:57:06.323Z | worker-1/t2 | row_saved | input_id=158 | result_id=156
+2026-12-08T18:57:06.335616000-05:00 | worker-4 | 2026-12-08T23:57:06.335Z | worker-4/t1 | row_saved | input_id=144 | result_id=157
+2026-12-08T18:57:06.337683000-05:00 | worker-4 | 2026-12-08T23:57:06.337Z | worker-4/t1 | batch_claimed | count=3 | ids=181,182,183
+2026-12-08T18:57:06.398829000-05:00 | worker-2 | 2026-12-08T23:57:06.398Z | worker-2/t2 | row_saved | input_id=161 | result_id=158
+2026-12-08T18:57:06.404212000-05:00 | worker-6 | 2026-12-08T23:57:06.404Z | worker-6/t1 | row_saved | input_id=172 | result_id=159
+2026-12-08T18:57:06.498062000-05:00 | worker-5 | 2026-12-08T23:57:06.497Z | worker-5/t2 | row_saved | input_id=165 | result_id=160
+2026-12-08T18:57:06.500339000-05:00 | worker-5 | 2026-12-08T23:57:06.500Z | worker-5/t2 | batch_claimed | count=3 | ids=184,185,186
+2026-12-08T18:57:06.523248000-05:00 | worker-3 | 2026-12-08T23:57:06.523Z | worker-3/t2 | row_saved | input_id=152 | result_id=161
+2026-12-08T18:57:06.599397000-05:00 | worker-4 | 2026-12-08T23:57:06.599Z | worker-4/t2 | row_saved | input_id=169 | result_id=162
+2026-12-08T18:57:06.630772000-05:00 | worker-5 | 2026-12-08T23:57:06.630Z | worker-5/t1 | row_saved | input_id=150 | result_id=163
+2026-12-08T18:57:06.634841000-05:00 | worker-5 | 2026-12-08T23:57:06.634Z | worker-5/t1 | batch_claimed | count=3 | ids=187,188,189
+2026-12-08T18:57:06.661682000-05:00 | worker-3 | 2026-12-08T23:57:06.661Z | worker-3/t1 | row_saved | input_id=155 | result_id=164
+2026-12-08T18:57:06.744114000-05:00 | worker-6 | 2026-12-08T23:57:06.743Z | worker-6/t2 | row_saved | input_id=167 | result_id=165
+2026-12-08T18:57:06.801612000-05:00 | worker-1 | 2026-12-08T23:57:06.800Z | worker-1/t1 | row_saved | input_id=175 | result_id=166
+2026-12-08T18:57:06.823514000-05:00 | worker-2 | 2026-12-08T23:57:06.823Z | worker-2/t1 | row_saved | input_id=178 | result_id=167
+2026-12-08T18:57:06.888217000-05:00 | worker-4 | 2026-12-08T23:57:06.887Z | worker-4/t1 | row_saved | input_id=181 | result_id=168
+2026-12-08T18:57:06.913929000-05:00 | worker-6 | 2026-12-08T23:57:06.913Z | worker-6/t1 | row_saved | input_id=173 | result_id=169
+2026-12-08T18:57:06.936426000-05:00 | worker-4 | 2026-12-08T23:57:06.936Z | worker-4/t2 | row_saved | input_id=170 | result_id=170
+2026-12-08T18:57:06.944366000-05:00 | worker-1 | 2026-12-08T23:57:06.944Z | worker-1/t2 | row_saved | input_id=159 | result_id=171
+2026-12-08T18:57:06.949284000-05:00 | worker-1 | 2026-12-08T23:57:06.949Z | worker-1/t2 | batch_claimed | count=3 | ids=190,191,192
+2026-12-08T18:57:06.953736000-05:00 | worker-5 | 2026-12-08T23:57:06.953Z | worker-5/t2 | row_saved | input_id=184 | result_id=172
+2026-12-08T18:57:07.009763000-05:00 | worker-2 | 2026-12-08T23:57:07.009Z | worker-2/t2 | row_saved | input_id=162 | result_id=173
+2026-12-08T18:57:07.017057000-05:00 | worker-2 | 2026-12-08T23:57:07.016Z | worker-2/t2 | batch_claimed | count=3 | ids=193,194,195
+2026-12-08T18:57:07.032691000-05:00 | worker-3 | 2026-12-08T23:57:07.032Z | worker-3/t2 | row_saved | input_id=153 | result_id=174
+2026-12-08T18:57:07.038332000-05:00 | worker-3 | 2026-12-08T23:57:07.038Z | worker-3/t2 | batch_claimed | count=3 | ids=196,197,198
+2026-12-08T18:57:07.042929000-05:00 | worker-6 | 2026-12-08T23:57:07.042Z | worker-6/t2 | row_saved | input_id=168 | result_id=175
+2026-12-08T18:57:07.050666000-05:00 | worker-5 | 2026-12-08T23:57:07.049Z | worker-5/t1 | row_saved | input_id=187 | result_id=176
+2026-12-08T18:57:07.052943000-05:00 | worker-6 | 2026-12-08T23:57:07.052Z | worker-6/t2 | batch_claimed | count=2 | ids=199,200
+2026-12-08T18:57:07.162229000-05:00 | worker-3 | 2026-12-08T23:57:07.162Z | worker-3/t1 | row_saved | input_id=156 | result_id=177
+2026-12-08T18:57:07.162604000-05:00 | worker-3 | 2026-12-08T23:57:07.162Z | worker-3/t1 | batch_empty | consecutive=1
+2026-12-08T18:57:07.162874000-05:00 | worker-3 | 2026-12-08T23:57:07.162Z | worker-3/t1 | batch_empty | consecutive=2
+2026-12-08T18:57:07.162944000-05:00 | worker-3 | 2026-12-08T23:57:07.162Z | worker-3/t1 | worker_done | count=15 | first=31 | last=156
+2026-12-08T18:57:07.203436000-05:00 | worker-4 | 2026-12-08T23:57:07.203Z | worker-4/t1 | row_saved | input_id=182 | result_id=178
+2026-12-08T18:57:07.210368000-05:00 | worker-1 | 2026-12-08T23:57:07.210Z | worker-1/t1 | row_saved | input_id=176 | result_id=179
+2026-12-08T18:57:07.225808000-05:00 | worker-6 | 2026-12-08T23:57:07.225Z | worker-6/t1 | row_saved | input_id=174 | result_id=180
+2026-12-08T18:57:07.228251000-05:00 | worker-6 | 2026-12-08T23:57:07.227Z | worker-6/t1 | batch_empty | consecutive=1
+2026-12-08T18:57:07.228571000-05:00 | worker-6 | 2026-12-08T23:57:07.228Z | worker-6/t1 | batch_empty | consecutive=2
+2026-12-08T18:57:07.228668000-05:00 | worker-6 | 2026-12-08T23:57:07.228Z | worker-6/t1 | worker_done | count=18 | first=4 | last=174
+2026-12-08T18:57:07.324486000-05:00 | worker-5 | 2026-12-08T23:57:07.324Z | worker-5/t2 | row_saved | input_id=185 | result_id=181
+2026-12-08T18:57:07.354654000-05:00 | worker-2 | 2026-12-08T23:57:07.354Z | worker-2/t1 | row_saved | input_id=179 | result_id=182
+2026-12-08T18:57:07.367445000-05:00 | worker-1 | 2026-12-08T23:57:07.367Z | worker-1/t2 | row_saved | input_id=190 | result_id=183
+2026-12-08T18:57:07.407062000-05:00 | worker-2 | 2026-12-08T23:57:07.406Z | worker-2/t2 | row_saved | input_id=193 | result_id=184
+2026-12-08T18:57:07.429502000-05:00 | worker-4 | 2026-12-08T23:57:07.429Z | worker-4/t2 | row_saved | input_id=171 | result_id=185
+2026-12-08T18:57:07.430215000-05:00 | worker-4 | 2026-12-08T23:57:07.430Z | worker-4/t2 | batch_empty | consecutive=1
+2026-12-08T18:57:07.430607000-05:00 | worker-4 | 2026-12-08T23:57:07.430Z | worker-4/t2 | batch_empty | consecutive=2
+2026-12-08T18:57:07.430800000-05:00 | worker-4 | 2026-12-08T23:57:07.430Z | worker-4/t2 | worker_done | count=15 | first=22 | last=171
+2026-12-08T18:57:07.456347000-05:00 | worker-5 | 2026-12-08T23:57:07.456Z | worker-5/t1 | row_saved | input_id=188 | result_id=186
+2026-12-08T18:57:07.596669000-05:00 | worker-1 | 2026-12-08T23:57:07.596Z | worker-1/t1 | row_saved | input_id=177 | result_id=187
+2026-12-08T18:57:07.597148000-05:00 | worker-1 | 2026-12-08T23:57:07.596Z | worker-1/t1 | batch_empty | consecutive=1
+2026-12-08T18:57:07.597206000-05:00 | worker-1 | 2026-12-08T23:57:07.597Z | worker-1/t1 | batch_empty | consecutive=2
+2026-12-08T18:57:07.597411000-05:00 | worker-1 | 2026-12-08T23:57:07.597Z | worker-1/t1 | worker_done | count=15 | first=25 | last=177
+2026-12-08T18:57:07.604074000-05:00 | worker-6 | 2026-12-08T23:57:07.603Z | worker-6/t2 | row_saved | input_id=199 | result_id=188
+2026-12-08T18:57:07.611319000-05:00 | worker-5 | 2026-12-08T23:57:07.611Z | worker-5/t2 | row_saved | input_id=186 | result_id=189
+2026-12-08T18:57:07.611670000-05:00 | worker-5 | 2026-12-08T23:57:07.611Z | worker-5/t2 | batch_empty | consecutive=1
+2026-12-08T18:57:07.611958000-05:00 | worker-5 | 2026-12-08T23:57:07.611Z | worker-5/t2 | batch_empty | consecutive=2
+2026-12-08T18:57:07.612004000-05:00 | worker-5 | 2026-12-08T23:57:07.611Z | worker-5/t2 | worker_done | count=21 | first=10 | last=186
+2026-12-08T18:57:07.647257000-05:00 | worker-3 | 2026-12-08T23:57:07.647Z | worker-3/t2 | row_saved | input_id=196 | result_id=190
+2026-12-08T18:57:07.717658000-05:00 | worker-2 | 2026-12-08T23:57:07.717Z | worker-2/t1 | row_saved | input_id=180 | result_id=191
+2026-12-08T18:57:07.717983000-05:00 | worker-2 | 2026-12-08T23:57:07.717Z | worker-2/t1 | batch_empty | consecutive=1
+2026-12-08T18:57:07.718097000-05:00 | worker-2 | 2026-12-08T23:57:07.718Z | worker-2/t1 | batch_empty | consecutive=2
+2026-12-08T18:57:07.718161000-05:00 | worker-2 | 2026-12-08T23:57:07.718Z | worker-2/t1 | worker_done | count=15 | first=16 | last=180
+2026-12-08T18:57:07.729530000-05:00 | worker-4 | 2026-12-08T23:57:07.729Z | worker-4/t1 | row_saved | input_id=183 | result_id=192
+2026-12-08T18:57:07.730063000-05:00 | worker-4 | 2026-12-08T23:57:07.729Z | worker-4/t1 | batch_empty | consecutive=1
+2026-12-08T18:57:07.730629000-05:00 | worker-4 | 2026-12-08T23:57:07.730Z | worker-4/t1 | batch_empty | consecutive=2
+2026-12-08T18:57:07.730687000-05:00 | worker-4 | 2026-12-08T23:57:07.730Z | worker-4/t1 | worker_done | count=15 | first=19 | last=183
+2026-12-08T18:57:07.731115000-05:00 | worker-4 | 2026-12-08T23:57:07.731Z | worker-4/main | worker_done | count=30 | first=19 | last=183
+2026-12-08T18:57:07.759662000-05:00 | worker-2 | 2026-12-08T23:57:07.759Z | worker-2/t2 | row_saved | input_id=194 | result_id=193
+2026-12-08T18:57:07.767168000-05:00 | worker-1 | 2026-12-08T23:57:07.767Z | worker-1/t2 | row_saved | input_id=191 | result_id=194
+2026-12-08T18:57:07.839958000-05:00 | worker-5 | 2026-12-08T23:57:07.839Z | worker-5/t1 | row_saved | input_id=189 | result_id=195
+2026-12-08T18:57:07.840094000-05:00 | worker-5 | 2026-12-08T23:57:07.840Z | worker-5/t1 | batch_empty | consecutive=1
+2026-12-08T18:57:07.840238000-05:00 | worker-5 | 2026-12-08T23:57:07.840Z | worker-5/t1 | batch_empty | consecutive=2
+2026-12-08T18:57:07.840295000-05:00 | worker-5 | 2026-12-08T23:57:07.840Z | worker-5/t1 | worker_done | count=18 | first=7 | last=189
+2026-12-08T18:57:07.840849000-05:00 | worker-5 | 2026-12-08T23:57:07.840Z | worker-5/main | worker_done | count=39 | first=7 | last=189
+2026-12-08T18:57:08.039974000-05:00 | worker-3 | 2026-12-08T23:57:08.039Z | worker-3/t2 | row_saved | input_id=197 | result_id=196
+2026-12-08T18:57:08.048796000-05:00 | worker-6 | 2026-12-08T23:57:08.048Z | worker-6/t2 | row_saved | input_id=200 | result_id=197
+2026-12-08T18:57:08.049242000-05:00 | worker-6 | 2026-12-08T23:57:08.049Z | worker-6/t2 | batch_empty | consecutive=1
+2026-12-08T18:57:08.049436000-05:00 | worker-6 | 2026-12-08T23:57:08.049Z | worker-6/t2 | batch_empty | consecutive=2
+2026-12-08T18:57:08.049536000-05:00 | worker-6 | 2026-12-08T23:57:08.049Z | worker-6/t2 | worker_done | count=17 | first=1 | last=200
+2026-12-08T18:57:08.050246000-05:00 | worker-6 | 2026-12-08T23:57:08.049Z | worker-6/main | worker_done | count=35 | first=1 | last=200
+2026-12-08T18:57:08.235960000-05:00 | worker-2 | 2026-12-08T23:57:08.235Z | worker-2/t2 | row_saved | input_id=195 | result_id=198
+2026-12-08T18:57:08.236135000-05:00 | worker-2 | 2026-12-08T23:57:08.235Z | worker-2/t2 | batch_empty | consecutive=1
+2026-12-08T18:57:08.236164000-05:00 | worker-2 | 2026-12-08T23:57:08.236Z | worker-2/t2 | batch_empty | consecutive=2
+2026-12-08T18:57:08.236189000-05:00 | worker-2 | 2026-12-08T23:57:08.236Z | worker-2/t2 | worker_done | count=18 | first=13 | last=195
+2026-12-08T18:57:08.237121000-05:00 | worker-2 | 2026-12-08T23:57:08.236Z | worker-2/main | worker_done | count=33 | first=13 | last=195
+2026-12-08T18:57:08.291375000-05:00 | worker-1 | 2026-12-08T23:57:08.291Z | worker-1/t2 | row_saved | input_id=192 | result_id=199
+2026-12-08T18:57:08.291774000-05:00 | worker-1 | 2026-12-08T23:57:08.291Z | worker-1/t2 | batch_empty | consecutive=1
+2026-12-08T18:57:08.292086000-05:00 | worker-1 | 2026-12-08T23:57:08.292Z | worker-1/t2 | batch_empty | consecutive=2
+2026-12-08T18:57:08.292245000-05:00 | worker-1 | 2026-12-08T23:57:08.292Z | worker-1/t2 | worker_done | count=18 | first=28 | last=192
+2026-12-08T18:57:08.292464000-05:00 | worker-1 | 2026-12-08T23:57:08.292Z | worker-1/main | worker_done | count=33 | first=25 | last=192
+2026-12-08T18:57:08.375293000-05:00 | worker-3 | 2026-12-08T23:57:08.375Z | worker-3/t2 | row_saved | input_id=198 | result_id=200
+2026-12-08T18:57:08.375885000-05:00 | worker-3 | 2026-12-08T23:57:08.375Z | worker-3/t2 | batch_empty | consecutive=1
+2026-12-08T18:57:08.376567000-05:00 | worker-3 | 2026-12-08T23:57:08.376Z | worker-3/t2 | batch_empty | consecutive=2
+2026-12-08T18:57:08.376636000-05:00 | worker-3 | 2026-12-08T23:57:08.376Z | worker-3/t2 | worker_done | count=15 | first=34 | last=198
+2026-12-08T18:57:08.376690000-05:00 | worker-3 | 2026-12-08T23:57:08.376Z | worker-3/main | worker_done | count=30 | first=31 | last=198

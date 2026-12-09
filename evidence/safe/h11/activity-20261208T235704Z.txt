@@ -1,0 +1,14 @@
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0m2026-12-08 23:57:04.504706|180|worker-1/t1|idle|Client|ClientRead|COMMIT
+2026-12-08 23:57:04.504706|181|worker-1/t2|idle|Client|ClientRead|COMMIT
+2026-12-08 23:57:04.504706|176|worker-2/t1|idle|Client|ClientRead|COMMIT
+2026-12-08 23:57:04.504706|177|worker-2/t2|idle|Client|ClientRead|COMMIT
+2026-12-08 23:57:04.504706|183|worker-3/t1|idle|Client|ClientRead|COMMIT
+2026-12-08 23:57:04.504706|182|worker-3/t2|idle|Client|ClientRead|COMMIT
+2026-12-08 23:57:04.504706|178|worker-4/t1|idle|Client|ClientRead|COMMIT
+2026-12-08 23:57:04.504706|179|worker-4/t2|idle|Client|ClientRead|COMMIT
+2026-12-08 23:57:04.504706|175|worker-5/t1|idle|Client|ClientRead|COMMIT
+2026-12-08 23:57:04.504706|174|worker-5/t2|idle|Client|ClientRead|COMMIT
+2026-12-08 23:57:04.504706|172|worker-6/t1|idle|Client|ClientRead|COMMIT
+2026-12-08 23:57:04.504706|173|worker-6/t2|idle|Client|ClientRead|COMMIT
