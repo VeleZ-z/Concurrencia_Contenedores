@@ -159,3 +159,13 @@ La revalidación H11, con el Compose corregido, terminó 200/200 PASS, sin dupli
 - **Umbral de `verify.sh`.** El enunciado pide al menos cinco contenedores con resultados; ajustamos la comprobación a `>= 5`. Las corridas registradas muestran seis, pero el umbral no exige exactamente seis.
 
 Con más tiempo, probaríamos la preparación en un segundo equipo para convertir la máquina limpia en una condición verificable. También evaluaríamos un mecanismo explícito de recuperación o reasignación de filas `in_process`, y repetiríamos la demo ingenua con varios retardos para mostrar que el fallo depende de la ventana de carrera. Nada de eso está implementado en esta entrega.
+
+## Datos pendientes de reemplazar
+
+- Estudiante 1: nombre completo pendiente.
+- Estudiante 2: nombre completo pendiente.
+- Estudiante 3: nombre completo pendiente.
+- Estudiante 4: nombre completo pendiente.
+- Docente: [DOCENTE].
+- Grupo: [GRUPO].
+- Fecha de entrega: [FECHA_DE_ENTREGA].

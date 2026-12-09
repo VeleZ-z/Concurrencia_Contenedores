@@ -9,13 +9,14 @@ Laboratorio de Sistemas Operativos para procesar registros de forma concurrente 
 - Git.
 - No hace falta instalar `psql` en el host: se usa el cliente incluido en la imagen de PostgreSQL.
 
-## Preparación
-
-Activa el socket de usuario:
+## Clonación
 
 ```bash
-systemctl --user enable --now podman.socket
+git clone https://github.com/VeleZ-z/Concurrencia_Contenedores.git
+cd Concurrencia_Contenedores
 ```
+
+## Preparación
 
 Copia el archivo de variables y cambia la contraseña local:
 
@@ -25,17 +26,24 @@ cp .env.example .env
 
 `.env` no se versiona. No compartas su contenido.
 
-## Ejecución segura
-
-Desde la raíz del repositorio:
+Activa el socket de usuario:
 
 ```bash
-podman compose -p concurrencia up -d --build
+systemctl --user enable --now podman.socket
+```
+
+## Ejecución segura
+
+Desde la raíz del repositorio, construye la imagen mediante `init` y levanta los servicios sin reconstruirla en los workers:
+
+```bash
+podman compose -p concurrencia build init
+podman compose -p concurrencia up -d --no-build
 ./scripts/verify.sh
 podman compose -p concurrencia ps -a
 ```
 
-Compose levanta PostgreSQL, espera su healthcheck, ejecuta el inicializador y después arranca seis workers. La verificación espera a que terminen, ejecuta `sql/99_verify.sql` y compara la base con `resultados.log`.
+Compose levanta PostgreSQL, espera su healthcheck, ejecuta el inicializador y después arranca seis workers. Los workers usan la imagen local con `pull_policy: never`. La verificación espera a que terminen, ejecuta `sql/99_verify.sql` y compara la base con `resultados.log`.
 
 Para revisar los servicios definidos sin mostrar variables sensibles:
 
