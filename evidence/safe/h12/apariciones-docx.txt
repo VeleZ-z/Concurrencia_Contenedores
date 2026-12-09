@@ -1,0 +1,2 @@
+docs/enunciado/Copia_de_4__Laboratorio_concurrencia.docx: sin apariciones en texto XML
+docs/informe/informe.docx: sin apariciones en texto XML

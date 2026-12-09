@@ -1,0 +1,13 @@
+Binary file docs/enunciado/Copia_de_4__Laboratorio_concurrencia.docx matches
+evidence/safe/h06-smoke-flock.txt:11:/tmp/opencode/h6-smoke/worker-a.log:2026-12-08T00:14:18.264Z | worker-a/t2 | worker_done | count=153 | first=4 | last=591
+evidence/safe/h06-smoke-flock.txt:12:/tmp/opencode/h6-smoke/worker-a.log:2026-12-08T00:14:18.310Z | worker-a/t1 | worker_done | count=150 | first=10 | last=600
+evidence/safe/h06-smoke-flock.txt:13:/tmp/opencode/h6-smoke/worker-a.log:2026-12-08T00:14:18.310Z | worker-a/main | worker_done | count=303 | first=4 | last=600
+evidence/safe/h06-smoke-flock.txt:14:/tmp/opencode/h6-smoke/worker-b.log:2026-12-08T00:14:18.287Z | worker-b/t1 | worker_done | count=147 | first=1 | last=594
+evidence/safe/h06-smoke-flock.txt:15:/tmp/opencode/h6-smoke/worker-b.log:2026-12-08T00:14:18.299Z | worker-b/t2 | worker_done | count=150 | first=7 | last=597
+evidence/safe/h06-smoke-flock.txt:16:/tmp/opencode/h6-smoke/worker-b.log:2026-12-08T00:14:18.300Z | worker-b/main | worker_done | count=297 | first=1 | last=597
+Binary file evidence/screenshots/02_logs_intercalados.png matches
+Binary file evidence/screenshots/05_verificacion_final.png matches
+Binary file evidence/screenshots/06_distribucion_workers.png matches
+Binary file evidence/screenshots/08_naive_duplicados.png matches
+Binary file evidence/screenshots/10_worker_kill_in_process.png matches
+Binary file evidence/screenshots/10_worker_kill_in_process_intento_1.png matches

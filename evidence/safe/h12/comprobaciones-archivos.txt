@@ -1,0 +1,13 @@
+sin archivos prohibidos versionados
+docs/PLAN.md no existe
+ M README.md
+ M docs/cumplimiento.md
+ M docs/informe/informe.docx
+ M docs/informe/informe.md
+ M docs/sustentacion.md
+?? evidence/safe/h12/
+!! .env
+!! .opencode/
+!! AGENTS.md
+!! app/src/__pycache__/
+!! prompts/

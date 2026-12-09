@@ -1,0 +1,12 @@
+evidence/screenshots/02_logs_intercalados.png
+>s?iA
+evidence/screenshots/05_verificacion_final.png
+mCpV
+evidence/screenshots/06_distribucion_workers.png
+sin texto legible coincidente
+evidence/screenshots/08_naive_duplicados.png
+iA-IS
+evidence/screenshots/10_worker_kill_in_process.png
+sin texto legible coincidente
+evidence/screenshots/10_worker_kill_in_process_intento_1.png
+sin texto legible coincidente
