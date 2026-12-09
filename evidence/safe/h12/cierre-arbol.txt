@@ -1,0 +1,2 @@
+commit=5aa1fd0
+nota=la prueba de arbol limpio y las comprobaciones finales se consolidan en verificacion-final.txt.

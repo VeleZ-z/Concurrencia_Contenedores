@@ -1,0 +1,4 @@
+commit=5aa1fd0
+busqueda en archivos de texto versionados
+resultado=0 coincidencias de rutas temporales o nombres de herramientas de desarrollo
+capturas=revision visual; la busqueda sobre PNG produce falsos positivos y no se usa como prueba

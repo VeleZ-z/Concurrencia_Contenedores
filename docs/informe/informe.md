@@ -153,9 +153,19 @@ La revalidación H11, con el Compose corregido, terminó 200/200 PASS, sin dupli
 
 - **Socket de Podman y `DOCKER_HOST`.** Al inicio, los comandos de Compose no encontraban el socket rootless. Fijamos `DOCKER_HOST` al socket de usuario; `verify.sh` ya lo exporta por defecto como `unix:///run/user/1000/podman/podman.sock`.
 - **Primer `down` rootless.** En algunos intentos, el primer `down` falló al retirar la red con `rootless netns: kill network process: permission denied`. Repetir el mismo comando terminó de retirar contenedores y red sin tocar los volúmenes. La evidencia `down-final.txt` muestra el primer intento con código 1 y el segundo con código 0.
-- **Ventana corta para capturar `in_process`.** La prueba E necesitó tres intentos. En los dos primeros la corrida ya había avanzado o el contenedor ya estaba detenido; conservamos esas capturas inválidas como parte del registro. La pausa de los workers permitió congelar el avance para la captura válida, sin modificar datos.
+- **Ventana corta para capturar `in_process`.** La prueba E necesitó tres intentos. En los dos primeros la corrida ya había avanzado o el contenedor ya estaba detenido; descartamos esas capturas y no forman parte de la entrega. La pausa de los workers permitió congelar el avance para la captura válida, sin modificar datos.
 - **Filas huérfanas tras el kill.** Cuando muere un worker después de Tx1, sus filas quedan `in_process` y no hay un mecanismo de recuperación. La verificación falla y las filas siguen visibles; no las corregimos a mano.
 - **Permisos del volumen `/shared`.** El worker corre como `1000:1000`, pero el volumen puede montarse con otro propietario. Por eso `init` arranca como root solo para `chown 1000:1000 /shared` y luego baja privilegios antes de importar el inicializador. Sin ese paso, la escritura del archivo podía fallar por permisos.
 - **Umbral de `verify.sh`.** El enunciado pide al menos cinco contenedores con resultados; ajustamos la comprobación a `>= 5`. Las corridas registradas muestran seis, pero el umbral no exige exactamente seis.
 
 Con más tiempo, probaríamos la preparación en un segundo equipo para convertir la máquina limpia en una condición verificable. También evaluaríamos un mecanismo explícito de recuperación o reasignación de filas `in_process`, y repetiríamos la demo ingenua con varios retardos para mostrar que el fallo depende de la ventana de carrera. Nada de eso está implementado en esta entrega.
+
+## Datos pendientes de reemplazar
+
+- Estudiante 1: nombre completo pendiente.
+- Estudiante 2: nombre completo pendiente.
+- Estudiante 3: nombre completo pendiente.
+- Estudiante 4: nombre completo pendiente.
+- Docente: [DOCENTE].
+- Grupo: [GRUPO].
+- Fecha de entrega: [FECHA_DE_ENTREGA].

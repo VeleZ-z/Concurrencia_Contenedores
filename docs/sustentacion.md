@@ -135,7 +135,8 @@ podman compose -p concurrencia config --services
 Levantamos todo:
 
 ```bash
-podman compose -p concurrencia up -d --build
+podman compose -p concurrencia build init
+podman compose -p concurrencia up -d --no-build
 ```
 
 Decimos que Compose espera el healthcheck de la base, ejecuta `init` y solo entonces arranca los seis workers. Los workers usan la imagen local con `pull_policy: never`.

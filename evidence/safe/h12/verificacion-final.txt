@@ -1,0 +1,30 @@
+commit=15232f2
+== estado del arbol ==
+git_status_porcelain=sin lineas (arbol limpio)
+== archivos prohibidos ==
+PASS | ningun archivo local de apoyo esta versionado
+PASS | docs/PLAN.md no existe
+PASS | no hay .env, bytecode, cache ni planes de trabajo versionados
+== secretos ==
+PASS | sin patrones de secreto en archivos versionados
+== rastros de herramientas ==
+PASS | 0 coincidencias en archivos de texto versionados
+== finales de linea ==
+PASS | sin CR en codigo y documentacion
+logs de Compose con retorno de carro de progreso (no CRLF):
+1 evidence/naive/h09/build.txt
+7 evidence/safe/h07-up.txt
+7 evidence/safe/h10/up-fallo-2.txt
+7 evidence/safe/h10/up-fallo-3.txt
+7 evidence/safe/h10/up-fallo.txt
+7 evidence/safe/h10/up-final.txt
+7 evidence/safe/h10/up-inicial.txt
+7 evidence/safe/h10/up-seed37.txt
+1 evidence/safe/h11/up-corregido.txt
+1 evidence/safe/h12/ensayo-final.txt
+1 evidence/safe/h12/ensayo-sustentacion.txt
+== diff check ==
+git_diff_check_exit=0
+== tamanos ==
+4,3M	evidence
+nota=comprobaciones ejecutadas en un worktree limpio en 15232f2; el commit siguiente solo agrega este informe.

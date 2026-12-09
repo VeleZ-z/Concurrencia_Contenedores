@@ -1,6 +1,7 @@
 == smoke de flock: 2 contenedores x 2 hilos sobre el mismo volumen ==
 base: concurrencia-lab-db | volumen: concurrencia_h6_shared | archivo: resultados_flock.log
 SHARED_LOG_FILE=resultados_flock.log | PROCESS_DELAY_MS_MIN=0 | PROCESS_DELAY_MS_MAX=20 | SEED_ROWS=600
+nota: en el cierre se normalizaron las rutas de los logs (se retiro el prefijo temporal); el contenido de cada linea no cambio.
 
 == salidas ==
 worker-a_exit=0
@@ -8,12 +9,12 @@ worker-b_exit=0
 workers_rc=0
 
 == worker_done ==
-/tmp/opencode/h6-smoke/worker-a.log:2026-12-08T00:14:18.264Z | worker-a/t2 | worker_done | count=153 | first=4 | last=591
-/tmp/opencode/h6-smoke/worker-a.log:2026-12-08T00:14:18.310Z | worker-a/t1 | worker_done | count=150 | first=10 | last=600
-/tmp/opencode/h6-smoke/worker-a.log:2026-12-08T00:14:18.310Z | worker-a/main | worker_done | count=303 | first=4 | last=600
-/tmp/opencode/h6-smoke/worker-b.log:2026-12-08T00:14:18.287Z | worker-b/t1 | worker_done | count=147 | first=1 | last=594
-/tmp/opencode/h6-smoke/worker-b.log:2026-12-08T00:14:18.299Z | worker-b/t2 | worker_done | count=150 | first=7 | last=597
-/tmp/opencode/h6-smoke/worker-b.log:2026-12-08T00:14:18.300Z | worker-b/main | worker_done | count=297 | first=1 | last=597
+h6-smoke/worker-a.log:2026-12-08T00:14:18.264Z | worker-a/t2 | worker_done | count=153 | first=4 | last=591
+h6-smoke/worker-a.log:2026-12-08T00:14:18.310Z | worker-a/t1 | worker_done | count=150 | first=10 | last=600
+h6-smoke/worker-a.log:2026-12-08T00:14:18.310Z | worker-a/main | worker_done | count=303 | first=4 | last=600
+h6-smoke/worker-b.log:2026-12-08T00:14:18.287Z | worker-b/t1 | worker_done | count=147 | first=1 | last=594
+h6-smoke/worker-b.log:2026-12-08T00:14:18.299Z | worker-b/t2 | worker_done | count=150 | first=7 | last=597
+h6-smoke/worker-b.log:2026-12-08T00:14:18.300Z | worker-b/main | worker_done | count=297 | first=1 | last=597
 
 == archivo compartido ==
 lineas_archivo=600

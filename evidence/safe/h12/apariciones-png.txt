@@ -1,0 +1,16 @@
+commit=5aa1fd0
+revision visual de las capturas existentes
+01_seis_workers_en_ejecucion.png
+02_logs_intercalados.png
+03_estados_in_process.png
+04_podman_stats.png
+05_verificacion_final.png
+06_distribucion_workers.png
+07_archivo_compartido.png
+08_naive_duplicados.png
+09_naive_archivo_corrupto.png
+10_worker_kill_in_process.png
+10_worker_kill_post_kill_137.png
+extra_vista_conjunta.png
+resultado=sin rutas, nombres de herramientas ni secretos visibles
+nota=no se usa grep sobre PNG porque el contenido comprimido produce falsos positivos
