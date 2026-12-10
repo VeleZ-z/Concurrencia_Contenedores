@@ -26,11 +26,7 @@ Thumbs.db
 core
 core.*
 evidence/
-cumplimiento.md
-sustentacion.md
-equipo.md
-decisiones.md
 docs/cumplimiento.md
-docs/decisiones.md
-docs/equipo.md
 docs/sustentacion.md
+docs/equipo.md
+docs/decisiones.md
