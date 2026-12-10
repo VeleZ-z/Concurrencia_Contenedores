@@ -14,11 +14,10 @@ def abrir(directorio: str, nombre: str) -> int:
 
 
 def escribir(fd: int, linea: str) -> None:
-    """Sección crítica mínima: lock de hilo, flock, un write completo y fsync."""
+    """Escritura atómica: lock de hilo, flock, un write y fsync."""
     datos = linea.encode("utf-8")
-    # threading.Lock hace falta además de flock: flock pertenece a la open file
-    # description y los hilos comparten el mismo descriptor, así que flock no
-    # los serializa entre sí.
+    # threading.Lock hace falta además de flock: flock es por descriptor y
+    # los hilos comparten el mismo, así que no los serializa.
     with _lock:
         fcntl.flock(fd, fcntl.LOCK_EX)
         try:
@@ -27,8 +26,7 @@ def escribir(fd: int, linea: str) -> None:
                 raise OSError(
                     f"escritura incompleta: {escritos} de {len(datos)} bytes"
                 )
-            # os.write no usa buffer de usuario, así que no hace falta flush();
-            # fsync baja los datos al disco antes de liberar el lock.
+            # os.write no usa buffer; fsync baja los datos antes de soltar el lock.
             os.fsync(fd)
         finally:
             fcntl.flock(fd, fcntl.LOCK_UN)

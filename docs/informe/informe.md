@@ -2,10 +2,10 @@
 
 | Campo | Valor |
 |---|---|
-| Integrantes | Estudiante 1, Estudiante 2, Estudiante 3, Estudiante 4 |
-| Docente | [DOCENTE] |
-| Grupo | [GRUPO] |
-| Fecha de entrega | [FECHA_DE_ENTREGA] |
+| Integrantes | Juan Camilo Velez, Aldo Camera, Juan Manuel Velásquez, Julian Vanegas |
+| Docente | Juan Felipe Gallo |
+| Grupo | Sistemas Operativos y Lab |
+| Fecha de entrega | 14/12/2026 |
 
 Este informe describe el sistema que construimos para procesar registros por lotes con PostgreSQL, un inicializador y seis workers; la corrida de 600 entradas fue la comparación y la corrida final tuvo 200. La corrida segura evita duplicados y líneas corruptas; la variante sin mecanismos de exclusión, que conservamos solo como demostración, permite observar los fallos que queremos evitar. Todas las cifras de este documento provienen de las evidencias citadas.
 
@@ -151,8 +151,8 @@ La revalidación final, con el Compose corregido, terminó 200/200 PASS, sin dup
 
 ## 7. Dificultades encontradas
 
-- **Socket de Podman y `DOCKER_HOST`.** Al inicio, los comandos de Compose no encontraban el socket rootless. Fijamos `DOCKER_HOST` al socket de usuario; `verify.sh` ya lo exporta por defecto como `unix:///run/user/1000/podman/podman.sock`.
-- **Primer `down` rootless.** En algunos intentos, el primer `down` falló al retirar la red con `rootless netns: kill network process: permission denied`. Repetir el mismo comando terminó de retirar contenedores y red sin tocar los volúmenes. La evidencia `down-final.txt` muestra el primer intento con código 1 y el segundo con código 0.
+- **Socket de Podman y `DOCKER_HOST`.** Al inicio, los comandos de Compose no encontraban el socket rootless. Fijamos `DOCKER_HOST` al socket de usuario; `verify.sh` usa por defecto el socket del usuario actual (`/run/user/<UID>/podman/podman.sock`).
+- **Primer `down` rootless.** En algunos intentos, el primer `down` falló al retirar la red con `rootless netns: kill network process: permission denied`. Repetir el mismo comando terminó de retirar contenedores y red sin tocar los volúmenes.
 - **Ventana corta para capturar `in_process`.** El kill de `worker-3` necesitó tres intentos. En los dos primeros la corrida ya había avanzado o el contenedor ya estaba detenido; descartamos esas capturas y no forman parte de la entrega. La pausa de los workers permitió congelar el avance para la captura válida, sin modificar datos.
 - **Filas huérfanas tras el kill.** Cuando muere un worker después de Tx1, sus filas quedan `in_process` y no hay un mecanismo de recuperación. La verificación falla y las filas siguen visibles; no las corregimos a mano.
 - **Permisos del volumen `/shared`.** El worker corre como `1000:1000`, pero el volumen puede montarse con otro propietario. Por eso `init` arranca como root solo para `chown 1000:1000 /shared` y luego baja privilegios antes de importar el inicializador. Sin ese paso, la escritura del archivo podía fallar por permisos.
@@ -160,12 +160,12 @@ La revalidación final, con el Compose corregido, terminó 200/200 PASS, sin dup
 
 Con más tiempo, probaríamos la preparación en un segundo equipo para convertir la máquina limpia en una condición verificable. También evaluaríamos un mecanismo explícito de recuperación o reasignación de filas `in_process`, y repetiríamos la variante sin mecanismos de exclusión con varios retardos para mostrar que el fallo depende de la ventana de carrera. Nada de eso está implementado en esta entrega.
 
-## Datos pendientes de reemplazar
+## Datos del equipo
 
-- Estudiante 1: nombre completo pendiente.
-- Estudiante 2: nombre completo pendiente.
-- Estudiante 3: nombre completo pendiente.
-- Estudiante 4: nombre completo pendiente.
-- Docente: [DOCENTE].
-- Grupo: [GRUPO].
-- Fecha de entrega: [FECHA_DE_ENTREGA].
+- Integrante 1: Juan Camilo Velez.
+- Integrante 2: Aldo Camera.
+- Integrante 3: Juan Manuel Velásquez.
+- Integrante 4: Julian Vanegas.
+- Docente: Juan Felipe Gallo.
+- Grupo: Sistemas Operativos y Lab.
+- Fecha de entrega: 14/12/2026.

@@ -1,9 +1,0 @@
-NAMES                    STATUS                    IMAGE
-concurrencia-db-1        Up 4 minutes (healthy)    docker.io/library/postgres:16-alpine
-concurrencia-init-1      Exited (0) 4 minutes ago  localhost/concurrencia-app:0.1.0
-concurrencia-worker-5-1  Up 4 minutes              localhost/concurrencia-app:0.1.0
-concurrencia-worker-4-1  Up 4 minutes              localhost/concurrencia-app:0.1.0
-concurrencia-worker-2-1  Exited (0) 9 seconds ago  localhost/concurrencia-app:0.1.0
-concurrencia-worker-1-1  Up 4 minutes              localhost/concurrencia-app:0.1.0
-concurrencia-worker-3-1  Exited (0) 1 second ago   localhost/concurrencia-app:0.1.0
-concurrencia-worker-6-1  Up 4 minutes              localhost/concurrencia-app:0.1.0

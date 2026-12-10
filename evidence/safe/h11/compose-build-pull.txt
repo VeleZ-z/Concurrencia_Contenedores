@@ -1,8 +1,0 @@
-db: build=no pull_policy=(sin definir) image=docker.io/library/postgres:16-alpine
-init: build=si pull_policy=never image=localhost/concurrencia-app:0.1.0
-worker-1: build=no pull_policy=never image=localhost/concurrencia-app:0.1.0
-worker-2: build=no pull_policy=never image=localhost/concurrencia-app:0.1.0
-worker-3: build=no pull_policy=never image=localhost/concurrencia-app:0.1.0
-worker-4: build=no pull_policy=never image=localhost/concurrencia-app:0.1.0
-worker-5: build=no pull_policy=never image=localhost/concurrencia-app:0.1.0
-worker-6: build=no pull_policy=never image=localhost/concurrencia-app:0.1.0

@@ -1,5 +1,0 @@
-[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
-
-[0m2026-12-08 05:47:32.985019|in_process|30
-2026-12-08 05:47:32.985019|pending|138
-2026-12-08 05:47:32.985019|processed|432

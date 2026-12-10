@@ -1,1 +1,0 @@
-200 /home/v3le7/Documents/U/SistemasOperativos/Concurrencia_Contenedores/evidence/safe/h11/resultados.log

@@ -1,183 +1,92 @@
 # Concurrencia con contenedores
 
-Laboratorio de Sistemas Operativos para procesar registros de forma concurrente con PostgreSQL, Podman y seis workers. El resultado permite comprobar cómo se evitan duplicados, condiciones de carrera y escrituras corruptas.
+Laboratorio de Sistemas Operativos. Seis contenedores (cada uno con dos hilos) sacan registros de una tabla de PostgreSQL, calculan un SHA-256 de cada uno, guardan el resultado y lo anotan en un archivo compartido. La gracia es que lo hacen todos a la vez sin pisarse: ni filas procesadas dos veces ni líneas del archivo a medio escribir.
 
-## Requisitos
+El repo tiene también una versión "ingenua", sin locks, para ver qué se rompe cuando se hace mal. En una corrida con 600 registros produjo 540 `input_id` repetidos y 306 líneas corruptas de 1803. La versión segura, con los mismos 600, terminó sin ninguno de los dos problemas.
 
-- Linux con servicios de usuario de `systemd`.
-- Podman rootless y `podman compose`.
-- Git.
-- No hace falta instalar `psql` en el host: se usa el cliente incluido en la imagen de PostgreSQL.
+## Cómo funciona
 
-## Clonación
+```
+db (PostgreSQL 16) ──► init (crea tablas, siembra datos) ──► worker-1 … worker-6
+                                                                  │
+                                              cada worker: 2 hilos, 1 conexión por hilo
+                                                                  │
+                                        resultados ──► tabla result + /shared/resultados.log
+```
+
+Cada hilo repite este ciclo hasta que no queda nada pendiente:
+
+1. **Reclama un lote.** `SELECT ... FOR UPDATE SKIP LOCKED` de hasta 3 filas `pending`, las marca `in_process` y confirma. Si otro hilo ya las tiene bloqueadas, las salta.
+2. **Procesa** fuera de cualquier transacción (hash y una pausa simulada), para no tener locks abiertos mientras "trabaja".
+3. **Guarda** el resultado y pasa la fila a `processed` en un mismo commit.
+4. **Escribe una línea** en el archivo compartido con `threading.Lock` + `flock` + un solo `os.write` + `fsync`. Hace falta el lock de hilos porque `flock` no distingue entre hilos del mismo proceso (comparten el descriptor).
+
+El detalle y el porqué de cada decisión está en [docs/arquitectura.md](docs/arquitectura.md) y [docs/decisiones.md](docs/decisiones.md).
+
+## Para correrlo
+
+Necesitas Linux, Podman con `podman compose` y Git. No hace falta tener `psql` instalado: se usa el que viene en la imagen de Postgres.
 
 ```bash
 git clone https://github.com/VeleZ-z/Concurrencia_Contenedores.git
 cd Concurrencia_Contenedores
-```
-
-## Preparación
-
-Copia el archivo de variables y cambia la contraseña local:
-
-```bash
-cp .env.example .env
-```
-
-`.env` no se versiona. No compartas su contenido.
-
-Activa el socket de usuario:
-
-```bash
+cp .env.example .env            # cambia POSTGRES_PASSWORD
 systemctl --user enable --now podman.socket
-```
 
-## Ejecución segura
-
-Desde la raíz del repositorio, construye la imagen mediante `init` y levanta los servicios sin reconstruirla en los workers:
-
-```bash
 podman compose -p concurrencia build init
 podman compose -p concurrencia up -d --no-build
 ./scripts/verify.sh
-podman compose -p concurrencia ps -a
 ```
 
-Compose levanta PostgreSQL, espera su healthcheck, ejecuta el inicializador y después arranca seis workers. Los workers usan la imagen local con `pull_policy: never`. La verificación espera a que terminen, ejecuta `sql/99_verify.sql` y compara la base con `resultados.log`.
+`verify.sh` espera a que terminen los seis workers y revisa que `input` y `result` cuadren, que no haya repetidos ni filas sin terminar, que el archivo compartido tenga una línea válida por resultado y que la base no esté publicada al host. Termina con `RESULTADO GENERAL: PASS` o diciendo qué falló. Con las 200 filas por defecto toda la corrida dura menos de un minuto.
 
-Para revisar los servicios definidos sin mostrar variables sensibles:
-
-```bash
-podman compose -p concurrencia config --services
-```
-
-## Parada y limpieza
-
-Detener y retirar los contenedores y la red, conservando los volúmenes:
+Para apagar:
 
 ```bash
+podman compose -p concurrencia down          # conserva los datos
 podman compose -p concurrencia down
+podman volume rm concurrencia_pgdata concurrencia_shared_data   # borra todo
 ```
 
-El reset es destructivo. Solo se ejecuta después de confirmar explícitamente que se pueden borrar los datos:
+Si el primer `down` falla con `rootless netns: kill network process: permission denied`, se repite y termina bien (nos pasó en Podman rootless).
 
-```bash
-podman compose -p concurrencia down
-podman volume rm concurrencia_pgdata concurrencia_shared_data
-```
+Los parámetros (hilos, tamaño de lote, retardos, número de filas) están en `.env.example`.
 
-En algunos equipos el primer `down` falla al retirar la red rootless (`rootless netns: kill network process: permission denied`). Se repite el mismo comando: termina de retirar contenedores y red sin tocar los volúmenes.
+## Demos de fallo
 
-## Demo ingenua: solo demostración, no es la corrida de entrega
+Dos pruebas aparte, que **borran los datos** y no son la corrida de entrega:
 
-La demo elimina locks a propósito para observar duplicados y escrituras intercaladas. Es destructiva, requiere confirmación antes de borrar los volúmenes y nunca representa la solución. La ejecución segura usa únicamente `docker-compose.yml`; el override ingenuo no es la configuración predeterminada.
+- **Modo ingenuo**: mismos workers sin locks, para ver duplicados y líneas intercaladas.
+- **Matar un worker**: deja filas en `in_process` que nadie recoge, y `verify.sh` falla a propósito.
 
-Prepara las carpetas y, solo con confirmación explícita, reinicia los datos:
+Los comandos están en [docs/demos.md](docs/demos.md).
 
-```bash
-mkdir -p evidence/naive/h09 evidence/screenshots
-podman compose -p concurrencia down
-podman volume rm concurrencia_pgdata concurrencia_shared_data
-```
+## Qué encontramos
 
-Construye la imagen mediante `init` y levanta la demo sin reconstruir en el segundo comando:
+| | Seguro (600 filas) | Ingenuo (600 filas) |
+|---|---:|---:|
+| Filas en `result` | 600 | 1803 |
+| `input_id` repetidos | 0 | 540 |
+| Líneas válidas en el archivo | 600 | 1497 |
+| Líneas mal formadas | 0 | 306 |
 
-```bash
-podman compose -p concurrencia \
-  -f docker-compose.yml -f docker-compose.naive.yml build init
-podman compose -p concurrencia \
-  -f docker-compose.yml -f docker-compose.naive.yml up -d --no-build
-```
+Más cifras (reparto por worker, prueba con 37 filas, kill del worker) en el [informe](docs/informe/informe.docx), y las salidas originales en `evidence/`.
 
-Espera a los seis workers y guarda los estados y logs:
+## Limitaciones
 
-```bash
-for n in 1 2 3 4 5 6; do
-  podman wait "concurrencia-worker-${n}-1"
-done
-podman compose -p concurrencia ps -a \
-  > evidence/naive/h09/compose-ps.txt 2>&1
-for servicio in db init worker-1 worker-2 worker-3 worker-4 worker-5 worker-6; do
-  podman logs -t "concurrencia-${servicio}-1" \
-    > "evidence/naive/h09/logs-${servicio}.txt" 2>&1
-done
-```
-
-Para consultar la base sin instalar `psql` en el host:
-
-```bash
-set -a
-source .env
-set +a
-podman compose -p concurrencia exec -T db \
-  psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c \
-  "SELECT status, COUNT(*) FROM input GROUP BY status ORDER BY status;" \
-  > evidence/naive/h09/estados-input.txt
-podman compose -p concurrencia exec -T db \
-  psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c \
-  "SELECT input_id, COUNT(*) AS veces, array_agg(worker_identifier ORDER BY id) AS workers FROM result GROUP BY input_id HAVING COUNT(*) > 1 ORDER BY veces DESC, input_id LIMIT 40;" \
-  > evidence/naive/h09/input-id-repetidos.txt
-```
-
-Copia el archivo ingenuo con el volumen en solo lectura:
-
-```bash
-podman run --rm -v concurrencia_shared_data:/shared:ro \
-  --entrypoint cat docker.io/library/alpine:3.20 /shared/resultados.log \
-  > evidence/naive/h09/resultados.log
-wc -l evidence/naive/h09/resultados.log \
-  > evidence/naive/h09/resultados-wc.txt
-```
-
-Las consultas de resumen, la validación de líneas y la comparativa se documentan en `evidence/README.md`. Después de las capturas y el análisis, restaura los valores de `.env` indicados allí y baja los contenedores sin borrar los volúmenes:
-
-```bash
-podman compose -p concurrencia down
-```
-
-## Prueba de fallo controlada: solo evidencia
-
-Para documentar qué ocurre cuando un worker muere a mitad de trabajo se puede matar uno mientras hay filas `in_process`. Con retardos largos, la pausa de los seis workers permite tomar la captura antes del kill sin que la corrida termine:
-
-```bash
-podman pause concurrencia-worker-1-1 concurrencia-worker-2-1 \
-  concurrencia-worker-3-1 concurrencia-worker-4-1 \
-  concurrencia-worker-5-1 concurrencia-worker-6-1
-podman unpause concurrencia-worker-1-1 concurrencia-worker-2-1 \
-  concurrencia-worker-3-1 concurrencia-worker-4-1 \
-  concurrencia-worker-5-1 concurrencia-worker-6-1
-podman kill concurrencia-worker-3-1
-```
-
-La pausa no modifica datos: solo congela el avance para que la captura sea válida. Después del kill, las filas que ese worker tenía `in_process` quedan huérfanas, `sql/99_verify.sql` falla y no se reasignan ni se corrigen a mano. Es una prueba de fallo, no la corrida de entrega; la corrida final vuelve a empezar con volúmenes limpios.
-
-## Evidencias
-
-La recolección ampliada de logs, métricas y capturas corresponde a H8:
-
-```bash
-mkdir -p evidence/safe/h08
-./scripts/collect_evidence.sh evidence/safe/h08
-```
-
-`verify.sh` copia el archivo compartido a `${TMPDIR:-/tmp}/concurrencia-resultados.log` por defecto, para no sobrescribir corridas anteriores. Cuando la copia forme parte de una evidencia, se indica un destino explícito:
-
-```bash
-RESULTADOS_COPY=evidence/safe/h10/resultados-final.log ./scripts/verify.sh
-```
-
-Las carpetas de evidencias vacías se crean con `mkdir -p` cuando un comando vaya a escribir en ellas.
+- Si un worker muere después de reclamar un lote, esas filas se quedan en `in_process` y no hay recuperación automática. Lo dejamos así a propósito para poder mostrarlo.
+- No pudimos probarlo en una máquina limpia distinta a la nuestra.
 
 ## Estructura
 
-| Ruta | Contenido |
+| Ruta | Qué hay |
 |---|---|
-| `app/` | Imagen y código de inicialización y workers. |
-| `sql/` | Esquema, datos iniciales y consultas de verificación. |
-| `scripts/` | Verificación y recolección de evidencias. |
-| `evidence/` | Salidas de corridas seguras e ingenuas y capturas. |
-| `docs/` | Enunciado, arquitectura, decisiones, informe y sustentación. |
+| `app/` | Imagen y código Python (`worker.py`, `db.py`, `shared_log.py`, `naive_worker.py`) |
+| `sql/` | Esquema, datos iniciales y consultas de verificación |
+| `scripts/` | `verify.sh` y `collect_evidence.sh` |
+| `docs/` | Enunciado, arquitectura, decisiones, informe, preguntas de sustentación |
+| `evidence/` | Salidas reales de las corridas y capturas |
 
-## Estilo de trabajo
+## Equipo
 
-El código y los comentarios deben ser fáciles de explicar por cualquier integrante. Las evidencias se obtienen de ejecuciones reales; no se editan para aparentar concurrencia ni resultados correctos.
+Sistemas Operativos, Universidad de Antioquia. Integrantes: Juan Camilo Velez, Aldo Camera, Juan Manuel Velásquez y Julian Vanegas.
