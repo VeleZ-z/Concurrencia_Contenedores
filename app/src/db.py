@@ -27,7 +27,6 @@ def conectar(config: Configuracion, application_name: str):
                 connect_timeout=5,
                 application_name=application_name,
             )
-            # La transacción se controla explícitamente para confirmar o revertir.
             conn.autocommit = False
             logger.info(
                 "Conexión a PostgreSQL establecida (intento %s/%s)",
@@ -36,9 +35,9 @@ def conectar(config: Configuracion, application_name: str):
             )
             return conn
         except psycopg2.OperationalError as exc:
-            # psycopg2 parte el error en varias líneas; se une para que el log sea una sola.
+            # El error ocupa varias líneas; se une para el log.
             detalle = " ".join(str(exc).split())
-            # Un fallo de autenticación no se arregla reintentando; se falla de inmediato.
+            # Un fallo de autenticación no se arregla reintentando.
             if "password authentication failed" in detalle.lower():
                 logger.error(
                     "PostgreSQL rechazó la autenticación; no se reintenta: %s", detalle
@@ -81,7 +80,7 @@ def conexion(config: Configuracion, application_name: str) -> Iterator:
 
 
 def reclamar_lote(conn, batch_size: int) -> list[tuple[int, str]]:
-    """Tx1: reserva hasta batch_size pendientes y los pasa a in_process en un UPDATE."""
+    """Tx1: reclama el lote y lo pasa a in_process en un UPDATE."""
     with conn:
         with conn.cursor() as cur:
             cur.execute(
@@ -105,7 +104,7 @@ def reclamar_lote(conn, batch_size: int) -> list[tuple[int, str]]:
 def guardar_resultado(
     conn, input_id: int, worker_identifier: str, resultado: str
 ) -> int:
-    """Tx2 por fila: inserta el resultado y marca processed en el mismo commit."""
+    """Tx2: guarda el resultado y marca processed en el mismo commit."""
     with conn:
         with conn.cursor() as cur:
             cur.execute(

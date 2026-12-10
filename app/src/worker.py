@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 
 def configurar_logging_worker() -> None:
-    # %(threadName)s pone worker/hilo en cada línea; el nombre se asigna por hilo.
+    # %(threadName)s identifica worker/hilo en cada línea.
     formatter = logging.Formatter(
         fmt="%(asctime)s.%(msecs)03dZ | %(threadName)s | %(message)s",
         datefmt="%Y-%m-%dT%H:%M:%S",
@@ -42,8 +42,7 @@ def _linea_resultado(identificador: str, input_id: int, digest: str) -> str:
 
 
 def _resumen(procesados: list[int]) -> str:
-    # min/max y no primero/último de la lista: al combinar hilos el orden de
-    # concatenación no dice nada, y el resumen debe describir el rango real.
+    # min/max y no primero/último: al combinar hilos el orden no dice nada.
     primero = min(procesados) if procesados else "-"
     ultimo = max(procesados) if procesados else "-"
     return f"count={len(procesados)} | first={primero} | last={ultimo}"
@@ -111,8 +110,8 @@ def trabajar(config: Configuracion, fd: int, sufijo_hilo: str) -> list[int]:
 
 
 def main() -> int:
-    # Se fija el nombre y el formato antes de validar: así incluso el error de
-    # configuración sale con el mismo formato y con worker/hilo identificable.
+    # Nombre y formato antes de validar: el error de configuración también
+    # sale identificable.
     threading.current_thread().name = "worker/main"
     configurar_logging_worker()
     try:
