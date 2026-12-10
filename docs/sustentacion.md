@@ -3,7 +3,7 @@
 ## Preguntas probables y respuestas cortas
 
 1. **¿Qué demuestra el sistema?**
-   Que seis workers con dos hilos cada uno procesan 600 registros sin duplicarlos, con locks de fila, dos transacciones y un archivo compartido íntegro. La corrida segura H8 termina en PASS.
+   Que seis workers con dos hilos cada uno procesan 600 registros sin duplicarlos, con locks de fila, dos transacciones y un archivo compartido íntegro. La corrida segura de 600 filas termina en PASS.
 
 2. **¿Por qué PostgreSQL y no una cola en memoria?**
    PostgreSQL ofrece transacciones, locks de fila y `SKIP LOCKED`, y conserva los datos entre reinicios. Una cola en memoria no coordina contenedores ni sobrevive a una caída.
@@ -21,7 +21,7 @@
    Las filas que ya reclamó quedan `in_process` y no se reasignan automáticamente. La verificación falla. En la prueba E quedaron 4 huérfanas (ids 32, 33, 35 y 36), 116 resultados y `input=120`.
 
 7. **¿Por qué la demo ingenua a veces no falla y por qué igual es incorrecta?**
-   El fallo depende de la ventana de carrera: si un worker actualiza antes de que otro lea, puede no duplicar. Pero sin locks la lectura y la actualización no son atómicas, así que el duplicado es posible; en H9 ocurrió 540 veces y el archivo tuvo 306 líneas mal formadas. Que a veces no falle no la hace correcta.
+   El fallo depende de la ventana de carrera: si un worker actualiza antes de que otro lea, puede no duplicar. Pero sin locks la lectura y la actualización no son atómicas, así que el duplicado es posible; en la demo ingenua ocurrió 540 veces y el archivo tuvo 306 líneas mal formadas. Que a veces no falle no la hace correcta.
 
 8. **¿Qué es el lote lógico?**
    Es el conjunto de hasta 3 filas `pending` que un hilo reclama en Tx1. No es una partición fija: el lote final puede tener 1 fila, como ocurrió con el id 37.
@@ -66,7 +66,7 @@
     Para evitar conflictos y exposición innecesaria en el host. La base solo se usa desde la red interna de Compose. `verify.sh` comprueba que no haya una publicación `host:puerto->5432/tcp`.
 
 22. **¿Cómo se comprueba que el archivo compartido no está corrupto?**
-    `verify.sh` copia el archivo en solo lectura, cuenta las líneas y aplica una expresión regular. En H8 las 600 líneas fueron válidas; en H9, 306 de 1803 quedaron mal formadas.
+    `verify.sh` copia el archivo en solo lectura, cuenta las líneas y aplica una expresión regular. En la corrida segura las 600 líneas fueron válidas; en la demo ingenua, 306 de 1803 quedaron mal formadas.
 
 23. **¿Qué evita que `init` duplique datos al reiniciar?**
     `init` consulta `COUNT(*) FROM input`; si ya hay filas, omite el seed. El SQL además tiene `WHERE NOT EXISTS` como segunda defensa. En la prueba B, dos ejecuciones dejaron 200 filas antes y después.
