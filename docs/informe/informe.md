@@ -7,7 +7,7 @@
 | Grupo | [GRUPO] |
 | Fecha de entrega | [FECHA_DE_ENTREGA] |
 
-Este informe describe el sistema que construimos para procesar registros por lotes con PostgreSQL, un inicializador y seis workers; la corrida de comparación H8 usó 600 entradas y la corrida final, 200. La corrida segura evita duplicados y líneas corruptas; la corrida ingenua, que conservamos solo como demostración, permite observar los fallos que queremos evitar. Todas las cifras de este documento provienen de las evidencias citadas.
+Este informe describe el sistema que construimos para procesar registros por lotes con PostgreSQL, un inicializador y seis workers; la corrida de 600 entradas fue la comparación y la corrida final tuvo 200. La corrida segura evita duplicados y líneas corruptas; la variante sin mecanismos de exclusión, que conservamos solo como demostración, permite observar los fallos que queremos evitar. Todas las cifras de este documento provienen de las evidencias citadas.
 
 ## 1. Arquitectura del sistema
 
@@ -25,7 +25,7 @@ La arquitectura separa tres responsabilidades: PostgreSQL decide qué filas se r
 
 Cada hilo reclama hasta `BATCH_SIZE=3` filas `pending` ordenadas por `id`. Los seis workers y sus dos hilos compiten por los mismos lotes; no hay una partición fija por worker. Por eso la distribución no es uniforme por diseño, sino el resultado de la competencia y de `SKIP LOCKED`. Un hilo que encuentra filas bloqueadas por otro no espera: se salta esas filas y toma las siguientes disponibles.
 
-En la corrida segura H8, con `SEED_ROWS=600`, los seis contenedores escribieron resultados y los 12 identificadores worker/hilo aparecieron en la tabla `result`. La distribución por contenedor fue:
+En la corrida segura de 600 entradas, con `SEED_ROWS=600`, los seis contenedores escribieron resultados y los 12 identificadores worker/hilo aparecieron en la tabla `result`. La distribución por contenedor fue:
 
 | Worker | Resultados |
 |---|---:|
@@ -82,23 +82,23 @@ La escritura usa un único `os.write` por línea, comprueba que se hayan escrito
 
 [Captura 07 — Archivo compartido con líneas completas: evidence/screenshots/07_archivo_compartido.png]
 
-La comparación con la demo ingenua muestra el efecto de quitar estos mecanismos. En H9, con las mismas 600 entradas, se produjeron 1803 resultados y 540 `input_id` repetidos. El archivo tuvo 1803 líneas, de las cuales 1497 fueron válidas y 306 quedaron mal formadas; además se registraron 24 líneas intercaladas. La demo es solo una demostración del fallo, no la corrida de entrega.
+La comparación con la variante sin mecanismos de exclusión muestra el efecto de quitar estos mecanismos. En esa variante, con las mismas 600 entradas, se produjeron 1803 resultados y 540 `input_id` repetidos. El archivo tuvo 1803 líneas, de las cuales 1497 fueron válidas y 306 quedaron mal formadas; además se registraron 24 líneas intercaladas. La variante es solo una demostración del fallo, no la corrida de entrega.
 
-[Captura 08 — Duplicados en la demo ingenua: evidence/screenshots/08_naive_duplicados.png]
+[Captura 08 — Duplicados en la variante sin mecanismos de exclusión: evidence/screenshots/08_naive_duplicados.png]
 
-[Captura 09 — Archivo corrupto en la demo ingenua: evidence/screenshots/09_naive_archivo_corrupto.png]
+[Captura 09 — Archivo corrupto en la variante sin mecanismos de exclusión: evidence/screenshots/09_naive_archivo_corrupto.png]
 
 ## 4. Manejo del autoincremental
 
 La tabla `result` usa `SERIAL`, que en PostgreSQL crea una secuencia y asigna el valor siguiente en cada inserción. No calculamos ids a mano ni consultamos el máximo para decidir el próximo identificador. El `RETURNING id` de Tx2 solo sirve para registrar qué id devolvió la base.
 
-`SERIAL` garantiza unicidad, no contigüidad. Si una transacción consume un valor de la secuencia y luego hace rollback, ese valor no se reutiliza y aparece un hueco. Los huecos son válidos y no indican pérdida de datos. `sql/99_verify.sql` usa `MIN(id)`, `MAX(id)` y `COUNT(*)` solo para medir cuántos huecos hay; no los usa para asignar identificadores. En las corridas registradas los huecos fueron 0: en H8, `min_id=1`, `max_id=600`, `filas=600`; en las corridas de 200 filas de H10 y H11, `min_id=1`, `max_id=200`, `filas=200`. No observamos huecos en estas corridas, pero el esquema no los prohíbe.
+`SERIAL` garantiza unicidad, no contigüidad. Si una transacción consume un valor de la secuencia y luego hace rollback, ese valor no se reutiliza y aparece un hueco. Los huecos son válidos y no indican pérdida de datos. `sql/99_verify.sql` usa `MIN(id)`, `MAX(id)` y `COUNT(*)` solo para medir cuántos huecos hay; no los usa para asignar identificadores. En las corridas registradas los huecos fueron 0: en la corrida de 600 entradas, `min_id=1`, `max_id=600`, `filas=600`; en las corridas de 200 filas de las pruebas de robustez y la revalidación final, `min_id=1`, `max_id=200`, `filas=200`. No observamos huecos en estas corridas, pero el esquema no los prohíbe.
 
 `result.date` tiene `DEFAULT CURRENT_TIMESTAMP`. En PostgreSQL, `CURRENT_TIMESTAMP` representa el inicio de la transacción actual, no el instante exacto de cada sentencia. Como Tx2 inserta una sola fila, en la práctica el valor coincide con el momento de la inserción. No usamos ese campo para ordenar la concurrencia ni para calcular nada; solo registra la fecha del resultado.
 
 ## 5. Concurrencia en la base de datos
 
-La concurrencia no se limita a tener seis contenedores levantados. En H8, los logs combinados muestran a los workers reclamando lotes en milisegundos distintos y a los dos hilos de cada worker abriendo conexiones propias. Las instantáneas de actividad de `pg_stat_activity` listan los 12 backends con nombres `worker-N/tM`. Las instantáneas de la tabla `input` muestran filas `in_process` conviviendo con filas `pending` y `processed`, lo que indica que varios hilos trabajan al mismo tiempo sobre lotes distintos.
+La concurrencia no se limita a tener seis contenedores levantados. En la corrida de 600 entradas, los logs combinados muestran a los workers reclamando lotes en milisegundos distintos y a los dos hilos de cada worker abriendo conexiones propias. Las instantáneas de actividad de `pg_stat_activity` listan los 12 backends con nombres `worker-N/tM`. Las instantáneas de la tabla `input` muestran filas `in_process` conviviendo con filas `pending` y `processed`, lo que indica que varios hilos trabajan al mismo tiempo sobre lotes distintos.
 
 [Captura 02 — Logs intercalados de varios workers: evidence/screenshots/02_logs_intercalados.png]
 
@@ -112,9 +112,9 @@ Las inserciones también se intercalan. En `verify-final.txt`, los primeros resu
 
 ## 6. Resultados obtenidos
 
-La corrida segura H8 y la demo ingenua H9 usaron `SEED_ROWS=600`. La tabla resume las métricas que sí podemos comparar; no comparamos velocidad porque los retardos y el objetivo de ambas corridas fueron distintos.
+La corrida segura de 600 entradas y la variante sin mecanismos de exclusión usaron `SEED_ROWS=600`. La tabla resume las métricas que sí podemos comparar; no comparamos velocidad porque los retardos y el objetivo de ambas corridas fueron distintos.
 
-| Métrica | H8 segura | H9 ingenua |
+| Métrica | Corrida de 600 entradas (segura) | Variante sin exclusión |
 |---|---:|---:|
 | Filas de `input` | 600 | 600 |
 | Filas de `result` | 600 | 1803 |
@@ -124,28 +124,28 @@ La corrida segura H8 y la demo ingenua H9 usaron `SEED_ROWS=600`. La tabla resum
 | Líneas mal formadas | 0 | 306 |
 | Contenedores con resultados | 6 | 6 |
 
-La corrida segura terminó con `RESULTADO GENERAL: PASS`: `input = result = 600`, sin `input_id` repetidos, sin filas `pending` ni `in_process`, con seis contenedores y 600 líneas válidas. La demo ingenua produjo 540 duplicados y 306 líneas mal formadas; además, 24 líneas quedaron intercaladas. Ese resultado es el fallo que buscábamos mostrar, no una salida aceptable.
+La corrida segura terminó con `RESULTADO GENERAL: PASS`: `input = result = 600`, sin `input_id` repetidos, sin filas `pending` ni `in_process`, con seis contenedores y 600 líneas válidas. La variante sin mecanismos de exclusión produjo 540 duplicados y 306 líneas mal formadas; además, 24 líneas quedaron intercaladas. Ese resultado es el fallo que buscábamos mostrar, no una salida aceptable.
 
 [Captura 05 — Verificación final en PASS: evidence/screenshots/05_verificacion_final.png]
 
-Las pruebas de robustez H10 se resumen así:
+Las pruebas de robustez se resumen así:
 
 | Prueba | Resultado |
 |---|---|
-| A. Corrida final | 200/200 PASS. |
-| B. `init` dos veces | 200 filas antes y después, sin duplicar; `init_identity uid=1000 gid=1000 groups=[]`. |
-| C. `down` sin `-v` | Conserva `concurrencia_pgdata` y `concurrencia_shared_data`. |
-| D. `SEED_ROWS=37` | 37/37; 12 lotes de 3 y un lote final de 1 (id 37). |
-| E. Kill de `worker-3` | 120 entradas; salida 137; 4 filas `in_process` (ids 32, 33, 35, 36); 116 resultados; `99_verify.sql` falla con `input=120 y result=116`; los otros cinco workers salen con 0. |
-| F. Reinicio | 200/200 PASS tras reiniciar sin borrar volúmenes. |
+| Corrida final | 200/200 PASS. |
+| `init` dos veces | 200 filas antes y después, sin duplicar; `init_identity uid=1000 gid=1000 groups=[]`. |
+| `down` sin `-v` | Conserva `concurrencia_pgdata` y `concurrencia_shared_data`. |
+| `SEED_ROWS=37` | 37/37; 12 lotes de 3 y un lote final de 1 (id 37). |
+| Kill de `worker-3` | 120 entradas; salida 137; 4 filas `in_process` (ids 32, 33, 35, 36); 116 resultados; `99_verify.sql` falla con `input=120 y result=116`; los otros cinco workers salen con 0. |
+| Reinicio | 200/200 PASS tras reiniciar sin borrar volúmenes. |
 
-En la prueba E usamos la pausa de los workers solo para coordinar la captura; la pausa congela el avance pero no modifica datos. Después del kill, las cuatro filas huérfanas quedaron visibles y no se repararon a mano. Esa es la evidencia de que el sistema no reasigna automáticamente un lote reclamado por un worker que muere.
+En el kill de `worker-3` usamos la pausa de los workers solo para coordinar la captura; la pausa congela el avance pero no modifica datos. Después del kill, las cuatro filas huérfanas quedaron visibles y no se repararon a mano. Esa es la evidencia de que el sistema no reasigna automáticamente un lote reclamado por un worker que muere.
 
 [Captura 10 — Worker eliminado con filas in_process: evidence/screenshots/10_worker_kill_in_process.png]
 
-La revalidación H11, con el Compose corregido, terminó 200/200 PASS, sin duplicados ni pendientes, con seis contenedores y 200 líneas válidas. En esa configuración, `init` es el único servicio con `build`; los seis workers tienen `pull_policy: never` y usan `localhost/concurrencia-app:0.1.0`. La imagen se construyó en `init` y los workers no la reconstruyeron ni la descargaron.
+La revalidación final, con el Compose corregido, terminó 200/200 PASS, sin duplicados ni pendientes, con seis contenedores y 200 líneas válidas. En esa configuración, `init` es el único servicio con `build`; los seis workers tienen `pull_policy: never` y usan `localhost/concurrencia-app:0.1.0`. La imagen se construyó en `init` y los workers no la reconstruyeron ni la descargaron.
 
-**Conclusión.** La corrida segura cumple: no duplica filas, deja la base consistente y produce un archivo con el mismo número de líneas que resultados. La corrida ingenua muestra el fallo que el diseño evita. El kill de un worker deja filas `in_process` visibles y no se reparan a mano.
+**Conclusión.** La corrida segura cumple: no duplica filas, deja la base consistente y produce un archivo con el mismo número de líneas que resultados. La variante sin mecanismos de exclusión muestra el fallo que el diseño evita. El kill de un worker deja filas `in_process` visibles y no se reparan a mano.
 
 **Máquina limpia: NO VERIFICABLE.** No disponemos de un segundo equipo para repetir la preparación desde cero. Un clon local en la misma máquina no es equivalente, porque comparte el mismo Podman, el mismo socket y las mismas imágenes. Por eso no afirmamos haber probado una instalación limpia.
 
@@ -153,12 +153,12 @@ La revalidación H11, con el Compose corregido, terminó 200/200 PASS, sin dupli
 
 - **Socket de Podman y `DOCKER_HOST`.** Al inicio, los comandos de Compose no encontraban el socket rootless. Fijamos `DOCKER_HOST` al socket de usuario; `verify.sh` ya lo exporta por defecto como `unix:///run/user/1000/podman/podman.sock`.
 - **Primer `down` rootless.** En algunos intentos, el primer `down` falló al retirar la red con `rootless netns: kill network process: permission denied`. Repetir el mismo comando terminó de retirar contenedores y red sin tocar los volúmenes. La evidencia `down-final.txt` muestra el primer intento con código 1 y el segundo con código 0.
-- **Ventana corta para capturar `in_process`.** La prueba E necesitó tres intentos. En los dos primeros la corrida ya había avanzado o el contenedor ya estaba detenido; descartamos esas capturas y no forman parte de la entrega. La pausa de los workers permitió congelar el avance para la captura válida, sin modificar datos.
+- **Ventana corta para capturar `in_process`.** El kill de `worker-3` necesitó tres intentos. En los dos primeros la corrida ya había avanzado o el contenedor ya estaba detenido; descartamos esas capturas y no forman parte de la entrega. La pausa de los workers permitió congelar el avance para la captura válida, sin modificar datos.
 - **Filas huérfanas tras el kill.** Cuando muere un worker después de Tx1, sus filas quedan `in_process` y no hay un mecanismo de recuperación. La verificación falla y las filas siguen visibles; no las corregimos a mano.
 - **Permisos del volumen `/shared`.** El worker corre como `1000:1000`, pero el volumen puede montarse con otro propietario. Por eso `init` arranca como root solo para `chown 1000:1000 /shared` y luego baja privilegios antes de importar el inicializador. Sin ese paso, la escritura del archivo podía fallar por permisos.
 - **Umbral de `verify.sh`.** El enunciado pide al menos cinco contenedores con resultados; ajustamos la comprobación a `>= 5`. Las corridas registradas muestran seis, pero el umbral no exige exactamente seis.
 
-Con más tiempo, probaríamos la preparación en un segundo equipo para convertir la máquina limpia en una condición verificable. También evaluaríamos un mecanismo explícito de recuperación o reasignación de filas `in_process`, y repetiríamos la demo ingenua con varios retardos para mostrar que el fallo depende de la ventana de carrera. Nada de eso está implementado en esta entrega.
+Con más tiempo, probaríamos la preparación en un segundo equipo para convertir la máquina limpia en una condición verificable. También evaluaríamos un mecanismo explícito de recuperación o reasignación de filas `in_process`, y repetiríamos la variante sin mecanismos de exclusión con varios retardos para mostrar que el fallo depende de la ventana de carrera. Nada de eso está implementado en esta entrega.
 
 ## Datos pendientes de reemplazar
 
