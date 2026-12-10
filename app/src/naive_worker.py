@@ -1,4 +1,4 @@
-"""Demostración intencionalmente incorrecta; no es la corrida de entrega."""
+"""Demostración intencionalmente incorrecta; no es la ejecución de entrega."""
 
 from __future__ import annotations
 

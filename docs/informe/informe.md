@@ -7,7 +7,7 @@
 | Grupo | Sistemas Operativos y Lab |
 | Fecha de entrega | 14/12/2026 |
 
-Este informe describe el sistema que construimos para procesar registros por lotes con PostgreSQL, un inicializador y seis workers; la corrida de 600 entradas fue la comparación y la corrida final tuvo 200. La corrida segura evita duplicados y líneas corruptas; la variante sin mecanismos de exclusión, que conservamos solo como demostración, permite observar los fallos que queremos evitar. Todas las cifras de este documento provienen de las evidencias citadas.
+Este informe describe el sistema que construimos para procesar registros por lotes con PostgreSQL, un inicializador y seis workers; la ejecución de 600 entradas fue la comparación y la ejecución final tuvo 200. La ejecución segura evita duplicados y líneas corruptas; la variante sin mecanismos de exclusión, que conservamos solo como demostración, permite observar los fallos que queremos evitar. Todas las cifras de este documento provienen de las evidencias citadas.
 
 ## 1. Arquitectura del sistema
 
@@ -25,7 +25,7 @@ La arquitectura separa tres responsabilidades: PostgreSQL decide qué filas se r
 
 Cada hilo reclama hasta `BATCH_SIZE=3` filas `pending` ordenadas por `id`. Los seis workers y sus dos hilos compiten por los mismos lotes; no hay una partición fija por worker. Por eso la distribución no es uniforme por diseño, sino el resultado de la competencia y de `SKIP LOCKED`. Un hilo que encuentra filas bloqueadas por otro no espera: se salta esas filas y toma las siguientes disponibles.
 
-En la corrida segura de 600 entradas, con `SEED_ROWS=600`, los seis contenedores escribieron resultados y los 12 identificadores worker/hilo aparecieron en la tabla `result`. La distribución por contenedor fue:
+En la ejecución segura de 600 entradas, con `SEED_ROWS=600`, los seis contenedores escribieron resultados y los 12 identificadores worker/hilo aparecieron en la tabla `result`. La distribución por contenedor fue:
 
 | Worker | Resultados |
 |---|---:|
@@ -82,7 +82,7 @@ La escritura usa un único `os.write` por línea, comprueba que se hayan escrito
 
 [Captura 07 — Archivo compartido con líneas completas: evidence/screenshots/07_archivo_compartido.png]
 
-La comparación con la variante sin mecanismos de exclusión muestra el efecto de quitar estos mecanismos. En esa variante, con las mismas 600 entradas, se produjeron 1803 resultados y 540 `input_id` repetidos. El archivo tuvo 1803 líneas, de las cuales 1497 fueron válidas y 306 quedaron mal formadas; además se registraron 24 líneas intercaladas. La variante es solo una demostración del fallo, no la corrida de entrega.
+La comparación con la variante sin mecanismos de exclusión muestra el efecto de quitar estos mecanismos. En esa variante, con las mismas 600 entradas, se produjeron 1803 resultados y 540 `input_id` repetidos. El archivo tuvo 1803 líneas, de las cuales 1497 fueron válidas y 306 quedaron mal formadas; además se registraron 24 líneas intercaladas. La variante es solo una demostración del fallo, no la ejecución de entrega.
 
 [Captura 08 — Duplicados en la variante sin mecanismos de exclusión: evidence/screenshots/08_naive_duplicados.png]
 
@@ -92,13 +92,13 @@ La comparación con la variante sin mecanismos de exclusión muestra el efecto d
 
 La tabla `result` usa `SERIAL`, que en PostgreSQL crea una secuencia y asigna el valor siguiente en cada inserción. No calculamos ids a mano ni consultamos el máximo para decidir el próximo identificador. El `RETURNING id` de Tx2 solo sirve para registrar qué id devolvió la base.
 
-`SERIAL` garantiza unicidad, no contigüidad. Si una transacción consume un valor de la secuencia y luego hace rollback, ese valor no se reutiliza y aparece un hueco. Los huecos son válidos y no indican pérdida de datos. `sql/99_verify.sql` usa `MIN(id)`, `MAX(id)` y `COUNT(*)` solo para medir cuántos huecos hay; no los usa para asignar identificadores. En las corridas registradas los huecos fueron 0: en la corrida de 600 entradas, `min_id=1`, `max_id=600`, `filas=600`; en las corridas de 200 filas de las pruebas de robustez y la revalidación final, `min_id=1`, `max_id=200`, `filas=200`. No observamos huecos en estas corridas, pero el esquema no los prohíbe.
+`SERIAL` garantiza unicidad, no contigüidad. Si una transacción consume un valor de la secuencia y luego hace rollback, ese valor no se reutiliza y aparece un hueco. Los huecos son válidos y no indican pérdida de datos. `sql/99_verify.sql` usa `MIN(id)`, `MAX(id)` y `COUNT(*)` solo para medir cuántos huecos hay; no los usa para asignar identificadores. En las ejecuciones registradas los huecos fueron 0: en la ejecución de 600 entradas, `min_id=1`, `max_id=600`, `filas=600`; en las ejecuciones de 200 filas de las pruebas de robustez y la revalidación final, `min_id=1`, `max_id=200`, `filas=200`. No observamos huecos en estas ejecuciones, pero el esquema no los prohíbe.
 
 `result.date` tiene `DEFAULT CURRENT_TIMESTAMP`. En PostgreSQL, `CURRENT_TIMESTAMP` representa el inicio de la transacción actual, no el instante exacto de cada sentencia. Como Tx2 inserta una sola fila, en la práctica el valor coincide con el momento de la inserción. No usamos ese campo para ordenar la concurrencia ni para calcular nada; solo registra la fecha del resultado.
 
 ## 5. Concurrencia en la base de datos
 
-La concurrencia no se limita a tener seis contenedores levantados. En la corrida de 600 entradas, los logs combinados muestran a los workers reclamando lotes en milisegundos distintos y a los dos hilos de cada worker abriendo conexiones propias. Las instantáneas de actividad de `pg_stat_activity` listan los 12 backends con nombres `worker-N/tM`. Las instantáneas de la tabla `input` muestran filas `in_process` conviviendo con filas `pending` y `processed`, lo que indica que varios hilos trabajan al mismo tiempo sobre lotes distintos.
+La concurrencia no se limita a tener seis contenedores levantados. En la ejecución de 600 entradas, los logs combinados muestran a los workers reclamando lotes en milisegundos distintos y a los dos hilos de cada worker abriendo conexiones propias. Las instantáneas de actividad de `pg_stat_activity` listan los 12 backends con nombres `worker-N/tM`. Las instantáneas de la tabla `input` muestran filas `in_process` conviviendo con filas `pending` y `processed`, lo que indica que varios hilos trabajan al mismo tiempo sobre lotes distintos.
 
 [Captura 02 — Logs intercalados de varios workers: evidence/screenshots/02_logs_intercalados.png]
 
@@ -106,15 +106,15 @@ La concurrencia no se limita a tener seis contenedores levantados. En la corrida
 
 Las inserciones también se intercalan. En `verify-final.txt`, los primeros resultados no siguen el orden de `input`: aparecen ids de entrada salteados y workers distintos en cada fila. Eso es consistente con el reclamo por competencia y con Tx2 por fila. El archivo compartido es la segunda estructura concurrente: los procesos de los seis contenedores escriben en el mismo volumen y la sección crítica del archivo es independiente de la transacción de base.
 
-[Captura 04 — Consumo de los contenedores durante la corrida: evidence/screenshots/04_podman_stats.png]
+[Captura 04 — Consumo de los contenedores durante la ejecución: evidence/screenshots/04_podman_stats.png]
 
-`verify.sh` espera a los seis workers con `podman compose wait`. Si ese comando no está disponible o devuelve error, cae a un sondeo por estado cada dos segundos hasta el tiempo límite. En las corridas registradas la espera terminó con `PASS` y no observamos el mensaje de sondeo. No afirmamos que el sondeo se haya usado en la corrida final; solo existe como respaldo.
+`verify.sh` espera a los seis workers con `podman compose wait`. Si ese comando no está disponible o devuelve error, cae a un sondeo por estado cada dos segundos hasta el tiempo límite. En las ejecuciones registradas la espera terminó con `PASS` y no observamos el mensaje de sondeo. No afirmamos que el sondeo se haya usado en la ejecución final; solo existe como respaldo.
 
 ## 6. Resultados obtenidos
 
-La corrida segura de 600 entradas y la variante sin mecanismos de exclusión usaron `SEED_ROWS=600`. La tabla resume las métricas que sí podemos comparar; no comparamos velocidad porque los retardos y el objetivo de ambas corridas fueron distintos.
+La ejecución segura de 600 entradas y la variante sin mecanismos de exclusión usaron `SEED_ROWS=600`. La tabla resume las métricas que sí podemos comparar; no comparamos velocidad porque los retardos y el objetivo de ambas ejecuciones fueron distintos.
 
-| Métrica | Corrida de 600 entradas (segura) | Variante sin exclusión |
+| Métrica | Ejecución de 600 entradas (segura) | Variante sin exclusión |
 |---|---:|---:|
 | Filas de `input` | 600 | 600 |
 | Filas de `result` | 600 | 1803 |
@@ -124,7 +124,7 @@ La corrida segura de 600 entradas y la variante sin mecanismos de exclusión usa
 | Líneas mal formadas | 0 | 306 |
 | Contenedores con resultados | 6 | 6 |
 
-La corrida segura terminó con `RESULTADO GENERAL: PASS`: `input = result = 600`, sin `input_id` repetidos, sin filas `pending` ni `in_process`, con seis contenedores y 600 líneas válidas. La variante sin mecanismos de exclusión produjo 540 duplicados y 306 líneas mal formadas; además, 24 líneas quedaron intercaladas. Ese resultado es el fallo que buscábamos mostrar, no una salida aceptable.
+La ejecución segura terminó con `RESULTADO GENERAL: PASS`: `input = result = 600`, sin `input_id` repetidos, sin filas `pending` ni `in_process`, con seis contenedores y 600 líneas válidas. La variante sin mecanismos de exclusión produjo 540 duplicados y 306 líneas mal formadas; además, 24 líneas quedaron intercaladas. Ese resultado es el fallo que buscábamos mostrar, no una salida aceptable.
 
 [Captura 05 — Verificación final en PASS: evidence/screenshots/05_verificacion_final.png]
 
@@ -132,7 +132,7 @@ Las pruebas de robustez se resumen así:
 
 | Prueba | Resultado |
 |---|---|
-| Corrida final | 200/200 PASS. |
+| Ejecución final | 200/200 PASS. |
 | `init` dos veces | 200 filas antes y después, sin duplicar; `init_identity uid=1000 gid=1000 groups=[]`. |
 | `down` sin `-v` | Conserva `concurrencia_pgdata` y `concurrencia_shared_data`. |
 | `SEED_ROWS=37` | 37/37; 12 lotes de 3 y un lote final de 1 (id 37). |
@@ -145,7 +145,7 @@ En el kill de `worker-3` usamos la pausa de los workers solo para coordinar la c
 
 La revalidación final, con el Compose corregido, terminó 200/200 PASS, sin duplicados ni pendientes, con seis contenedores y 200 líneas válidas. En esa configuración, `init` es el único servicio con `build`; los seis workers tienen `pull_policy: never` y usan `localhost/concurrencia-app:0.1.0`. La imagen se construyó en `init` y los workers no la reconstruyeron ni la descargaron.
 
-**Conclusión.** La corrida segura cumple: no duplica filas, deja la base consistente y produce un archivo con el mismo número de líneas que resultados. La variante sin mecanismos de exclusión muestra el fallo que el diseño evita. El kill de un worker deja filas `in_process` visibles y no se reparan a mano.
+**Conclusión.** La ejecución segura cumple: no duplica filas, deja la base consistente y produce un archivo con el mismo número de líneas que resultados. La variante sin mecanismos de exclusión muestra el fallo que el diseño evita. El kill de un worker deja filas `in_process` visibles y no se reparan a mano.
 
 **Máquina limpia: NO VERIFICABLE.** No disponemos de un segundo equipo para repetir la preparación desde cero. Un clon local en la misma máquina no es equivalente, porque comparte el mismo Podman, el mismo socket y las mismas imágenes. Por eso no afirmamos haber probado una instalación limpia.
 
@@ -153,10 +153,10 @@ La revalidación final, con el Compose corregido, terminó 200/200 PASS, sin dup
 
 - **Socket de Podman y `DOCKER_HOST`.** Al inicio, los comandos de Compose no encontraban el socket rootless. Fijamos `DOCKER_HOST` al socket de usuario; `verify.sh` usa por defecto el socket del usuario actual (`/run/user/<UID>/podman/podman.sock`).
 - **Primer `down` rootless.** En algunos intentos, el primer `down` falló al retirar la red con `rootless netns: kill network process: permission denied`. Repetir el mismo comando terminó de retirar contenedores y red sin tocar los volúmenes.
-- **Ventana corta para capturar `in_process`.** El kill de `worker-3` necesitó tres intentos. En los dos primeros la corrida ya había avanzado o el contenedor ya estaba detenido; descartamos esas capturas y no forman parte de la entrega. La pausa de los workers permitió congelar el avance para la captura válida, sin modificar datos.
+- **Ventana corta para capturar `in_process`.** El kill de `worker-3` necesitó tres intentos. En los dos primeros la ejecución ya había avanzado o el contenedor ya estaba detenido; descartamos esas capturas y no forman parte de la entrega. La pausa de los workers permitió congelar el avance para la captura válida, sin modificar datos.
 - **Filas huérfanas tras el kill.** Cuando muere un worker después de Tx1, sus filas quedan `in_process` y no hay un mecanismo de recuperación. La verificación falla y las filas siguen visibles; no las corregimos a mano.
 - **Permisos del volumen `/shared`.** El worker corre como `1000:1000`, pero el volumen puede montarse con otro propietario. Por eso `init` arranca como root solo para `chown 1000:1000 /shared` y luego baja privilegios antes de importar el inicializador. Sin ese paso, la escritura del archivo podía fallar por permisos.
-- **Umbral de `verify.sh`.** El enunciado pide al menos cinco contenedores con resultados; ajustamos la comprobación a `>= 5`. Las corridas registradas muestran seis, pero el umbral no exige exactamente seis.
+- **Umbral de `verify.sh`.** El enunciado pide al menos cinco contenedores con resultados; ajustamos la comprobación a `>= 5`. Las ejecuciones registradas muestran seis, pero el umbral no exige exactamente seis.
 
 Con más tiempo, probaríamos la preparación en un segundo equipo para convertir la máquina limpia en una condición verificable. También evaluaríamos un mecanismo explícito de recuperación o reasignación de filas `in_process`, y repetiríamos la variante sin mecanismos de exclusión con varios retardos para mostrar que el fallo depende de la ventana de carrera. Nada de eso está implementado en esta entrega.
 

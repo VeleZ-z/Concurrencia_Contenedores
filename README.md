@@ -2,7 +2,7 @@
 
 Laboratorio de Sistemas Operativos. Seis contenedores (cada uno con dos hilos) sacan registros de una tabla de PostgreSQL, calculan un SHA-256 de cada uno, guardan el resultado y lo anotan en un archivo compartido. La gracia es que lo hacen todos a la vez sin pisarse: ni filas procesadas dos veces ni líneas del archivo a medio escribir.
 
-El repo tiene también una versión "ingenua", sin locks, para ver qué se rompe cuando se hace mal. En una corrida con 600 registros produjo 540 `input_id` repetidos y 306 líneas corruptas de 1803. La versión segura, con los mismos 600, terminó sin ninguno de los dos problemas.
+El repo tiene también una ejecución sin locks, para ver qué se rompe cuando se hace mal. En una ejecución con 600 registros produjo 540 `input_id` repetidos y 306 líneas corruptas de 1803. La versión segura, con los mismos 600, terminó sin ninguno de los dos problemas.
 
 ## Cómo funciona
 
@@ -21,8 +21,6 @@ Cada hilo repite este ciclo hasta que no queda nada pendiente:
 3. **Guarda** el resultado y pasa la fila a `processed` en un mismo commit.
 4. **Escribe una línea** en el archivo compartido con `threading.Lock` + `flock` + un solo `os.write` + `fsync`. Hace falta el lock de hilos porque `flock` no distingue entre hilos del mismo proceso (comparten el descriptor).
 
-El detalle y el porqué de cada decisión está en [docs/arquitectura.md](docs/arquitectura.md) y [docs/decisiones.md](docs/decisiones.md).
-
 ## Para correrlo
 
 Necesitas Linux, Podman con `podman compose` y Git. No hace falta tener `psql` instalado: se usa el que viene en la imagen de Postgres.
@@ -38,7 +36,7 @@ podman compose -p concurrencia up -d --no-build
 ./scripts/verify.sh
 ```
 
-`verify.sh` espera a que terminen los seis workers y revisa que `input` y `result` cuadren, que no haya repetidos ni filas sin terminar, que el archivo compartido tenga una línea válida por resultado y que la base no esté publicada al host. Termina con `RESULTADO GENERAL: PASS` o diciendo qué falló. Con las 200 filas por defecto toda la corrida dura menos de un minuto.
+`verify.sh` espera a que terminen los seis workers y revisa que `input` y `result` cuadren, que no haya repetidos ni filas sin terminar, que el archivo compartido tenga una línea válida por resultado y que la base no esté publicada al host. Termina con `RESULTADO GENERAL: PASS` o diciendo qué falló. Con las 200 filas por defecto toda la ejecución dura menos de un minuto.
 
 Para apagar:
 
@@ -54,16 +52,16 @@ Los parámetros (hilos, tamaño de lote, retardos, número de filas) están en `
 
 ## Demos de fallo
 
-Dos pruebas aparte, que **borran los datos** y no son la corrida de entrega:
+Dos pruebas aparte, que **borran los datos** y no son la ejecución de entrega:
 
-- **Modo ingenuo**: mismos workers sin locks, para ver duplicados y líneas intercaladas.
+- **Sin locks**: los mismos workers sin bloqueos, para ver duplicados y líneas intercaladas.
 - **Matar un worker**: deja filas en `in_process` que nadie recoge, y `verify.sh` falla a propósito.
 
 Los comandos están en [docs/demos.md](docs/demos.md).
 
 ## Qué encontramos
 
-| | Seguro (600 filas) | Ingenuo (600 filas) |
+| | Seguro (600 filas) | Sin locks (600 filas) |
 |---|---:|---:|
 | Filas en `result` | 600 | 1803 |
 | `input_id` repetidos | 0 | 540 |
@@ -85,7 +83,7 @@ Más cifras (reparto por worker, prueba con 37 filas, kill del worker) en el [in
 | `sql/` | Esquema, datos iniciales y consultas de verificación |
 | `scripts/` | `verify.sh` y `collect_evidence.sh` |
 | `docs/` | Enunciado, arquitectura, decisiones, informe, preguntas de sustentación |
-| `evidence/` | Salidas reales de las corridas y capturas |
+| `evidence/` | Salidas reales de las ejecuciones y capturas |
 
 ## Equipo
 

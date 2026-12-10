@@ -8,7 +8,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 COMPOSE=(podman compose -p concurrencia)
 WORKERS=(worker-1 worker-2 worker-3 worker-4 worker-5 worker-6)
 TIMEOUT="${VERIFY_TIMEOUT_SECONDS:-600}"
-# Por defecto se copia fuera de evidence/ para no sobrescribir corridas previas.
+# Por defecto se copia fuera de evidence/ para no sobrescribir ejecuciones previas.
 RESULTADOS_COPY="${RESULTADOS_COPY:-${TMPDIR:-/tmp}/concurrencia-resultados.log}"
 FALLOS=0
 
