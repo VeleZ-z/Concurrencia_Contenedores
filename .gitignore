@@ -1,9 +1,8 @@
-# Secretos locales
+# locales
 .env
 .env.*
 !.env.example
 
-# Notas de trabajo que no forman parte de la entrega
 /prompts/
 
 # Python
@@ -13,14 +12,14 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-# Editores y sistema operativo
+# sistema operativo
 .DS_Store
 Thumbs.db
 *~
 *.swp
 *.swo
 
-# Temporales y volcados
+# Temporales
 *.tmp
 *.temp
 core
@@ -31,12 +30,12 @@ docs/sustentacion.md
 docs/equipo.md
 docs/decisiones.md
 
-# Copias locales al editar el informe
+# Copias locales 
 *.docx.bak
 
-# Material de la materia y fuente del informe
+# informe
 docs/enunciado/
 docs/informe/informe.md
 
-# Recolección de evidencias: solo en local
+# local
 scripts/collect_evidence.sh
