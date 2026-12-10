@@ -52,10 +52,36 @@ Los parámetros (hilos, tamaño de lote, retardos, número de filas) están en `
 
 ## Demos de fallo
 
-Dos pruebas aparte, que **borran los datos** y no son la ejecución de entrega:
+Dos pruebas aparte, que **borran los datos** y no son la ejecución de entrega.
 
-- **Sin locks**: los mismos workers sin bloqueos, para ver duplicados y líneas intercaladas.
-- **Matar un worker**: deja filas en `in_process` que nadie recoge, y `verify.sh` falla a propósito.
+**Sin locks.** Los mismos workers con el override `docker-compose.naive.yml`, sin bloqueos, para ver duplicados y líneas intercaladas. Borra los datos, construye con `init` y levanta sin reconstruir:
+
+```bash
+podman compose -p concurrencia down
+podman volume rm concurrencia_pgdata concurrencia_shared_data
+
+podman compose -p concurrencia \
+  -f docker-compose.yml -f docker-compose.naive.yml build init
+podman compose -p concurrencia \
+  -f docker-compose.yml -f docker-compose.naive.yml up -d --no-build
+```
+
+Cuando terminen los seis workers, `./scripts/verify.sh` falla: es lo esperado. Para volver a la versión segura, baja los contenedores, borra los volúmenes y repite los comandos de «Para correrlo».
+
+**Matar un worker.** Con los retardos por defecto la ejecución dura segundos, así que se pausan los seis para tomar la captura con filas `in_process` antes del kill:
+
+```bash
+podman pause concurrencia-worker-1-1 concurrencia-worker-2-1 \
+  concurrencia-worker-3-1 concurrencia-worker-4-1 \
+  concurrencia-worker-5-1 concurrencia-worker-6-1
+
+podman unpause concurrencia-worker-1-1 concurrencia-worker-2-1 \
+  concurrencia-worker-3-1 concurrencia-worker-4-1 \
+  concurrencia-worker-5-1 concurrencia-worker-6-1
+podman kill concurrencia-worker-3-1
+```
+
+La pausa solo congela el avance, no cambia datos. Las filas que ese worker tenía `in_process` quedan huérfanas, nadie las recoge y `verify.sh` falla a propósito.
 
 ## Qué encontramos
 
