@@ -1,2 +1,0 @@
-commit=5aa1fd0
-git_diff_check_exit=0

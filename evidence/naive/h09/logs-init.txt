@@ -1,2 +1,0 @@
-2026-12-08T12:20:44.645552000-05:00 2026-12-08T17:20:44.645Z | INFO | src.db | Conexión a PostgreSQL establecida (intento 1/30)
-2026-12-08T12:20:44.685048000-05:00 2026-12-08T17:20:44.684Z | INFO | __main__ | init completado: input antes=0, después=600, SEED_ROWS=600

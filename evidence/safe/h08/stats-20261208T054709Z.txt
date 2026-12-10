@@ -1,8 +1,0 @@
-ID            NAME                     CPU %       MEM USAGE / LIMIT  MEM %       NET IO             BLOCK IO    PIDS        CPU TIME    AVG CPU %
-58d7ff69c262  concurrencia-db-1        7.06%       52.15MB / 7.929GB  0.66%       327.8kB / 232.8kB  0B / 0B     18          11.614813s  7.06%
-19ec29f8270a  concurrencia-worker-5-1  0.29%       18.66MB / 7.929GB  0.24%       44.51kB / 54.09kB  0B / 0B     3           469.408ms   0.29%
-09b3e4c1349b  concurrencia-worker-4-1  0.26%       18.63MB / 7.929GB  0.23%       44.82kB / 53.69kB  0B / 0B     3           418.106ms   0.26%
-80a0a4d11ade  concurrencia-worker-2-1  0.22%       18.64MB / 7.929GB  0.24%       44.25kB / 53.81kB  0B / 0B     3           347.127ms   0.22%
-87076d1a9fca  concurrencia-worker-1-1  0.20%       18.9MB / 7.929GB   0.24%       43.98kB / 54.33kB  0B / 0B     3           316.363ms   0.20%
-167a9a32c6ae  concurrencia-worker-3-1  0.19%       18.65MB / 7.929GB  0.24%       45.33kB / 54.33kB  0B / 0B     3           309.545ms   0.19%
-76d4ff16e277  concurrencia-worker-6-1  0.17%       18.64MB / 7.929GB  0.24%       46.57kB / 55.43kB  0B / 0B     3           281.649ms   0.17%
