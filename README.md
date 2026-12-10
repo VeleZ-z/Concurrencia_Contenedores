@@ -105,7 +105,7 @@ Más cifras (reparto por worker, prueba con 37 filas, kill del worker) en el [in
 |---|---|
 | `app/` | Imagen y código Python (`worker.py`, `db.py`, `shared_log.py`, `naive_worker.py`) |
 | `sql/` | Esquema, datos iniciales y consultas de verificación |
-| `scripts/` | `verify.sh` y `collect_evidence.sh` |
+| `scripts/` | `verify.sh` |
 | `docs/` | Enunciado, arquitectura, decisiones, informe, preguntas de sustentación |
 | `evidence/` | Salidas reales de las ejecuciones y capturas |
 

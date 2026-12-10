@@ -37,3 +37,6 @@ docs/decisiones.md
 # Material de la materia y fuente del informe
 docs/enunciado/
 docs/informe/informe.md
+
+# Recolección de evidencias: solo en local
+scripts/collect_evidence.sh
