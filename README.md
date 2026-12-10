@@ -57,8 +57,6 @@ Dos pruebas aparte, que **borran los datos** y no son la ejecución de entrega:
 - **Sin locks**: los mismos workers sin bloqueos, para ver duplicados y líneas intercaladas.
 - **Matar un worker**: deja filas en `in_process` que nadie recoge, y `verify.sh` falla a propósito.
 
-Los comandos están en [docs/demos.md](docs/demos.md).
-
 ## Qué encontramos
 
 | | Seguro (600 filas) | Sin locks (600 filas) |

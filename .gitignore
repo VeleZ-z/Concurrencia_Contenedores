@@ -30,3 +30,6 @@ docs/cumplimiento.md
 docs/sustentacion.md
 docs/equipo.md
 docs/decisiones.md
+
+# Copias locales al editar el informe
+*.docx.bak
