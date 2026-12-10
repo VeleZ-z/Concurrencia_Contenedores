@@ -4,13 +4,13 @@
 
 | Campo | Valor |
 |---|---|
-| Integrante 1 | Estudiante 1 |
-| Integrante 2 | Estudiante 2 |
-| Integrante 3 | Estudiante 3 |
-| Integrante 4 | Estudiante 4 |
-| Docente | [DOCENTE] |
-| Grupo | [GRUPO] |
-| Fecha de entrega | [FECHA_DE_ENTREGA] |
+| Integrante 1 | Juan Camilo Velez |
+| Integrante 2 | Aldo Camera |
+| Integrante 3 | Juan Manuel Velásquez |
+| Integrante 4 | Julian Vanegas |
+| Docente | Juan Felipe Gallo |
+| Grupo | Sistemas Operativos y Lab |
+| Fecha de entrega | 14/12/2026 |
 
 ## Responsabilidad principal
 

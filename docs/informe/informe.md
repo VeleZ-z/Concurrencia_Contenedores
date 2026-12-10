@@ -2,10 +2,10 @@
 
 | Campo | Valor |
 |---|---|
-| Integrantes | Estudiante 1, Estudiante 2, Estudiante 3, Estudiante 4 |
-| Docente | [DOCENTE] |
-| Grupo | [GRUPO] |
-| Fecha de entrega | [FECHA_DE_ENTREGA] |
+| Integrantes | Juan Camilo Velez, Aldo Camera, Juan Manuel Velásquez, Julian Vanegas |
+| Docente | Juan Felipe Gallo |
+| Grupo | Sistemas Operativos y Lab |
+| Fecha de entrega | 14/12/2026 |
 
 Este informe describe el sistema que construimos para procesar registros por lotes con PostgreSQL, un inicializador y seis workers; la corrida de 600 entradas fue la comparación y la corrida final tuvo 200. La corrida segura evita duplicados y líneas corruptas; la variante sin mecanismos de exclusión, que conservamos solo como demostración, permite observar los fallos que queremos evitar. Todas las cifras de este documento provienen de las evidencias citadas.
 
@@ -160,12 +160,12 @@ La revalidación final, con el Compose corregido, terminó 200/200 PASS, sin dup
 
 Con más tiempo, probaríamos la preparación en un segundo equipo para convertir la máquina limpia en una condición verificable. También evaluaríamos un mecanismo explícito de recuperación o reasignación de filas `in_process`, y repetiríamos la variante sin mecanismos de exclusión con varios retardos para mostrar que el fallo depende de la ventana de carrera. Nada de eso está implementado en esta entrega.
 
-## Datos pendientes de reemplazar
+## Datos del equipo
 
-- Estudiante 1: nombre completo pendiente.
-- Estudiante 2: nombre completo pendiente.
-- Estudiante 3: nombre completo pendiente.
-- Estudiante 4: nombre completo pendiente.
-- Docente: [DOCENTE].
-- Grupo: [GRUPO].
-- Fecha de entrega: [FECHA_DE_ENTREGA].
+- Integrante 1: Juan Camilo Velez.
+- Integrante 2: Aldo Camera.
+- Integrante 3: Juan Manuel Velásquez.
+- Integrante 4: Julian Vanegas.
+- Docente: Juan Felipe Gallo.
+- Grupo: Sistemas Operativos y Lab.
+- Fecha de entrega: 14/12/2026.
