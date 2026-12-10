@@ -33,3 +33,7 @@ docs/decisiones.md
 
 # Copias locales al editar el informe
 *.docx.bak
+
+# Material de la materia y fuente del informe
+docs/enunciado/
+docs/informe/informe.md
