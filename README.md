@@ -4,8 +4,7 @@ Laboratorio de Sistemas Operativos. Seis contenedores, con dos hilos cada uno, t
 
 El repositorio incluye además una variante sin locks, útil para observar los fallos que produce la ausencia de exclusión. Con 600 registros generó 540 `input_id` repetidos y 306 líneas corruptas de 1803; la versión segura, con los mismos 600, terminó sin ninguno de los dos problemas.
 
-## Cómo funciona
-
+## Flujo
 ```
 db (PostgreSQL 16) ──► init (crea tablas, siembra datos) ──► worker-1 … worker-6
                                                                   │
@@ -21,7 +20,7 @@ Cada hilo repite este ciclo hasta que no quedan filas pendientes:
 3. **Guarda** el resultado y pasa la fila a `processed` en un mismo commit.
 4. **Escribe una línea** en el archivo compartido con `threading.Lock` + `flock` + un solo `os.write` + `fsync`. El lock de hilos es necesario porque `flock` no distingue entre hilos del mismo proceso (comparten el descriptor).
 
-## Puesta en marcha
+## Ejecucion
 
 Requisitos: Linux, Podman con el plugin `podman compose` y Git. No se necesita `psql` en el host: las consultas usan el cliente de la imagen de Postgres.
 
@@ -109,6 +108,4 @@ El resto de cifras (reparto por worker, prueba con 37 filas, kill del worker) es
 | `docs/` | Arquitectura, decisiones, informe y preguntas de sustentación |
 | `evidence/` | Salidas reales de las ejecuciones y capturas |
 
-## Equipo
 
-Sistemas Operativos, Universidad de Antioquia. Integrantes: Juan Camilo Velez, Aldo Camera, Juan Manuel Velásquez y Julian Vanegas.
