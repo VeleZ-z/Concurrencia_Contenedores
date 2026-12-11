@@ -19,7 +19,7 @@ Cada hilo repite este ciclo hasta que no quedan filas pendientes:
 1. Reclama un lote: `SELECT ... FOR UPDATE SKIP LOCKED` de hasta 3 filas `pending`, las marca `in_process` en un solo `UPDATE` y confirma. Las filas que otro hilo ya tiene bloqueadas se saltan, no se esperan.
 2. Procesa fuera de cualquier transacción: calcula el hash y hace una pausa que simula trabajo. Así no se mantienen locks de base mientras se "trabaja".
 3. Guarda el resultado y pasa la fila a `processed` en el mismo commit.
-4. Escribe una línea en el archivo compartido, con `threading.Lock`, `flock`, un solo `os.write` y `fsync`. Hace falta el lock de hilos porque los hilos de un proceso comparten el descriptor, y `flock` no distingue entre ellos.
+4. Escribe una línea en el archivo compartido, con `threading.Lock`, `flock`, un solo `os.write` y `fsync`. Hace falta el lock de hilos porque `flock` se asocia a la *open file description*, y los hilos de un proceso comparten el descriptor y, con él, esa misma descripción.
 
 El detalle de las dos transacciones y de los tres niveles de lock está en [docs/arquitectura.md](docs/arquitectura.md).
 

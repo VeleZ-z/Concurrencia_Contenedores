@@ -16,8 +16,9 @@ def abrir(directorio: str, nombre: str) -> int:
 def escribir(fd: int, linea: str) -> None:
     """Escritura atómica: lock de hilo, flock, un write y fsync."""
     datos = linea.encode("utf-8")
-    # threading.Lock hace falta además de flock: flock es por descriptor y
-    # los hilos comparten el mismo, así que no los serializa.
+    # threading.Lock hace falta además de flock: flock se asocia a la open file
+    # description, y los hilos comparten el descriptor y con él esa descripción,
+    # así que no los separa.
     with _lock:
         fcntl.flock(fd, fcntl.LOCK_EX)
         try:
