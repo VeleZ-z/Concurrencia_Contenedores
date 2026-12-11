@@ -21,27 +21,12 @@ flowchart LR
     PG --- DB
     DB -->|healthy| INIT
     SHARED --- INIT
-    INIT -->|terminó correctamente| W1
-    INIT -->|terminó correctamente| W2
-    INIT -->|terminó correctamente| W3
-    INIT -->|terminó correctamente| W4
-    INIT -->|terminó correctamente| W5
-    INIT -->|terminó correctamente| W6
-    W1 <-->|Tx1 y Tx2| DB
-    W2 <-->|Tx1 y Tx2| DB
-    W3 <-->|Tx1 y Tx2| DB
-    W4 <-->|Tx1 y Tx2| DB
-    W5 <-->|Tx1 y Tx2| DB
-    W6 <-->|Tx1 y Tx2| DB
-    W1 --> SHARED
-    W2 --> SHARED
-    W3 --> SHARED
-    W4 --> SHARED
-    W5 --> SHARED
-    W6 --> SHARED
+    INIT -->|terminó correctamente| WORKERS
+    WORKERS <-->|Tx1 y Tx2| DB
+    WORKERS --> SHARED
 ```
 
-El inicializador crea las tablas, carga las entradas y deja `/shared` con propietario `1000:1000`. También es el único servicio que construye la imagen (`build`); los workers usan esa imagen local con `pull_policy: never` y no vuelven a construirla ni a descargarla. Es el único servicio de la aplicación que Compose configura explícitamente como root; la única operación privilegiada es el `chown`, y la caída de privilegios ocurre antes de importar `src.init_db`. El mismo comando Python vacía los grupos suplementarios y cambia a GID/UID 1000 antes de importar el módulo; el log `init_identity` permite comprobarlo. Los workers usan el usuario `1000:1000` de la imagen y esperan a que el inicializador termine correctamente.
+El inicializador crea las tablas, carga las entradas y deja `/shared` con propietario `1000:1000`. También es el único servicio que construye la imagen (`build`); los workers usan esa imagen local con `pull_policy: never` y no vuelven a construirla ni a descargarla. Es el único servicio de la aplicación que Compose configura explícitamente como root: la única operación privilegiada es el `chown`, y el mismo comando Python vacía los grupos suplementarios y cambia a GID/UID 1000 antes de importar `src.init_db`. El log `init_identity` permite comprobar esa identidad. Los workers usan el usuario `1000:1000` de la imagen y esperan a que el inicializador termine correctamente.
 
 ## Trabajo por lotes
 
