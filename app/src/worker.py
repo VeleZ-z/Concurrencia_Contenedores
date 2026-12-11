@@ -13,6 +13,10 @@ from .config import Configuracion, cargar_config
 logger = logging.getLogger(__name__)
 
 
+class FalloRegistrado(Exception):
+    """Fallo que ya quedó en el log; los niveles superiores no lo repiten."""
+
+
 def configurar_logging_worker() -> None:
     # %(threadName)s identifica worker/hilo en cada línea.
     formatter = logging.Formatter(
@@ -52,7 +56,7 @@ def trabajar(config: Configuracion, fd: int, sufijo_hilo: str) -> list[int]:
     identificador = f"{config.id_worker}/{sufijo_hilo}"
     threading.current_thread().name = identificador
     logger.info(
-        "worker_start | batch_size=%s | delays_ms=%s-%s | empty_polls=%s",
+        "thread_start | batch_size=%s | delays_ms=%s-%s | empty_polls=%s",
         config.tamano_lote,
         config.retardo_min_ms,
         config.retardo_max_ms,
@@ -92,7 +96,7 @@ def trabajar(config: Configuracion, fd: int, sufijo_hilo: str) -> list[int]:
                             input_id,
                             " ".join(str(exc).split()),
                         )
-                        raise
+                        raise FalloRegistrado from exc
                     # La escritura va después del commit de Tx2.
                     shared_log.escribir(
                         fd, _linea_resultado(identificador, input_id, digest)
@@ -101,6 +105,8 @@ def trabajar(config: Configuracion, fd: int, sufijo_hilo: str) -> list[int]:
                     logger.info(
                         "row_saved | input_id=%s | result_id=%s", input_id, result_id
                     )
+    except FalloRegistrado:
+        raise
     except Exception as exc:
         logger.error("worker_failed | error=%s", " ".join(str(exc).split()))
         raise
@@ -143,10 +149,8 @@ def main() -> int:
             for futuro in futuros:
                 try:
                     resultados.append(futuro.result())
-                except Exception as exc:
-                    logger.error(
-                        "worker_abort | error=%s", " ".join(str(exc).split())
-                    )
+                except Exception:
+                    # trabajar() ya dejó el detalle y el input_id en el log.
                     fallo = True
     except Exception as exc:
         logger.error("worker_failed | error=%s", " ".join(str(exc).split()))

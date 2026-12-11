@@ -103,7 +103,7 @@ def escribir_fragmentado(
 def trabajar(config: Configuracion, fd: int, sufijo_hilo: str) -> list[int]:
     identificador = f"{config.id_worker}/{sufijo_hilo}"
     threading.current_thread().name = identificador
-    logger.info("naive_start | demo=intencionalmente_incorrecta")
+    logger.info("naive_thread_start | demo=intencionalmente_incorrecta")
     vacios = 0
     procesados: list[int] = []
 
