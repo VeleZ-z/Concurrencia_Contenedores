@@ -36,7 +36,7 @@ Cada worker tiene dos hilos y cada hilo abre su propia conexión. El reclamo y l
 2. **Fuera de transacción:** cada hilo calcula el SHA-256 y simula el trabajo configurado.
 3. **Tx2:** por cada fila inserta el resultado y cambia su estado a `processed` en el mismo commit. Después de ese commit escribe una línea en el archivo compartido.
 
-El commit de Tx1 libera los locks, pero las filas reclamadas quedan `in_process`; `SKIP LOCKED` permite que los demás hilos continúen con otras filas `pending`.
+El commit de Tx1 libera los locks, pero las filas reclamadas quedan `in_process`; `SKIP LOCKED` permite que los demás hilos continúen con otras filas `pending`. Si una fila falla en Tx2, el hilo se detiene: las filas restantes de ese lote quedan `in_process` y no se recuperan automáticamente.
 
 ## Tres niveles de lock
 
