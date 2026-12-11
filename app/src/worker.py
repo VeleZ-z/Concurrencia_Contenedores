@@ -55,17 +55,16 @@ def _resumen(procesados: list[int]) -> str:
 def trabajar(config: Configuracion, fd: int, sufijo_hilo: str) -> list[int]:
     identificador = f"{config.id_worker}/{sufijo_hilo}"
     threading.current_thread().name = identificador
-    logger.info(
-        "thread_start | batch_size=%s | delays_ms=%s-%s | empty_polls=%s",
-        config.tamano_lote,
-        config.retardo_min_ms,
-        config.retardo_max_ms,
-        config.consultas_vacias_para_salir,
-    )
-
     vacios = 0
     procesados: list[int] = []
     try:
+        logger.info(
+            "thread_start | batch_size=%s | delays_ms=%s-%s | empty_polls=%s",
+            config.tamano_lote,
+            config.retardo_min_ms,
+            config.retardo_max_ms,
+            config.consultas_vacias_para_salir,
+        )
         with db.conexion(config, identificador) as conn:
             while True:
                 lote = db.reclamar_lote(conn, config.tamano_lote)
@@ -92,8 +91,9 @@ def trabajar(config: Configuracion, fd: int, sufijo_hilo: str) -> list[int]:
                         )
                     except Exception as exc:
                         logger.error(
-                            "row_failed | input_id=%s | error=%s",
+                            "row_failed | input_id=%s | error=%s: %s",
                             input_id,
+                            type(exc).__name__,
                             " ".join(str(exc).split()),
                         )
                         raise FalloRegistrado from exc
@@ -111,7 +111,7 @@ def trabajar(config: Configuracion, fd: int, sufijo_hilo: str) -> list[int]:
         logger.error("worker_failed | error=%s", " ".join(str(exc).split()))
         raise
 
-    logger.info("worker_done | %s", _resumen(procesados))
+    logger.info("thread_done | %s", _resumen(procesados))
     return procesados
 
 

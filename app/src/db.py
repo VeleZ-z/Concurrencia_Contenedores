@@ -39,11 +39,9 @@ def conectar(config: Configuracion, application_name: str):
             detalle = " ".join(str(exc).split())
             # Un fallo de autenticación no se arregla reintentando.
             if "password authentication failed" in detalle.lower():
-                logger.error(
-                    "PostgreSQL rechazó la autenticación; no se reintenta: %s", detalle
-                )
+                # El fallo final lo registra quien llama; aquí solo se propaga.
                 raise RuntimeError(
-                    "PostgreSQL rechazó la autenticación"
+                    f"PostgreSQL rechazó la autenticación: {detalle}"
                 ) from exc
 
             ultimo_error = exc
@@ -61,8 +59,8 @@ def conectar(config: Configuracion, application_name: str):
             )
             if intento < MAX_INTENTOS:
                 time.sleep(espera)
-        except psycopg2.Error as exc:
-            logger.error("Error no recuperable al conectar: %s", exc)
+        except psycopg2.Error:
+            # No se reintenta y tampoco se registra aquí: lo hace quien llama.
             raise
 
     raise RuntimeError(
